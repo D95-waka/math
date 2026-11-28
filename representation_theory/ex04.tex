@@ -1,0 +1,295 @@
+\input{../article_base.tex}
+\title{פתרון מטלה 04 --- יסודות בתורת ההצגות}
+
+\DeclareMathOperator\std{std}
+
+% chktex-file 44
+
+\begin{document}
+\maketitle
+\maketitleprint[red]
+
+\question{}
+תהיינה $U, V$ שתי הצגות סוף־מימדיות של $G$ מעל $\FF$.
+
+\subquestion{}
+נראה ש־$\chi_{U \oplus V} = \chi_U + \chi_V$ עבור $\chi_W = \tr \circ \rho_W$ הקרקטר של ההצגות.
+\begin{proof}
+	נסמן $\rho_U, \rho_V$ כהצגות שמתאימות ל־$U, V$, אז מהגדרת החיבור הישר של הצגות מתקיים,
+	\[
+		\rho_{U \oplus V}(g)(u, v)
+		= (\rho_U(g)(u), \rho_V(g)(v))
+	\]
+	בפרט נתון כי המימד סופי ולכן נוכל לקבל,
+	\[
+		\rho_{U \oplus V}(g)
+		= \begin{pmatrix}
+			\rho_U(g) & 0 \\
+			0 & \rho_V(g)
+		\end{pmatrix}
+	\]
+	ולכן גם $\chi_U(g) = \tr \rho_{U \oplus V}(g) = \tr \rho_U(g) + \tr \rho_V(g)$.
+\end{proof}
+
+\subquestion{}
+נראה ש־$\chi_{U \otimes V} = \chi_U \cdot \chi_V$.
+\begin{proof}
+	הגדרנו ש־$g . (u \otimes v) = g . u \otimes g . v$ לכל $g \in G$ ו־$u \in U, v \in V$.
+	בכיתה גם הוכח כי אם $A = ( a_{i j} ) = \rho_U(g), B = \rho_V(g)$ אז,
+	\[
+		\rho_U(g) \otimes \rho_V(g)
+		= \begin{pmatrix}
+			a_{1 1} B & \hdots & a_{1 n} B \\
+			\vdots & & \vdots \\
+			a_{n 1} B & \hdots & a_{n n} B
+		\end{pmatrix}
+	\]
+	עבור $n = \dim U$, לכן נקבל שאלכסון המטריצה המייצגת את ההעתקה $\rho_{U \otimes V}(g)$ הוא בדיוק $a_{1 1} b_{1 1}, a_{1 1} b_{2 2}, \ldots, a_{2 2} b_{1 1}, \ldots, a_{n n} b_{m m}$ עבור $m = \dim V$.
+	בפרט נובע ש־$\tr(\rho_U(g) \otimes \rho_V(g)) = a_{1 1} \tr B + \cdots + a_{n n} \tr B = \tr(A) \tr(B)$ כפי שרצינו.
+\end{proof}
+
+\subquestion{}
+נראה שמתקיים,
+\[
+	\chi_{\Hom(U, V)}(g)
+	= \chi_U(g^{-1}) \cdot \chi_V(g)
+\]
+\begin{proof}
+	בהרצאה ראינו את הטענה אודות איזומורפיזם ההצגות,
+	\[
+		U^* \otimes_{\FF} V
+		\cong \Hom_{\FF}(U, V)
+	\]
+	ולכן מסעיף ב' נקבל,
+	\[
+		\chi_{\Hom(U, V)}(g)
+		= \chi_{U^* \otimes V}(g)
+		= \chi_{U^*}(g) \cdot \chi_V(g)
+	\]
+	ונותר רק להראות ש־$\chi_{U^*}(g) = \chi_U(g^{-1})$.
+	אנו מזהים את $\rho_U$ עם $\rho_U : G \to \GL_n(\FF)$ עבור $\FF$ השדה מעליו $U$ מוגדרת ו־$n = \dim U$, אז ראינו בכיתה שתחת הנחות אלה מתקיים $\rho_U^*(g) = {(\rho_U(g^{-1}))}^T$,
+	ולכן גם,
+	\[
+		\chi_{U^*}(g)
+		= \tr \rho_U^*(g)
+		= \tr {(\rho_U(g^{-1}))}^T
+		\overset{(1)}{=}  \tr \rho_U(g^{-1})
+		= \chi_U(g^{-1})
+	\]
+	כאשר $(1)$ נובע מהתכונה של שימור שחלוף על־ידי עקבה.
+\end{proof}
+
+\question{}
+בהינתן הצגה $V$ של $G$ מעל $\FF$, נסמן $V^* = \Hom_{\FF}(V, \FF)$ את ההצגה הדואלית, כאשר $\FF$ הצגה חד־מימדית טריוויאלית של $G$.
+תהי $U$ הצגה חד־מימדית של $G$.
+
+\subquestion{}
+נראה ש־$U \otimes U^*$ היא הצגה טריוויאלית של $G$.
+\begin{proof}
+	תהי $g \in G$ ויהי $u \otimes \varphi \in U \otimes U^*$, אז הגדרנו,
+	\[
+		g . (u \otimes \varphi)
+		= (g . u) \otimes (g . \varphi)
+	\]
+	נגדיר את ההעתקה $\gamma : U \times U^* \to \FF$ על־ידי,
+	\[
+		\gamma(u, \varphi)
+		= \varphi(u)
+	\]
+	אז ברור כי היא בילינארית (תוך שימוש בלינאריות העתקות לינאריות), ולכן קיימת הרמה יחידה שלה להומומורפיזם,
+	\[
+		\Gamma : U \otimes U^* \to \FF,
+		\quad
+		\Gamma(u \otimes \varphi)
+		= \varphi(u)
+	\]
+	עתה נבדוק שימור פעולה של ההצגה,
+	\[
+		\Gamma(g . (u \otimes \varphi))
+		= (g . \varphi)(g . u)
+		= \varphi(g^{-1} . g . u)
+		= \varphi(u)
+	\]
+	כלומר אם נגדיר את $(\FF, \rho)$ טריוויאלית, כלומר $g . f = f$ אז נקבל ש־$\Gamma$ היא שקילות של הצגות אם $\Gamma$ הפיכה, לכן נעבור לבדוק חד־חד ערכיות ועל.
+	כדי לראות שהיא על מספיק שנבחר $u \notin \ker \Gamma$ ואת $\alpha u \otimes u^*$, ונקבל $\Gamma(\alpha u \otimes u^*) = u^*(\alpha u) = \alpha u^*(u) = \alpha \cdot 1$.
+	עבור חד־חד ערכיות נניח ש־$u \otimes \varphi \in \ker \Gamma$ ולכן,
+	\[
+		0
+		= \varphi(u)
+		\implies u \in \ker \varphi
+	\]
+	ולכן או ש־$u \ne 0$ ולכן $\deg \ker \varphi \ge 1 \implies \ker \varphi = U$ ונובע ש־$\varphi = 0$, או ש־$u = 0$, ובכל מקרה $u \otimes \varphi = 0$ בלבד, כלומר $\ker \Gamma = \{ 0 \}$.
+\end{proof}
+
+\subquestion{}
+תהי הצגה אי־פריקה כלשהי $V$ של $G$ מעל $\FF$.
+נראה שגם $V \otimes U$ אי־פריקה.
+\begin{proof}
+	יהי $u_0 \in U$ כך ש־$u_0 \ne 0$, אז כל טנזור פשוט ב־$V \otimes U$ הוא מהצורה $v \otimes u_0$ עבור $v \in V$, זאת שכן נוכל להשתמש בבילינאריות כדי לכפול בסקלר מתאים.
+	יהי $W \le V \otimes U$ תת־מרחב וקטורי אינווריאנטי. נבחין כי $g . (v \otimes u_0) = g . v \otimes c_g u_0 = c_g (g . v \otimes u_0)$ עבור $c_g \in \FF^\times$, זאת שכן פעולה היא הפיכה והמרחב הוא חד־מימדי.
+	נסמן $W' = \{ v \in V \mid v \otimes u_0 \in W \}$, אז $W' \le V$ כהטלה של מרחב וקטורי על־ידי ההרמה של ההעתקה הבילינארית $v, u \mapsto v$.
+	הוא אינווריאנטי שכן אם $w' \in W'$ אז $w = w' \otimes u_0$ ב־$W$ ולכן $g . w \in W$, כלומר $g . w \otimes c_g u_0 \in W$, כלומר $(c_g \cdot g . w) \in W'$ ולכן גם $g . w' \in W'$.
+	אבל $V$ אי־פריקה ולכן $W' = V$ בלבד, כלומר $W = V \otimes \{ u_0 \} = V \otimes U$.
+\end{proof}
+
+\question{}
+\subquestion{}
+תהי $G$ חבורה אבלית סופית, וניזכר כי כל המודולים הפשוטים מעל $\CC[G]$ הם חד־מימדיים. \\
+נראה שיש בדיוק $|G|$ מודולים כאלה עד כדי איזומורפיזם.
+\begin{proof}
+	יהי מודול $M$ מעל $\CC[G]$, לכן הוא חד־מימדי ונוכל לסמן $m_0 \in M$ להיות איבר כלשהו שונה מאפס ולכן גם בסיס של $M$.
+	בהתאם גם כל $m \in M$ מקיים $m = c_m m$ עבור $c_m \in \CC[G]$, וכן $g . m_0 = \lambda_g m_0$ עבור $\lambda_g \in \CC^\times$, זאת שכן זוהי העתקה לינארית הפיכה מעל מימד אחד.
+	נסיק אם כך ש־$g . m = \lambda_g m$ לכל $m \in M, g \in G$, נגדיר $f : G \to \CC^\times$ על־ידי $f(g) = \lambda_g$.
+	נובע אם כך ש־$f(e) = 1$ בלבד עבור $e \in G$ אבר טריוויאלי, וכן $f(g h) = \lambda_{g h} = \lambda_g \lambda_h = f(g) f(h)$, כלומר $f$ הומומורפיזם חבורות.
+
+	לכל מודול $M$ כזה נסמן $f_M$ ההומומורפיזם המתאים לו, ונניח ש־$N$ מודול נוסף מעל $\CC[G]$ כך ש־$f_M = f_N$.
+	יהי $n_0 \in N$ שונה מאפס, ושוב נגדיר ל־$n \in N$ כללי את $n = d_n n_0$ עבור $d_n \in \CC[G]$, ונגדיר את ההעתקה,
+	\[
+		\varphi : M \to N,
+		\quad
+		\varphi(m_0)
+		= n_0
+	\]
+	ונרחיב את ההגדרה על־ידי $\varphi(c m_0) = c \varphi(m_0)$, כלומר נגדיר ש־$\varphi(m) = c_m n_0$.
+	על־ידי בחירת $d_n m_0$ נוכל להסיק ש־$\varphi$ על, ומהעובדה ש־$m_0$ בסיס נסיק שזו הרמה יחידה להומומורפיזם (חבורות) ולכן $\varphi$ הומומורפיזם.
+	לבסוף חד־חד ערכיות נובעת מהעובדה ש־$n_0$ בסיס ולכן $c n_0 = d n_0 \implies c = d$, נסיק ש־$\varphi$ איזומורפיזם חבורות.
+	כדי ש־$\varphi$ יהיה איזומורפיזם מודולים עליו לשמר גם את הפעולה של $\CC[G]$, נבדוק זאת,
+	\[
+		\varphi(g . m)
+		= \varphi(f_M(g) c_m \cdot m_0)
+		= f_M(g) c_m n_0
+		= f_N(g) \varphi(m)
+		= g . \varphi(m)
+	\]
+	כאשר השתמשנו בהנחה ש־$f_M = f_N$.
+	
+	מצאנו שכל שני מודולים הם איזומורפיים אם $f_M = F_N$, וכן נבחין שגם בכיוון ההפוך אם $M \cong N$ אז הפעולה נשמרת ובפרט $f_M = F_N$, ונסיק ש־$f_M$ קובע ביחידות את המודול $M$ עד כדי איזומורפיזם.
+	בהתאם נותר רק להראות ש־$|\Hom(G, \CC^\times)| = |G|$ בדיוק.
+	ניזכר כי כל חבורה אבלית סופית מקיימת $G \cong C_{i_1} \times \cdots \times C_{i_n}$ עבור $C_{i_k}$ חבורה אבלית מסדר $i_k$.
+	נסמן $x_k$ איבר אשר מקיים $x_k^{i_k} = e$ ונזהה אותו כאיבר ייחודי ב־$G$, אז $\varphi \in \Hom(G, \CC^\times)$ נקבע ביחידות על־ידי $x_k$ לכל $k \le n$,
+	וכן $1 = \varphi(e) = \varphi(x_k^{i_k}) = {(\varphi(x_k))}^{i_k}$, כלומר $\varphi(x_k) \in \CC^\times$ הוא שורש יחידה מסדר $i_k$ בלבד, ולכן יש בסך־הכול $i_k$ אפשרויות לבחירת $x_k$.
+	נסיק ש־$|\Hom(G, \CC^\times)| = i_1 \cdots i_n = |C_{i_1}| \cdots |C_{i_n}| = |G|$ בדיוק.
+\end{proof}
+
+\subquestion{}
+תהי $G$ חבורה סופית כלשהי, נראה שיש בדיוק $[G : [G, G]]$ מודולים חד־מימדיים מעל $\CC[G]$ עד כדי איזומורפיזם.
+\begin{proof}
+	ניזכר כי $G^{ab} = G / [G : G]$ היא חבורה אבלית כאשר $[G : G] = \{ [x, y] \mid x, y \in G \}$ וכאשר $[x, y] = x y x^{-1} y^{-1}$.
+	יהי $\varphi \in \Hom(G, \CC^\times)$,
+	\[
+		\varphi([x, y])
+		= \varphi(x y x^{-1} y^{-1})
+		= \varphi(x) \varphi(y) \varphi(x^{-1}) \varphi(y^{-1})
+		= 1
+	\]
+	מחילופיות כפל בשדה.
+	כלומר נובע ש־$\varphi([G, G]) = 1$, באופן שקול $[G, G] \subseteq \ker \varphi$. \\
+	ממשפט האיזומורפיזם הראשון $G^{ab} = G / [G, G] \ge G / \ker \varphi \cong \im \varphi$.
+	לכן ההומומורפיזם $\varphi$ משרה הומומורפיזם יחיד $G^{ab} \to \CC^\times$ המוגדר על־ידי $g [G : G] \mapsto \varphi(g)$, כלומר נוכל לבנות איזומורפיזם,
+	\[
+		\Hom(G, \CC^\times)
+		\cong \Hom(G^{ab}, \CC^\times)
+	\]
+	ולכן בפרט גם,
+	\[
+		|\Hom(G, \CC^\times)|
+		= |\Hom(G^{ab}, \CC^\times)|
+		= |G^{ab}|
+		= [G : [G, G]]
+	\]
+	בדיוק.
+\end{proof}
+
+\question{}
+תהי $A$ אלגברה מעל שדה $\FF$.
+
+\subquestion{}
+נראה ש־$A$ מרחב וקטורי מעל $\FF$, ושכל מודול מעל $A$ הוא גם מרחב וקטורי מעל $\FF$.
+\begin{proof}
+	הגדרנו אלגברה מעל שדה כחוג שהוא גם מרחב וקטורי (וגם משמר כפל בסקלר בפעולת הכפל כחוג).
+	מודול מעל $A$ הוא בפרט מודול מעל מרחב וקטורי שמשמר פעולת חיבור וכפל בערכים מ־$A$, בפרט בסקלרים.
+\end{proof}
+
+\subquestion{}
+נניח ש־$A$ ממימד־סופי מעל $\FF$, ונניח ש־$M$ הוא $A$־מודול. \\
+נראה ש־$M$ נוצר סופית כמודול אם ורק אם הוא סוף־מימדי כמרחב וקטורי.
+\begin{proof}
+	נסמן $a_1, \ldots, a_n \in A$ בסיס של $A$ כמרחב וקטורי.
+
+	נניח ש־$M$ נוצר סופית, ונסמן $m_1, \ldots, m_l \in M$ להיות קבוצה יוצרת.
+	יהי $m \in M$ איבר כללי כלשהו, אז קיימים $\alpha_1, \ldots, \alpha_l \in A$ כך שמתקיים,
+	\[
+		m
+		= \sum_{i = 1}^l \alpha_i m_i
+	\]
+	כל $\alpha_i \in A$ ולכן קיים צירוף לינארי $\alpha_i = \sum_{k = 1}^n \alpha_i^k a_k$ כאשר $\alpha_i^k \in \FF$ לכל $k$.
+	אז,
+	\[
+		m
+		= \sum_{i = 1}^l \left(\sum_{k = 1}^n \alpha_i^k a_k\right) m_i
+		= \sum_{i = 1}^l \sum_{k = 1}^n \alpha_i^k (a_k m_i)
+	\]
+	ונסמן ${\{ m_i^k \}}_{i \le l, k \le n} \subseteq M$ על־ידי $m_i^k = a_k m_i$, אז נקבל $m = \sum_{i, k} \alpha_i^k m_i^k$, כלומר $m$ הוא צירוף לינארי מעל קבוצת וקטורים זו.
+	נסיק שכמרחב וקטורי $M$ הוא סוף־מימדי ואף ש־$\dim_{\FF} M \le l n$
+
+	מהצד השני נניח ש־$M$ הוא סוף־מימדי כמרחב וקטורי, ונסמן $m_1, \ldots, m_l \in M$ להיות בסיס שלו, אז זוהי גם קבוצה יוצרת סופית כמודול, זאת שכן נוכל לזהות כפל בסקלר ככפל באיברי $A$.
+	כלומר, אם $m \in M$ אז קיימים $\alpha_1, \ldots, \alpha_l \in A$ כך ש־$m = \sum_i \alpha_i m_i$, אבל בפרט גם $\alpha_i \in A$ ולכן זהו צירוף לינארי של איברי $M$ כמודול מעל $A$.
+\end{proof}
+
+\question{}
+יהי $R = R_1 \oplus \cdots \oplus R_n$ סכום ישר של חוגים.
+
+\subquestion{}
+נראה שהאידאלים הדו־צדדיים של $R$ הם בדיוק קבוצות מהצורה $J_1 \oplus \cdots \oplus J_n$ כאשר $J_i \trianglelefteq R_i$ אידאלים דו־צדדיים לכל $i \le n$.
+\begin{proof}
+	לכל $i \le n$ נגדיר את ההטלה הסטנדרטית $\pi_i : R \to R_i$, אז $\pi_i$ הומומורפיזם חוגים.
+	יהי $J \trianglelefteq R$ אידאל, ונסמן $J_i = \pi_i(J)$ לכל $i$, נרצה להראות שהם אידאלים.
+	ברור כי $0 \in J_i$ וכן אם $a \in J_i$ אז קיים $r \in R$ כך ש־$\pi_i(r) = a$ וכן $r \in J$, לכן גם $-r \in J$ ונובע שגם $-a \in J_i$.
+	בעזרת טיעון דומה אם $b \in J_i$ אז קיים גם $s \in R$ כך ש־$\pi_i(s) = b$ ולכן $a + b = \pi_i(r + s) \in J_i$ שכן $r + s \in J$, נסיק ש־$J_i$ חוג חילופי.
+
+	נניח ש־$a \in J_i$ ו־$r \in R_i$ ונרצה להראות שגם $r a, a r \in J_i$.
+	נבחר את $r' = (1, \ldots, 1, r, 1, \ldots, 1)$, כלומר $\pi_i(r') = r$ ל־$i$ ו־$\pi_j(r') = 1$ בשאר הקורדינטות.
+	נסמן גם את $s \in J$ כך ש־$\pi_i(s) = a$, אז $J$ אידאל דו־צדדי ולכן $r' s, s r' \in J$ ולכן $\pi_i(r' s), \pi_i(s r') \in J_i$, אבל אלו הם $r a, a r$ בדיוק, ולכן נסיק ש־$J_i$ אכן אידאל לכל $i$.
+
+	בכיוון ההפוך יהיו $J_1, \ldots, J_n$ אידאלים, ונראה שגם $J = J_1 \oplus \cdots \oplus J_n \trianglelefteq R$.
+	נבחין כי תמונה הפוכה של אידאל בהומומורפיזם היא אידאל, ולכן $\pi_i^{-1}(J_i) = I_i$ הוא אידאל של $R$ לכל $i \le n$.
+	עוד נבחין כי $I_i = \{ f \in R \mid r(i) \in J_i \}$ בדיוק, ולכן נגדיר את $I = \bigcap_{i = 1}^n I_i$, חיתוך סופי של אידאלים הוא אידאל, לכן $I \trianglelefteq R$.
+	נראה ש־$I = J$ ובכך נסיים את ההוכחה.
+
+	עבור $(r_1, \ldots, r_n) \in J$ נבחין כי $\pi_1^{-1}(\{ r_1 \}) \cap \cdots \cap \pi_n^{-1}(\{ r_n \}) \in I$, וזוהי קבוצת כל הערכים ב־$R$ כך ש־$\pi_1(r) = r_1, \ldots, \pi_n(r) = r_n$,
+	כלומר זהו היחידון $(r_1, \ldots, r_n)$ בדיוק, ולכן $J \subseteq I$. \\
+	יהי $(r_1, \ldots, r_n) \in I$, אז $r_i \in J_i$ שכן $(r_1, \ldots, r_n) \in I_i$, אז $(r_1, \ldots, r_n) \in J$ מהגדרתו כחיבור ישר.
+	נסיק ש־$J = I$ ולכן אידאל דו־צדדי.
+\end{proof}
+
+\subquestion{}
+נסיק שאם $D_1, \ldots, D_r$ אלגברות חילוק מעל $\FF$ ו־$n_1, \ldots, n_r \in \NN$ אז ל־$A = M_{n_1}(D_1) \oplus \cdots \oplus M_{n_r}(D_r)$ יש לכל היותר $2^r$ אידאלים דו־צדדיים.
+\begin{proof}
+	אם $D$ אלגברת חילוק ו־$n \in \NN$ אז $M_n(D)$ היא אלגברה פשוטה, כלומר האידאלים שלה הם $0, M_n(D)$ בלבד.
+	מהסעיף הקודם נסיק ש־$J_1 \oplus \cdots \oplus J_n \trianglelefteq A$ אם ורק אם $J_i \in \{0, M_{n_i}(D_i) \}$ לכל $i$.
+	לכל $f \in {[2]}^r$ נגדיר,
+	\[
+		J_i^f
+		= \begin{cases}
+			0 & f(i) = 0 \\
+			M_{n_i}(D_i) & f(i) = 1
+		\end{cases}
+	\]
+	ולכן $J \trianglelefteq A$ אם קיימת $f$ כך ש־$J = J_1^f \oplus \cdots \oplus J_n^f$, ולכן יש לכל היותר $|{[2]}^r| = 2^r$ אידאלים ל־$A$.
+\end{proof}
+
+\question{}
+בכיתה הזכרנו כי קיים איזומורפיזם של $\CC$־אלגברות,
+\[
+	\CC[S_3]
+	\cong M_1(\CC) \oplus M_1(\CC) \oplus M_2(\CC)
+\]
+המתקבל על־ידי $\sigma \mapsto (1, \sgn \sigma, \std \sigma)$.
+נמצא פירוק של $\CC[S_3]$ לחיבור ישר פנימי, כלומר נגדיר שלושה תת־מרחבים וקטוריים של $\CC[S_3]$ כך שהם $\CC$־אלגברות ומתאימים לפירוק החיצוני שהגדרנו.
+\begin{solution}
+	נתחיל במציאת תת־מרחב עבורו $S_3$ פועלת טריוויאלית, זהו בדיוק $\Sp\{ \sum_{\sigma \in S_3} \sigma \}$ כמסקנה מתרגיל 1.
+
+	TODO
+\end{solution}
+
+\end{document}
