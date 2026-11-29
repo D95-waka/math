@@ -2883,5 +2883,151 @@ $C(X) |_x$ הוא חוג, ואפילו אלגברה מעל $\RR$.
 	הסיבה היא שאם $P \subset N$ ראשוני ומקסימלי, אז $M_P \cong {(M_N)}_{P A_N}$ ולכן התכונה נגררת מ־$M_N$ למרחב האיזומורפי ל־$M_P$.
 \end{remark}
 
+\section{שיעור 12 --- 29.11.2026}
+בשיעור הקודם דיברנו על חוגים מקומיים ועל תכונות מקומיות.
+בפרט ראינו כי מודול $M = 0$ אם ורק אם $M_m = 0$ לכל $m \triangleleft A$ מקסימלי, תוצאה שלכאורה נראית לא מעניינת במיוחד, אך מספקת תנאי יחסית נוח לבדיקת התאפסות במקרה שבו המודול מתקבל כתוצאה של פעולה אחרת.
+
+\subsection{הלמה של נקאימה}
+נעבור לתנאי נוסף וחשוב מאוד לאיפוס מודולים.
+\begin{lemma}[נקאימה]
+	יהי $(A, m)$ חוג מקומי, ו־$M$ מודול \textbf{נוצר סופית} מעל $A$.
+	נניח ש־$M / m M \cong M \otimes A / m = 0$ אז גם $M = 0$.
+\end{lemma}
+\begin{remark}
+	$M \otimes A / m$ מרחב־וקטורי מעל $K = A / m$.
+	$M / m M$ הרחבת סקלרים מ־$A$ ל־$K$ ב־$M$.
+\end{remark}
+נוכיח את הלמה.
+\begin{proof}
+	נניח ש־$M = m M$ וכן ש־$M = \langle x_1, \ldots, x_n \rangle$, ונאפיין את $m M$,
+	\[
+		m M
+		= \left\{ \sum_{i = 1}^n a_i x_i \mid a_i \in m \right\}
+	\]
+	ולכן $x_1 \in m M$ כצירוף לינארי $x_1 = a_1 x_1 + \cdots + a_n x_n$, וכן $(1 - a_1) x_1 = a_2 x_2 + \cdots + a_n x_n$.
+	אבל $a_1 \in m$ ולכן $1 - a_1 \notin m$ כי $1 - a_1 \in A^\times$ (כי $A$ מקומי).
+	נקבל,
+	\[
+		x_1
+		= {(1 - a_1)}^{-1} a_2 x_2 + \cdots + {(1 - a_1)}^{-1} a_n x_n
+		\in \langle x_2, \ldots, x_n \rangle
+	\]
+	לכן $M = \langle x_2, \ldots, x_n \rangle$, נמשיך כך אינדוקטיבית עד שנקבל $M = \langle \varnothing \rangle = 0$.
+\end{proof}
+\begin{lemma}[נקאימה, מוכללת 1]
+	יהיו $A$ חוג ו־$M$ מודול נוצר־סופית מעל $A$.
+	נניח ש־$M = \Jj(A) M$, אז $M = 0$.
+\end{lemma}
+\begin{proof}
+	ההוכחה לגרסה הסטנדרטית עובדת כי אם $a_1 \in \Jj(A)$ אז $1 - a_1 \in A^\times$, ושאר ההוכחה נשאר זהה.
+\end{proof}
+\begin{lemma}[נקאימה, מוכללת 2]
+	יהי $A$ חוג, ויהי $I \triangleleft A$ אידאל כלשהו. \\
+	אם $M$ מודול נוצר־סופית מעל $A$ כך ש־$M = I M$, אז קיים $a \equiv 1 \mod I$ כך ש־$a M = 0$.
+\end{lemma}
+\begin{proof}
+	נבחן את הקבוצה,
+	\[
+		S
+		= \{ a \in A \mid a \equiv 1 \mod I \}
+	\]
+	אז $S \subset A$ כפלית, מספיק להראות ש־$S^{-1} M = 0$, זאת שכן אם $M = \langle x_1, \ldots, x_n \rangle$ ולכל $x_i$ קיים $s_i \in S$ שמאפס אותו, אז $(s_1 \cdots s_n) M = 0$ ו־$a = s_1 \cdots s_n \equiv 1 \mod I$ מאפס.
+	הנחנו ש־$M = I M$ ולכן $S^{-1} M = S^{-1} I \cdot S^{-1} M$, אבל $S^{-1} I \subset \Jj(S^{-1} A)$, שכן אם $\frac{a}{s} \in S^{-1} I$ עבור $a \in I$, אז,
+	\[
+		1 - a b
+		equiv 1 \mod I
+		\implies 1 - a b \in S
+	\]
+	ולכן $1 - a \frac{b}{s} = \frac{s - a b}{s}$ אבל גם $s - a b \in I$ ולכן $1 - a \frac{b}{s} \in S^{-1} I$ ולכן $a \in \Jj(S^{-1} I)$ ו־$\frac{a}{s} \in \Jj(S^{-1} I)$ כנדרש.
+	לפי הגרסה המוכללת הראשונה של נקאימה נקבל ש־$S^{-1} M = 0$ כנדרש.
+\end{proof}
+\begin{corollary}
+	יהי $(A, m)$ חוג מקומי, $f : M \to N$ הומומורפיזם $A$־מודולים נוצרים סופית.
+	אז $f$ על אם ורק אם $f \otimes \id_{A / m} : M / m M \to N / m N$ על.
+\end{corollary}
+\begin{proof}
+	הכיוון הראשון נובע מדיוק מימין של טנזורים, נעבור לכיוון השני. \\
+	נניח ש־$M / m M \to N / n N$ על ונסמן $M' = f(M) \subset N$, אז ההעתקה $M' \to N / m N$ הנתונה על־ידי $x \mapsto x \mod m N$ על ולכן $M' + n N = N$.
+	לכן $m (N / M') = N / M'$ ו־$N / M'$ נוצר־סופית ולכן מהלמה של נקאימה $N / M'$ מתאפס ו־$N = M'$ כנדרש.
+\end{proof}
+\begin{corollary}
+	יהיו $(A, m)$ חוג מקומי ו־$M$ מודול, ויהיו $x_1, \ldots, x_n \in M$ כך ש־$x_1 \mod m M, \ldots, x_n \mod m M$ יוצרים את $M / m M$ כמרחב וקטורי מעל $K = A / M$.
+	אז $M = \langle x_1, \ldots, x_n \rangle$.
+\end{corollary}
+\begin{proof}
+	נגדיר את הפונקציה $f : A^n \to M$ על־ידי $f(a_1, \ldots, a_n) = \sum_{i = 1}^n a_i x_i$.
+	התנאי אומר ש־$f \otimes \id_K$ על, ולכן מהמסקנה הקודמת $f$ על, כלומר $M = \langle x_1, \ldots, x_n \rangle$.
+\end{proof}
+\begin{corollary}
+	יהי $(A, m)$ חוג מקומי, ונניח ש־$M, N$ של מודולים נוצרים סופית מעל $A$. \\
+	אם $M \otimes N = 0$ אז $M = 0$ או $N = 0$.
+\end{corollary}
+\begin{proof}
+	אם $M \otimes N = 0$ אז גם $M / m M \otimes_A N / m N = 0$, אבל $M / m M \otimes_A N / m N = M / m M \otimes_{A / m} N / m N$.
+	נסמן $K = A / m$, ונקבל,
+	\[
+		\dim_K M / m M \cdot \dim_K N / m N
+		= \dim_K M / m M \otimes N / m N
+		= 0
+	\]
+	ולכן $\dim M / m M = 0$ ואז $M = 0$ או $\dim N / m N = 0$ ואז $N = 0$.
+\end{proof}
+\begin{corollary}
+	יהי $(A, m)$ תחום מקומי, ונסמן $F = \Frac(A), K = A / m$ שדה השברים ושדה המנה של $A$.
+	יהי $M$ מודול נוצר סופית מעל $A$, אז $M$ חופשי אם ורק אם $\dim_F M \otimes F = \dim_K M \otimes K$.
+\end{corollary}
+\begin{proof}
+	הכיוון הראשון ברור, שכן $M \cong A^n$ אז $M \otimes F = F^n$ וכן $M \otimes K = K^n$.
+
+	בכיוון ההפוך יהיו $x_1, \ldots, x_n \in M$ כך ש־$x_i \mod m M$ בסיס של $M / m M$.
+	לפי המסקנה הראשונה, $M = \langle x_1, \ldots, x_n \rangle$, ונראה שהם גם בלתי תלויים לינארית (ולכן בסיס).
+	נגדיר את הפונקציה,
+	\[
+		f : A^n \to M,
+		\quad
+		f(a_1, \ldots, a_n)
+		= \sum a_i x_i
+	\]
+	אז מהעובדה שזוהי קבוצה יוצרת $f$ היא על, ונותר להראות שהיא חד־חד ערכית כדי לקבל שהיא איזומורפיזם.
+	\[
+		f \otimes \id_F : F^n \to M \otimes F
+	\]
+	על בשל דיוק מימין של מכפלה טנזורית, אבל $\dim_F M \otimes F = \dim_K M \otimes K$ ולכן $f \otimes \id_F$ איזומורפיזם ובפרט חד־חד ערכי.
+	לכן גם $f$ חד־חד ערכית, שכן אם $f(\bar{a}) = 0$ ו־$\bar{a} \ne 0$, אז,
+	\[
+		0 \ne a \otimes 1_F \in \ker(f \otimes \id_F)
+	\]
+	וזו סתירה, זאת שכן $\ker(f \otimes \id_F) = \ker(f) \otimes F$ בכלל דיוק המיקום, $F = {(A \setminus \{ 0 \})}^{-1} A$.
+\end{proof}
+
+\subsection{תנאי שרשרת}
+באנגלית chain conditions, וכרגע נתרכז רק במודולים.
+יהי $A$ חוג לא בהכרח חילופי, וכל המודולים הם מעל $A$.
+\begin{definition}[מודול נתרי]
+	מודול $M$ נקרא נתרי (noetherian) על שם Emmy Noether, אם הוא מקיים אחד מהתנאים השקולים:
+	\begin{enumerate}
+		\item כל תת־מודול $N \subset M$ הוא נוצר סופית
+		\item כל סדרה עולה של תת־מודולים $N_1 \subset N_2 \subset \cdots \subset M$ מתייצבת (stabilizes), כלומר קיים $i_0 \in \NN$ כך ש־$N_i = N_{i_0}$ לכל $i \ge i_0$
+		\item בכל אוסף לא ריק של תת־מודולים ${\{ N_i \}}_{i \in I}$ של $M$, יש איבר מקסימלי, כלומר $N_i$ כך שלא קיים $N_j \supsetneq N_i$
+	\end{enumerate}
+\end{definition}
+\begin{proposition}
+	התנאים הללו אכן שקולים.
+\end{proposition}
+\begin{proof}
+	$1 \implies 2$:
+	תהי $N_1 \subset N_2 \subset \cdots$ סדרה עולה של תת־מודולים של $M$, ונסמן $N = \bigcup_{i = 1}^\infty N_i \subset M$.
+	לכן $N = \langle x_1, \ldots, x_n \rangle$, אבל $x_i \in N_{k_i}$ לכל $i$, ונסמן $k = \max\{ k_i \mid i \le n \}$, לכן $x_1, \ldots, x_n \in N_k$ ולכן $N \subset N_k$.
+	כלומר $N_j = N_k$ עבור כל $j \ge k$.
+
+	$2 \implies 3$:
+	יהי $\{ N_i \}$ אוסף לא ריק של תת־מודולים, ונניח בשלילה שאין בו איבר מקסימלי.
+	יהי $i_1 \in I$ איבר כלשהו, ולכן מאי־מקסימליות של $N_{i_1}$ ולכן קיים $i_2$ כך ש־$N_{i_2}$ מכיל את $N_{i_1}$, ונמשיך כך תוך התבססות על אי־המקסימליות ונקבל סדרה $N_{i_1} \subsetneq N_{i_2} \subsetneq \cdots$.
+	אבל זו סתירה לתנאי השני.
+
+	$3 \implies 1$:
+	יופיע בשיעור הבא
+\end{proof}
+
 \listoftheorems[title=הגדרות ומשפטים,ignoreall,show={theorem,definition},swapnumber,onlynamed={proposition}]
 \end{document}
