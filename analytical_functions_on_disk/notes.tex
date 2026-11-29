@@ -1211,5 +1211,161 @@ $\Hh^p$ is defined by,
 \]
 For $t \ge 0$, $\log^+ t \le t^p$.
 
+\section{Lecture 7 --- 29.11.2026}
+\begin{theorem}
+	For almost every point $\theta \in [-\pi, \pi]$, the radial boundary value $B(e^{i \theta}) = \lim_{r \to 1^-} B(r e^{i \theta})$ exists and belongs to $\partial \DD$.
+	In fact,
+	\[
+		\lim_{r \to 1} \frac{1}{2 \pi} \int_{-\pi}^{\pi} \log |B(r e^{i \theta})|
+		= 0
+	\]
+\end{theorem}
+This can be obtained using Jensen on $\DD_r$ and taking $\lim$ as $r \to 1^-$.
+By Fatou's lemma,
+\[
+	\frac{1}{2 \pi} \int_{-\pi}^{\pi} \overbrace{\log |B(r e^{i \theta})|}^{\le 0}\ d \theta
+	\ge 0
+\]
+$\Hh^p \subseteq \Nn$ for any $p > 0$.
+\begin{theorem}
+	A function $f \in \Nn$ iff $f = \frac{g}{h}$ for $g, h \in \Hh^\infty$ and $h$ is zero-free on $\DD$.
+\end{theorem}
+\begin{lemma}
+	If $f \in \Nn$ then,
+	\[
+		\lim_{r \to 1^-} \int_{|z| = r} |\log |f| |
+		< \infty
+	\]
+\end{lemma}
+WLOG, we may assume that $f(0) \ne 0$,
+\[
+	\log |f| + \sum_{f(a_k) = 0, |a_k| < r} \log \frac{r}{|a_k|}
+	= \frac{1}{2 \pi} \int_{|z| = r} \log^+ |f(r e^{i \theta})| - \frac{1}{2 \pi} \int_{|z| = r} \log^-|f(r e^{i \theta})|
+\]
+\begin{theorem}
+	If $f \in \Nn$ then the zeros of $f$ form a Blaschke sequence.
+	$f = B \cdot g$ where $g$ is zero-free.
+\end{theorem}
+\begin{theorem}
+	If $f \in \Hh^p$ then $f = B \cdot g$ where $g$  is zero-free.
+	Moreover, $g \in \Hh^p$ (in fact, $\lVert f \rVert_{\Hh^p} = \lVert g \rVert_{\Hh^p}$).
+\end{theorem}
+\begin{proof}
+	$f \in \Hh^p$ iff $f(e^{i \theta}) \in \Ll^p$ and $P[f]$ is holomorphic.
+	$\Hh^p \subseteq \Ll^p(\partial \DD)$ then $g = f / B$ is holomorphic, and we need to also check that $g(e^{i \theta}) \in \Ll^p$,
+	this claim is equivalent to $\int {| g(e^{i \theta}) |}^p < \infty \iff \int {| f(e^{i \theta}) |}^p < \infty$ which is clear.
+\end{proof}
+\begin{theorem}[F \& M Riesz]
+	Let $\mu$ be a signed measure on $[-\pi, \pi]$.
+	If $\hat{\mu}(-n) = \frac{1}{2 \pi} \int_{0}^{2 \pi} e^{i n \theta}\ d \mu(\theta) = 0$ then $\mu$ is absolutely continuous.
+\end{theorem}
+Define $f = P[\mu]$ then,
+\[
+	f(r e^{i \theta})
+	= \sum_{-\infty}^\infty a_n r^{|n|} e^{i n \theta}
+	= \sum_{n = 0}^\infty a_n r^n e^{i n \theta}
+\]
+is holomorphic.
+$f \in \Hh^1$ as,
+\[
+	\sup_{0 < r < 1} \int_{-\pi}^{\pi} |f(r e^{i \theta})|\ d \theta
+	= \lVert \mu \rVert_{TV}
+\]
+where $\lVert \mu \rVert_{TM}$ is the total variation of the measure.
+$f = B \cdot g$, $B$ a Blaschke product, $g$ has no zeroes.
+then $f = B h^2$ then $h \in \Hh^2$.
+Since $g$ is zero-free and $\DD$ is simply-connected there exists $h$ holomorphic such that $g = h^2$.
+Let $f(e^{i \theta}) = \lim_{r \to 1^-} f(r e^{i \theta})$ and we need to check that,
+\[
+	\lim_{r \to 1^-} \int_{-\pi}^{\pi} |f(e^{i \theta}) - f(r e^{i \theta})|\ d \theta = 0
+\]
+Observe that,
+\begin{align*}
+	\int_{-\pi}^{\pi} |f(e^{i \theta}) - f(r e^{i \theta})|\ d \theta
+	& = \int_{-\pi}^{\pi} |B(e^{i \theta}) h {(e^{i \theta})}^2 - B(r e^{i \theta}) h {(r e^{i \theta})}^2|\ d \theta \\
+	& \le \int_{-\pi}^{\pi} |B(e^{i \theta}) - B(r e^{i \theta})| \cdot |h {(e^{i \theta})}^2|\ d \theta + \int_{-\pi}^{\pi} |B(e^{i \theta})| \cdot |h {(e^{i \theta})}^2 - h {(r e^{i \theta})}^2|\ d \theta
+\end{align*}
+We call these two added integrals $I$ and $I\!I$ then $I$ tends to $0$ by Lebesgue's dominated convergence theorem:
+Almost everywhere the integrand tends to $0$.
+As for $I\!I$ $|B(r e^{i \theta})| = 1$ then,
+\[
+	I\!I
+	\le \int_{-\pi}^{\pi} |h(e^{i \theta}) - h(r e^{i \theta})| \cdot |h(e^{i \theta}) + h(r e^{i \theta})|\ d \theta
+	\le \left( \int_{-\pi}^{\pi} |h(e^{i \theta}) - h(r e^{i \theta}) | \right) \cdot \left( \int_{-\pi}^{\pi} |h(e^{i \theta}) + h(r e^{i \theta})| \right)
+\]
+The first part tends to $0$ as $r \to 1^-$ since $h \in \HH^2$.
+The second part $= \lVert h + h_r \rVert_{L^2} \le \lVert h \rVert_{L^2} + \lVert h_r \rVert_{L^2} \le 2 \lVert h \rVert_{L^2}$.
+
+\subsection{Inner functions}
+A holomorphic function $f : \DD \to \DD$ is \textbf{inner} if for almost every $\theta \in [-\pi, \pi)$, $\lim_{r \to 1} f(r e^{i \theta})$ exists and is unimodular ($\in \partial \DD$). \\
+Any infinite Blaschke product.
+A singular inner functions:
+\[
+	S_{\mu}
+	= \exp\left( -\frac{1}{2 \pi} \int_{-\pi}^{\pi} \frac{e^{i \theta} + z}{e^{i \theta} - z}\ d \mu(\theta) \right)
+\]
+where $\mu \ge 0$ is a singular measure on $[-\pi, \pi)$.
+\[
+	|S(z)|
+	= \exp\left( -\frac{1}{2 \pi} \int_{-\pi}^{\pi} \re \frac{e^{i \theta} + z}{e^{i \theta} - z}\ d \mu(\theta) \right)
+	= \exp(P[\mu](z))
+\]
+but $P[\mu](z)$ has a n.t.\ limit $0$ at a.e. $e^{i \theta} \in \partial \DD$.
+\begin{theorem}
+	Any inner function can be expressed as $F = B S_{\mu}$.
+\end{theorem}
+\begin{theorem}
+	If $f \in \Nn$ then $f = B(S_{\mu_1} / S_{\mu_2}) O_h$ where $B$ is a B.P.,\ $S_{\mu_1}, S_{\mu_2}$ are singular inner functions and $O$ outer,
+	\[
+		O_h
+		= \exp\left( \frac{1}{2 \pi} \int_{-\pi}^{\pi} \frac{e^{i \theta} + z}{e^{i \theta} - z} \log h\ d \theta \right)
+	\]
+	for $h \ge 0, \log h \in \Ll^1$.
+\end{theorem}
+
+\subsection{Beurling's theorems}
+Let $E \subseteq \Ll^2(\partial \DD)$ be a closed subspace s.t.,
+\[
+	e^{i \theta} E = E
+\]
+$S f(\theta) = f(\theta) e^{i \theta}$ and $S(E) = E$.
+If $f(\theta) \in E$ then $e^{i \theta} f(\theta) \in E$.
+Conversely, if $g \in E$ there exists $f \in E$ s.t. $e^{i \theta} \cdot f(\theta) = g(\theta)$.
+Then $\exists A \subseteq \partial \DD$ measurable s.t. $E = \chi_A \Ll^2 = \{ \chi_A f \mid f \in L^2 \}$.
+
+Let $\Hh$ be an infinite separable Hilbert space.
+Fix an orthonormal basis ${\{ e_k \}}_{k \in \ZZ}$ and define $S : e_k \mapsto e_{k + 1}$.
+\[
+	S(\sum a_k e_k)
+	- \sum a_k e_{k + 1}
+\]
+What are the $S$-invariant subspaces s.t. $S(E) \subseteq E$?
+
+Then $\exists w, |w| = 1$ a.e.\ s.t. $E = w H^2$.
+
+Suppose $f \in \Nn$, We have seen that the zeros $\{ a_k \}$ of $f$ form a Blaschke sequence,
+Define $B(z) = \prod_{k = 1}^\infty -\frac{\bar{a}_k}{|a_k|} \cdot \frac{z - a_k}{1 - \bar{a}_k z}$.
+Define $g = f / B$.
+Since the zeroes of $f$ are exactly the zeroes of $B$, $g$ is holomorphic on $\DD$.
+This, $f = B g$ where $g$ is zero-free.
+$f \in \Nn \implies g \in \Nn \implies \limsup_{r \to 1^-} \int_{-\pi}^{\pi} | \log |g(r e^{i \theta})|\ d \theta < \infty$.
+Since $g$ is zero-free, $\log g(z)$ admits a single valued holomorphic branch on $\DD$ then $\log |g(z)|$ is holomorphic.
+$\log |g| \in h^1$.
+There is $\mu$ a signed measure,
+\[
+	\log |g(z)|
+	= \frac{1}{2 \pi} \int_{-\pi}^{\pi} \frac{1 - r^2}{1 + r^2 - 2 r \cos(\theta - t)}\ d \mu(t)
+\]
+and
+\[
+	\log g(z)
+	= \frac{1}{2 \pi} \int_{-\pi}^{\pi} \frac{e^{i \theta} - z}{e^{i \theta} + z}\ d \mu(t) + i \alpha
+\]
+then,
+\[
+	f(z)
+	= B(z) \exp\left( \frac{1}{2 \pi} \int_{-\pi}^{\pi} \frac{e^{i \theta} - z}{e^{i \theta} + z}\ d \mu(t) + i \alpha \right)
+\]
+
 \listoftheorems[title=theorems \& definitions,ignoreall,show={theorem,definition},swapnumber,onlynamed={proposition}]
 \end{document}
