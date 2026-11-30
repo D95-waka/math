@@ -1729,5 +1729,237 @@
 ונותר להראות שזו אלגברת חילוק.
 אם $M = S$ פשוט, אז הלמה של שור הראתה שכל הומומורפיזם של $A$־מודולים $S \to S$ היא או אפס או הפיכה, לכן $\End_A(M)$ היא אלגברת חילוק מעל $\FF$.
 
+\section{שיעור 12 --- 30.11.2026}
+\subsection{תורת ודרבורן --- המשך}
+נמשיך בהוכחת משפט ודרבורן.
+\begin{lemma}
+	תהי $A$ אלגברה מעל $\FF$ כלשהי.
+	אם $S$ הוא $A$־מודול פשוט, אז,
+	\[
+		\End_A(n \cdot S)
+		\cong M_n(\End_A(S))
+	\]
+\end{lemma}
+\begin{proof}
+	נחשוב על איברי $n S$ כעמודות באורך $n$ של איברים מ־$S$ ונגדיר,
+	\[
+		\Gamma : M_n(\End_A(S)) \to \End_A(n S)
+	\]
+	על־ידי,
+	\[
+		\Phi
+		= {(\varphi_{i, j})}_{i, j \in {[n]}^2}
+		\implies
+		\Gamma(\Phi)
+		\begin{pmatrix} s_1 \\ \vdots \\ s_n \end{pmatrix}
+		= \begin{pmatrix}
+			\varphi_{1, 1}(s_1) + \varphi_{1, 2}(s_2) + \cdots + \varphi_{1, n}(s_n) \\
+			\vdots \\
+			\varphi_{n, 1}(s_1) + \varphi_{n, 2}(s_2) + \cdots + \varphi_{n, n}(s_n)
+		\end{pmatrix}
+	\]
+	צריך להראות ש־$\Gamma(\Phi)$ אנדומורפיזם של $A$־מודולים, כלומר,
+	\[
+		\Gamma(\Phi)(\bar{s} + \bar{t})
+		= \Gamma(\Phi)(\bar{s}) + \Gamma(\Phi)(\bar{t}),
+		\qquad
+		\Gamma(\Phi)(a \cdot \bar{s})
+		= a \Gamma(\Phi)(\bar{s})
+	\]
+	עבור $a \in A$.
+	$\Gamma$ הוא הומומורפיזם של $\FF$־אלגברות, כלומר הוא שומר על חיבור, כפל ועל $\FF$.
+	בנוסף $\Gamma$ חד־חד ערכית ועל, זאת שכן אם $\psi : n S \to n S$ אז העמודה ה־$i$ של התוצאה תהיה בדיוק,
+	\[
+		\begin{pmatrix} \varphi_{1, i}(s) \\ \vdots \\ \varphi_{n, i}(s) \end{pmatrix}
+		= \psi \left(\begin{smallmatrix} 0 \\ \vdots \\ 0 \\ i \\ 0 \\ \vdots \\ 0 \end{smallmatrix}\right)
+	\]
+\end{proof}
+\begin{lemma}
+	תהי $A$ אלגברה מעל $\FF$ ויהיו $S_1, \ldots, S_r$ מודולים פשוטים מעל $A$ לא איזומורפיים.
+	יהיו $U_i = n_i \cdot S_i$ לכל $i$, וכן,
+	\[
+		U
+		= U_1 \oplus \cdots \oplus U_r
+	\]
+	אז,
+	\[
+		\End_A(U)
+		= \End_A(U_1) \oplus \cdots \oplus \End_A(U_r)
+	\]
+\end{lemma}
+\begin{proof}
+	תהי $\varphi \in \End_A(U)$ ונסמן $\varphi_{i, j}$ עבור,
+	\[
+		\varphi : U_i \to U_1 \oplus \cdots \oplus U_r \xrightarrow{\varphi} U \xrightarrow{\pi_j} U_j,
+		\quad
+		\varphi(x) = (0, \ldots, 0, x, 0, \ldots, 0)
+	\]
+	מתקיים שאם $i \ne j$ אז $\varphi_{i, j} = 0$ שכן כל הומומורפיזם של $A$־מודולים $U_i \to U_j$ הוא אפס מהלמה של שור.
+	אז,
+	\[
+		S_1
+		\to \overbrace{S_i \oplus \cdots \oplus S_i}^{U_i}
+		\xrightarrow{\varphi_{i, j}} U_j
+		\xrightarrow{\pi} S_j,
+		\quad
+		x \mapsto (0, \ldots, 0, x, 0, \ldots, 0)
+	\]
+	והכול אפס כי $S_i \ne S_j$ ולכן לכל $i \in [r]$ מתקיים $\varphi(U_i) \subseteq U_i$.
+	נסמן $\varphi_i = \varphi |_{U_i} : U_i \to U_i$ וניתן להגדיר,
+	\[
+		\Gamma : \End_A(U) \to \End_A(U_1) \oplus \cdots \oplus \End_A(U_r),
+		\qquad
+		\Gamma(\varphi) = (\varphi_1, \ldots, \varphi_r)
+	\]
+	ונותר להוכיח ש־$\Gamma$ הומומורפיזם של $A$־אלגברות, ש־$A$ חד־חד ערכית ושהיא על.
+\end{proof}
+\begin{corollary}
+	תהי $A$ אלגברה מעל $\FF$ פשוטה למחצה.
+	אז,
+	\[
+		\End_A(A)
+		\cong M_{n_1}(D_1) \oplus \cdots \oplus M_{n_r}(D_r)
+	\]
+	איזומורפיזם של $\FF$־אלגברות,
+	כאשר $r$ מספר טיפוסי האיזומורפיזמים של $A$־מודולים פשוטים, נסמן $S_1, \ldots, S_r$, וכן $D_i = \End_A(S_i) = D_i$ כאשר $n_i$ הריבוי של $S_i$ בפירוק של $A$ כ־$A$־מודול.
+\end{corollary}
+\begin{proof}
+	$A$ פשוטה למחצה ולכן בפרט $A$ פשוטה למחצה כ־$A$־מודול, ואז היא סכום של מודולים פשוטים, נניח,
+	\[
+		A
+		\cong n_1 S_1 \oplus \cdots \oplus n_r S_r
+	\]
+	כאשר $S_1, \ldots, S_n$ לא איזומורפיים זה לזה.
+	לכן,
+	\[
+		\End_A(A)
+		\cong \End_A(n_1 S_1) \oplus \End(n_r S_r)
+		\cong M_{n_1}(\End_A(S_1)) \oplus M_{n_r}(\End_A(S_r))
+	\]
+	כאשר האיזומורפיזם הראשון מתקבל מהלמה הראשונה, והאיזומורפיזם השני מתקבל מהלמה השנייה.
+\end{proof}
+נרצה לחקור את ה־$\FF$־אלגברה $\End_A(A)$.
+אלו הם $\varphi : A \to A$, הומומורפיזמים של $A$־מודולים, וכן $\varphi(a) = \varphi(a \cdot 1) = a \varphi(1)$, כלומר $\varphi$ נקבע ביחידות על־ידי $\varphi(1)$.
+ניתן גם לשלוח את $1$ לכל $a \in A$,, ולכן ניתן לזהות את איברי $\End_A(A)$ עם איברי $A$, ונסמן $\varphi_a$ את ההומומורפיזם המקיים $\varphi_a(1) = a$.
+החיבור מקיים,
+\[
+	\varphi_a, \varphi_b \in \End_A(A),
+	\quad
+	\varphi_a + \varphi_b = \varphi_{a + b}
+\]
+כלומר החיבור הוא כמו ב־$A$.
+לגבי הכפל נקבל,
+\[
+	(\varphi_a \circ \varphi_b)(1)
+	= \varphi_a(b \cdot 1)
+	= b \cdot \varphi_a(1)
+	= b a
+	\implies
+	\varphi_a \cdot \varphi_b = \varphi_{b a}
+\]
+כלומר הכפל מתהפך, ולכן אין לנו איזומורפיזם מלא.
+\begin{definition}[אלגברה הפוכה]
+	עבור $\FF$־אלגברה $B$ נגדיר את \textbf{האלגברה ההפוכה} (opposite algebra) $B^{op}$ כקבוצה $B$ עם אותו חיבור ועם הכפל,
+	\[
+		b_1 \circ b_2
+		= b_2 \cdot b_1
+	\]
+	כאשר $b_2 \cdot b_1$ היא פעולה ב־$B$.
+\end{definition}
+נראה שזו אכן $\FF$־אלגברה.
+\begin{proof}
+	הכפל הוא אסוציאטיבי,
+	\[
+		(b_1 \varphi b_2) \circ b_2
+		= (b_3 b_2) b_1
+		= b_1 \varphi (b_2 \varphi b_3)
+	\]
+	היחידה נשארת זהה, ישנו פילוג והשדה משוכן באותו אופן (שכן הוא במרכז).
+\end{proof}
+\begin{proposition}
+	התכונות הבאות מתקיימות עבור אלגברה הפוכה:
+	\begin{enumerate}
+		\item $B^{op} \cong \End_B(B)$ כ־$\FF$־אלגברות
+		\item ${(B^{op})}^{op} \cong B$
+		\item אם $B$ קומוטטיבית אז $B^{op} \cong B$
+		\item אם $D$ אלגברת חילוק אז גם $D^{op}$ אלגברת חילוק
+		\item ${(B_1 \oplus \cdots \oplus B_r)}^{op} \cong B_1^{op} \oplus \cdots \oplus B_r^{op}$
+		\item ${(M_n(B))}^{op} \cong M_n(B^{op})$
+	\end{enumerate}
+\end{proposition}
+\begin{proof}
+	את 1 ראינו, 2 ו־3 ברורים.
+
+	\textbf{4.}
+	לכל $0 \ne d \in D$ אם $e \in D$ הוא הופכי ב־$D$ אז $e$ הופכי גם ב־$D^{op}$
+
+	\textbf{5.}
+	הכפל בסכום ישר של אלגברות מוגדר קורדינטה קורדינטה.
+
+	\textbf{6.}
+	האיזומורפיזם נתון על־ידי שחלוף,
+	\[
+		\psi : {(M_n(B))}^{op} \to M_n(B^{op}),
+		\quad
+		\psi(X) = X^t
+	\]
+	ברור כי $\psi$ חד־חד ערכי, על, שומר על חיבור ועל שדה, ונותר להראות ש־$\psi(X \varphi Y) = \psi(X) \cdot \psi(Y)$.
+	\begin{multline*}
+		{( \psi(X \circ Y) )}_{i, j}
+		= {( {(X \circ Y)}^t )}_{i, j}
+		= {( Y X )}_{j, i}
+		= \sum_{k = 1}^n Y_{j, k} \circ X_{k, i}
+		= \sum_{k = 1}^n X_{k, i} Y_{j, k} \\
+		= \sum_{k = 1}^n {( X^t )}_{i, k} {( Y^t )}_{k, j}
+		= {( X^t \cdot Y^t )}_{i, j}
+		= {( \psi(X) \cdot \psi(Y) )}_{i, j}
+	\end{multline*}
+	וקיבלנו בדיוק את המבוקש.
+\end{proof}
+נחזור להוכחת משפט ודרבורן, נותר להראות את הכיוון הראשון של החלק השני.
+\begin{proof}
+	תהי $A$ אלגברה פשוטה למחצה.
+	מתכונות אלגברה הפוכה,
+	\[
+		A^{op}
+		\cong {(\End_A(A))}^{op}
+	\]
+	מלמה 1,
+	\[
+		\cong {(M_{n_1}(D_1) \oplus \cdots \oplus M_{n_r}(D_r))}^{op}
+	\]
+	מתכונות שוב,
+	\[
+		\cong {(M_{n_1}(D_1))}^{op} \oplus \cdots \oplus {(M_{n_r}(D_r))}^{op}
+		\cong M_{n_1}(D_1^{op}) \oplus \cdots \oplus M_{n_r}(D_r^{op})
+	\]
+	ולפי התכונה הרביעית סיימנו כי גם $D_i^{op}$ היא $\FF$־אלגברת חילוק.
+\end{proof}
+קיבלנו שאם $A$ אלגברה פשוטה למחצה והפירוק שלה כ־$A$־מודולים פשוטים הוא,
+\[
+	A
+	\cong M_{n_1}(D_1) \oplus \cdots M_{n_r}(D_r)
+\]
+כ־$\FF$־אלגברה כאשר $D_i = {(\End_A(S_i))}^{op}$.
+
+עתה נעבור לדוגמות.
+\begin{example}
+	אם $G$ סופית ואבלית ו־$\FF = \CC$ אז,
+	\[
+		\CC[G]
+		\cong M_1(\CC) \oplus \cdots M_1(\CC)
+	\]
+	כ־$\CC$־אלגברות ו־$|G|$ פעמים.
+	למעשה נראה בעתיד שמעל $\CC$ תמיד אלגברת החילוק היא $\CC$.
+	יתר־על־כן, אין $\CC$־אלגברות סוף־מימדיות מעל $\CC$ פרט ל־$\CC$.
+\end{example}
+האיזומורפיזם הזה נקרא טרנספורם פורייה (דיסקרטי), והיא מעביר כפל בחוג החבורה (כמו אינוולוציה) לכפל קורדינטה קורדינטה.
+\begin{example}
+	אלגברת החלוקה (partition algebra) $P_n(\delta)$ מעל השדה $\FF$, כאשר $\delta \in \FF$ ו־$n \in \NN$.
+	האיברים הם צרופים לינאריים מעל $\FF$ של חלוקות של $2 n$ נקודות.
+	למעל אם $n = 2$ אז נבחן את החלוקות של $4$ נקודות, יש בסך הכול $15$ כאלה.
+	הכפל מוגדר על־ידי כפל ב־$\delta$ כל רכיב קשירות שנפל במכפלת הנקודות.
+\end{example}
+
 \listoftheorems[title=הגדרות ומשפטים,ignoreall,show={theorem,definition},swapnumber,onlynamed={proposition}]
 \end{document}
