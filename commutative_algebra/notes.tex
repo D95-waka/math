@@ -14,6 +14,7 @@
 \DeclareMathOperator\Frac{Frac}
 \DeclareMathOperator\Mor{Mor}
 \DeclareMathOperator\Ann{Ann}
+\DeclareMathOperator\lc{lc}
 
 \begin{document}
 \maketitle
@@ -3024,10 +3025,329 @@ $C(X) |_x$ הוא חוג, ואפילו אלגברה מעל $\RR$.
 	יהי $\{ N_i \}$ אוסף לא ריק של תת־מודולים, ונניח בשלילה שאין בו איבר מקסימלי.
 	יהי $i_1 \in I$ איבר כלשהו, ולכן מאי־מקסימליות של $N_{i_1}$ ולכן קיים $i_2$ כך ש־$N_{i_2}$ מכיל את $N_{i_1}$, ונמשיך כך תוך התבססות על אי־המקסימליות ונקבל סדרה $N_{i_1} \subsetneq N_{i_2} \subsetneq \cdots$.
 	אבל זו סתירה לתנאי השני.
-
-	$3 \implies 1$:
-	יופיע בשיעור הבא
 \end{proof}
+
+\section{שיעור 13 --- 1.12.2026}
+\subsection{מודולים נתריים}
+נמשיך את ההוכחה של שקילות ההגדרה של מודול נתרי.
+\begin{proof}
+	$3 \implies 1$:
+	יהי $N \subset M$.
+	נניח שבכל אוסף של תת־מודולים יש איבר מקסימלי, ונסמן את $\Aa$ להיות אוסף כל תת־המודולים הנוצרים סופית של $N$, ונבחין כי הוא לא טריוויאלי כי $\{ 0 \} \in \Aa$.
+	יהי $P$ איבר מקסימלי של $\Aa$, אם $N = P$ אז $N$ נוצר־סופית וסיימנו.
+	אחרת קיים $x \in N \setminus P$, וכן $N = \langle x_1, \ldots, x_n \rangle$, אז $P \subsetneq \langle x_1, \ldots, x_n, x \rangle$ בסתירה למקסימליות.
+\end{proof}
+\begin{remark}
+	$2 \implies 3$ בהוכחה מצריך שימוש באקסיומת הבחירה, ללא אקסיומת הבחירה $3 \implies 2 \implies 1$ אבל התנאים אינם בהכרח שקולים.
+	אנחנו לא נעסוק במקרים אלה, ונניח ששלושת התנאים שווים.
+\end{remark}
+\begin{example}
+	הבאים הם מודולים נתריים:
+	\begin{enumerate}
+		\item מרחב וקטורי $V$ מעל שדה $F$ נתרי אם ורק אם $\dim V < \infty$
+		\item $\ZZ$ האו מודול נתרי מעל עצמו: כל תת־מודול (אידאל) נוצר על־ידי איבר אחד ובפרט נוצר סופית
+		\item אם $F$ שדה אז $A = F[x_1, x_2, \ldots]$ (אינסוף משתנים) אז $A$ אינו נתרי כמודול מעל עצמו, לדוגמה האידאל $(x_1, x_2, \ldots)$ אינו נוצר סופית.
+	\end{enumerate}
+\end{example}
+\begin{proposition}
+	למודול נתרי התכונות הבאות:
+	\begin{enumerate}
+		\item כל תת־מודול של מודול נתרי הוא נתרי
+		\item מודול מנה של מודול נתרי הוא נתרי
+		\item הרחבה (extension) של מודולים נתריים היא מודול נתרי, \\
+			כאשר $M$ נקרא הרחבה של $P$ על־ידי $N$ אם יש סדרה מדויקת $0 \to N \to M \to P \to 0$
+		\item סכום סופי של תת־מודולים נתריים של מודול הוא נתרי
+	\end{enumerate}
+\end{proposition}
+\begin{proof}
+	\textbf{1.}
+	יהי $M$ נתרי ויהי $N \subset M$, אז כל תת־מודול של $N$ הוא תת־מודול של $M$ ולכן נוצר סופית, לכן $N$ נתרי.
+
+	\textbf{2.}
+	יהי $N \subset M$ תת־מודול, ונסמן את $\pi : M \to M / N$ העתקת המנה.
+	תהי $Q_1 \subset Q_2 \subset \cdots$ סדרה עולה של תתי־מודולים של $M / N$, אז $\pi^{-1}(Q_1) \subset \pi^{-1}(Q_2) \subset \cdots$ עולה ולכן מתייצבת ולכן $Q_i = \pi(\pi^{-1}(Q_i))$ גם מתייצבת ונסיק ש־$M / N$ נתרי.
+
+	\textbf{3.}
+	נניח ללא הגבלת הכלליות,
+	\[
+		0
+		\to N
+		\xrightarrow{\text{שיכון}} M
+		\xrightarrow{\pi} M / N
+		\to 0
+	\]
+	וכן ש־$N, M / N$ נתריים.
+	צריך להוכיח ש־$M$ נתרי.
+	תהי סדרה $M_1 \subset M_2 \subset \cdots$ סדרה עולה של תתי־מודולים של $M$.
+	נבחן את הסדרות $M_i \cap N$ (סדרה עולה של תתי־מודולים של $N$) ו־$\pi(M_i)$ (סדרה עולה של תתי־מודולים של $M / N$).
+	לפי ההנחה שתי הסדרות מתייצבות, אז קיים $i_0$ כך שלכל $i \ge i_0$ מתקיים $M_i \cap N = M_{i_0} \cap N$ וכן $\pi(M_i) = \pi(M_{i_0})$.
+	נראה שלמעשה $M_i = M_{i_0}$ לכל $i \ge i_0$. \\
+	$M_{i_0} \subset M_i$, נניח בשלילה קיים $x \in M_i \setminus M_{i_0}$, ולכן $\pi(x) \in \pi(M_i) = \pi(M_{i_0})$.
+	לכן קיים $y \in M_{i_0}$ כך שמתקיים $x - y \in N \cap M_i = N \cap M_{i_0}$, אז $x = y + (x - y) \in M_{i_0}$ בסתירה.
+
+	\textbf{4.}
+	מספיק להראות שאם שני תת־מודולים $N_1, N_2 \subset M$ נתריים אז $N_1 + N_2$ נתרי.
+	$N_1 \oplus N_2$ נתרי כי הוא הרחבה של $N_1$ על־ידי $N_2$, ו־$N_1 + N_2 \cong N_1 \oplus N_2 / \{ (x, x) \mid x \in N_1 \cap N_2 \}$ ולכן נתרי מהתכונה השנייה.
+\end{proof}
+
+\subsection{חוגים נתריים}
+בפרק זה נניח שכל החוגים הם חילופיים.
+\begin{definition}[חוג נתרי]
+	חוג $A$ נקרא נתרי אם הוא מודול נתרי מעל עצמו. \\
+	במילים אחרות, התנאים השקולים הבאים מתקיימים:
+	\begin{enumerate}
+		\item כל אידאל $I \triangleleft A$ נוצר־סופית
+		\item כל שרשרת עולה של אידאלים מתייצבת
+		\item כל אוסף לא ריק של אידאלים מכיל איבר מקסימלי ביחס להכלה
+	\end{enumerate}
+\end{definition}
+\begin{remark}
+	תת־מודול של $A$ מעל עצמו הוא בדיוק אידאל.
+\end{remark}
+\begin{example}
+	הבאים דוגמות לחוגים נתריים:
+	\begin{enumerate}
+		\item כל שדה $F$
+		\item $\ZZ$ (כל אידאל נוצר על־ידי איבר בודד)
+		\item $F[x]$ כאשר $F$ שדה
+	\end{enumerate}
+\end{example}
+מהצד השני,
+\begin{example}
+	$F[x_1, x_2, \ldots]$ (אינסוף משתנים) הוא לא נתרי.
+\end{example}
+\begin{proposition}
+	יהי $A$ חוג נתרי, ו־$M$ מודול מעליו, אז $M$ הוא מודול נתרי אם ורק אם הוא נוצר סופית.
+\end{proposition}
+\begin{proof}
+	אם $M$ נתרי אז הוא בפרט נוצר סופית.
+
+	בכיוון ההפוך נניח ש־$M$ נוצר סופית, $M = \langle x_1, \ldots, x_n \rangle$, אז $M = \sum_i^n N_i$ עבור $N_i = \langle x_i \rangle$.
+	אז,
+	\[
+		N_i
+		\cong A / \Ann(x_i)
+	\]
+	מתקבל על־ידי $a x_i \leftrightarrow a$ וכאשר $\Ann(x_i) = \{ a \in A \mid a x_i \in 0 \}$.
+	$A$ נתרי אז $N_i$ נתרי אז $M$ נתרי.
+\end{proof}
+\begin{theorem}[הבסיס של הילברט]
+	יהי $A$ חוג נתרי, אז $F[x_1, \ldots, x_n]$ גם נתרי.
+\end{theorem}
+\begin{proof}
+	מספיק להראות ש־$A[x]$ נתרי ואז נקבל את הטענה באינדוקציה, זאת שכן,
+	\[
+		A[x_1, \ldots, x_{n + 1}]
+		\cong A[x_1, \ldots, x_n][x_{n + 1}]
+	\]
+	נניח ש־$A$ נתרי ונרצה להראות שכל אידאל של $A[x]$ נוצר סופית.
+
+	לכל פולינום $f = \sum_{i = 0}^n a_i x^i$ כך ש־$a_n \ne 0$ אנו נסמן $\lc(f) = a_n$ (lc for leading coefficient).
+	נגדיר גם ש־$\lc(0) = 0$.
+	יהי $J = \{ \lc(f) \mid f \in I \}$, ונראה ש־$J \triangleleft A$. \\
+	עבור $a \in A$, אם $a \lc(f) \ne 0$ אז $\lc(a f) = a \lc(f)$ ולכן $A J \subset J$.
+	נניח ש־$f, g \in I$ כך ש־$0 \le \deg f \le \deg g$, ונניח ש־$\lc(f) + \lc(g) \ne 0$, אז,
+	\[
+		\lc(f) + \lc(g)
+		= \lc(x^{\deg g - \deg f} f + g)
+		\in J
+	\]
+	זאת שכן $x^{\deg g - \deg f} f + g \in I$, נסיק ש־$J \triangleleft A$. \\
+	$A$ נתרי ולכן נוכל לכתוב $J = (\lc(f_1), \ldots, \lc(f_m))$ עבור $f_i \in I$. \\
+	נסמן $d = \max\{ \deg f_i \mid i \le m \}$ ונראה ש־$I = (f_1, \ldots, f_m) + (I \cap A{[x]}_{< d})$ כאשר,
+	\[
+		A{[x]}_{< d}
+		= \{ h \in A[x] \mid \deg h < d \}
+	\]
+	נראה טענה זו באינדוקציה על מעלת $f$ שכל $f \in I$ נמצא בביטוי זה. \\
+	אם $\deg f < d$ אז זה ברור. \\
+	יהי $f \in I$, אז $\lc(f) = \sum_i^m a_i \lc(f_i)$ כאשר $a_i \in A$, ונניח ש־$\deg f \ge d$.
+	נבחן את $g = f - \sum_1^m a_i x^{\deg f - \deg f_i} f_i$
+	$\deg g < \deg f$ כי ביטלנו את הגורם המוביל, ולכן אפשר להניח באינדוקציה שמתקיים,
+	\[
+		g \in (f_1, \ldots, f_m) + (I \cap A{[x]}_{< d})
+	\]
+	ולכן,
+	\[
+		f \in g + (f_1, \ldots, f_m)
+		\subset (f_1, \ldots, f_m) + (I \cap A{[x]}_{< d})
+	\]
+	כעת כ־$A$־מודולים, $A{[x]}_{< d} \cong A^d$, ולכן נתרי כ־$A$־מודול, לכן גם תת־המודול $A{[x]}_{< d} \cap I$ הוא $A$־מודול נתרי, ולכן,
+	\[
+		A{[x]}_{< d} \cap I
+		= \langle g_1, \ldots, g_k \rangle_A
+	\]
+	אז,
+	\[
+		I
+		= (f_1, \ldots, f_m) + \langle g_1, \ldots, g_k \rangle_A
+		\subset (f_1, \ldots, f_m, g_1, \ldots, g_k)
+	\]
+	מצד שני $f_i, g_j \in I$ ולכן $I = (f_1, \ldots, f_m, g_1, \ldots, g_k)$.
+\end{proof}
+\begin{definition}[אלגברה נוצרת סופית]
+	יהי $A$ חוג ותהי $B$ אלגברה מעל $B$, נאמר ש־$B$ נוצרת סופית (כאלגברה) אם קיימים $t_1, \ldots, t_n \in B$ כך שמתקיים,
+	\[
+		B
+		= \{ f(t_1, \ldots, t_n) \mid f \in A[x_1, \ldots, x_n] \}
+	\]
+	כאשר זוהי תת־האלגברה המינימלית של $B$ המכילה את $t_1, \ldots, t_n$.
+\end{definition}
+\begin{corollary}
+	אם $A$ נתרי ו־$B$ אלגברה נוצרת סופית מעל $A$, אז $B$ נתרי.
+\end{corollary}
+\begin{proof}
+	$B \cong A[x_1, \ldots, x_n] / I$ עבור $I = \ker( f \mapsto f(t_1, \ldots, t_n) )$.
+	$A[x_1, \ldots, x_n]$ נתרי ומנה של חוג נתרי היא נתרית (כי סדרה עולה של אידאלים ב־$B / I$ מתאימה לסדרה עולה של אידאלים ב־$B$).
+\end{proof}
+\begin{corollary}
+	יהי $K$ שדה סגור אלגברית ותהי $S \subset K[\bar{x}] = K[x_1, \ldots, x_n]$ מערכת משוואות.
+	נסמן,
+	\[
+		V
+		= Z(S)
+		= \{ a \in K^n \mid \forall f \in S,\ f(a) = 0 \}
+	\]
+	אז קיימת $S_0 \subset S$ סופית כך ש־$Z(S) = Z(S_0)$. \\
+	כלומר, כל קבוצה אלגברית אפשר להגדיר על־ידי מערכת סופית של משוואות.
+\end{corollary}
+\begin{proof}
+	לפי משפט הבסיס של הילברט $K[\bar{x}]$ נתרי.
+	נניח בשלילה שלכל $S_0 \subset S$ סופית מתקיים $Z(S_0) \supsetneq Z(S)$, וניקח $f_1 \in S$.
+	קיים $a \in Z(f_1) \setminus V$, וקיים $f_2 \in S$ כך ש־$f_2(a) \ne 0$ (אחרת $a \in V$). \\
+	$V \subsetneq Z(f_1, f_2) \subsetneq Z(f_1)$, ונוכל ברקורסיה לבנות סדרה $f_3, f_4, \ldots$ כך שמתקיים,
+	\[
+		Z(f_1)
+		\supsetneq Z(f_1, f_2)
+		\supsetneq Z(f_1, f_2, f_3)
+		\supsetneq \cdots
+	\]
+	נסמן $I_k = I(Z(f_1, \ldots, f_k))$ אז $I_1 \subsetneq I_2 \subsetneq \cdots$ וזו סתירה לנתריות של $K[\bar{x}]$.
+\end{proof}
+\begin{corollary}
+	תהי $K^n \supset V_1 \supset V_2 \supset \cdots$ סדרה יורדת של קבוצות אלגבריות, אז היא מתייצבת.
+\end{corollary}
+\begin{proof}
+	$I(V_1) \subset I(V_2) \subset \cdots$ מתייצבת ואז $V_i = Z(I(V_i))$ מתייצבת.
+\end{proof}
+\begin{definition}[מרחב טופולוגי נתרי]
+	מרחב טופולוגי נקרא \textbf{נתרי} אם כל סדרה יורדת של קבוצות סגורות מתייצבת.
+\end{definition}
+\begin{exercise}
+	הראו שאם מרחב טופולוגי הוא נתרי אז הוא קומפקטי.
+\end{exercise}
+בפרט $K^n$ עם טופולוגיית זריצקי הוא נתרי.
+למרות זאת, $\RR^n, \CC^n$ בטופולוגיה הסטנדרטית הם \textbf{לא} נתריים.
+\begin{corollary}
+	תהי $V$ קבוצה אלגברית, אז $K[V] \cong K[\bar{x}] / I(V)$ חוג הקורדינטות שלה, הוא נתרי (כמנה של מרחב נתרי).
+\end{corollary}
+\begin{proposition}
+	יהי $A$ חוג נתרי, ותהי $S \subset A$ כפלית, אז $S^{-1} A$ נתרי.
+\end{proposition}
+\begin{proof}
+	תהי $J_1 \subset J_2 \subset \cdots$ סדרה עולה של אידאלים ב־$S^{-1} A$, נגדיר את $I_i = \loc^{-1} J_i$.
+	אז $I_1 \subset I_2 \subset \cdots$ מתייצבת ואז בהתאם גם $J_i = S^{-1} I_i$ מתייצבת.
+\end{proof}
+\begin{remark}
+	השתמשנו בעובדה ש־$\loc \loc^{-1} J = J$ לכל $J \triangleleft S^{-1} A$.
+\end{remark}
+\begin{corollary}
+	אם $V \subset K^n$ אלגברית ו־$V \subset K^n$ אלגברית אי־פריקה, אז,
+	\[
+		O_{V, W}
+		= K{[V]}_{I(W) \mod I(V)}
+	\]
+	נתרי (מיקום של $K[V]$, וזהו חוג נתרי).
+\end{corollary}
+
+\subsection{אידאלים אי־פריקים ואידאלים פרימריים}
+יהי $A$ חוג.
+\begin{definition}[אידאל אי־פריק]
+	אידאל $I \triangleleft A$ לא טריוויאלי נקרא \textbf{אי־פריק} אם לא ניתן להציג $I = J \cap K$ כאשר $I \subsetneq J, K \triangleleft A$.
+\end{definition}
+\begin{proposition}
+	אם $P \triangleleft A$ הוא ראשוני, אז הוא אי־פריק.
+\end{proposition}
+\begin{proof}
+	נניח בשלילה ש־$P = J \cap K$ עבור $P \subsetneq J, K \triangleleft A$, ויהיו $a \in J \setminus P$ ו־$b \in K \setminus P$.
+	אז $a b \in J \cap K \implies a b \in P$, בסתירה לראשוניות $P$.
+\end{proof}
+הכיוון ההפוך לא נכון, נראה דוגמה לכך.
+\begin{example}
+	האידאל $(p^k) \triangleleft \ZZ$ עבור $k \ge 1$ ו־$p$ ראשוני, הוא אידאל אי־פריק.
+	נסמן,
+	\[
+		(p^k)
+		= (m) \cap (n)
+	\]
+	כאשר $p^k = \lcm(m, n)$, לכן $m = p^a, n = p^b$ ולכן אם $k = \max\{a, b\}$ אז $(p^k) = (m)$ או $(p^k) = (n)$.
+
+	להיפך, כל אידאל אי־פריק ב־$\ZZ$ הוא מצורה זו או $(0)$ (תרגיל).
+\end{example}
+\begin{proposition}
+	יהי $A$ חוג נתרי ויהי $I \triangleleft A$ אידאל ממש, אז קיימים $J_1, \ldots, J_k \triangleleft A$ אי־פריקים כך שמתקיים,
+	\[
+		I
+		= J_1 \cap \cdots \cap J_k
+	\]
+\end{proposition}
+\begin{proof}
+	נגדיר את הקבוצה $S$ של האידאלים ממש שאינם חיתוך סופי של אידאלים אי־פריקים.
+	אם $S = \varnothing$ אז סיימנו, אחרת קיים ב־$S$ איבר מקסימלי ביחס ההכלה, נסמנו $I$.
+	$I$ אינו אי־פריק, $I = J \cap K$ עבור $I \subsetneq J, K \triangleleft A$, ממקסימליות $J, K \notin S$ כלומר $J_j, K_i$ אי־פריקים וכן,
+	\[
+		K = K_1 \cap \cdots K_n,
+		\qquad
+		J = J_1 \cap \cdots J_m
+	\]
+	ולכן $I = J \cap K = J_1 \cap \cdots J_m \cap K_1 \cap \cdots K_m \notin S$ בסתירה.
+\end{proof}
+\begin{definition}[אידאל פרימרי]
+	אידאל $I \triangleleft A$ לא טריוויאלי נקרא \textbf{פרימרי} (primary) אם לכל $a, b \in A$ כך ש־$a, b \in I$ מתקיים $a \in I$ או $b \in I$ או $a, b \in \sqrt{I}$.
+\end{definition}
+באופן שקול ההגדרה היא ש־$I$ לא טריוויאלי, וכן שכל מחלק אפס ב־$A / I$ הוא נילפוטנטי.
+\begin{example}
+	הבאים אידאלים פרימריים:
+	\begin{enumerate}
+		\item $(p^k) \triangleleft \ZZ$
+		\item כל אידאל ראשוני
+	\end{enumerate}
+\end{example}
+\begin{proposition}
+	אם $I$ פרימרי אז $\sqrt{I}$ ראשוני.
+\end{proposition}
+\begin{proof}
+	יהיו $a, b \in I$ כך ש־$a b \in \sqrt{I}$, וצריך להראות שגם $a, b \in \sqrt{I}$.
+	קיים $n \in \NN$ כך ש־$a^n b^n \in I$, מפרימריות או ש־$a^n \in I$ ואז $a \in \sqrt{I}$ או ש־$b^n \in \sqrt{I}$ ולכן $b \in \sqrt{I}$, או ש־$a^n, b^n \in \sqrt{I}$ ואז $a \in \sqrt{\sqrt{I}} = \sqrt{I}$.
+\end{proof}
+\begin{notation}
+	$I \triangleleft A$ נקרא $P$־פרימרי עבור $P \triangleleft A$ ראשוני אם הוא פרימרי ו־$\sqrt{I} = P$.
+\end{notation}
+\begin{example}
+	תהי $V \subset K^n$ קבוצה אלגברית אי־פריקה (עבור $K$ סגור אלגברית), ו־$P = I(V)$.
+	נבחן את,
+	\[
+		Q
+		= \{ f \in K[\bar{x}] \mid f|_V \equiv 0, \forall 1 \le i \le n,\ \frac{\partial f}{\partial x_i} |_V \equiv 0 \}
+	\]
+	נראה ש־$Q$ הוא $P$־פרימרי.
+	נניח ש־$f g \in Q \subset P$, $f g \in P$ ולכן או ש־$f \in P$ או ש־$q \in P$, נניח בלי הגבלת הכלליות ש־$g \in P$, ולכן $g |_V \equiv 0$.
+	$\sqrt{Q} = P$ שכן $P^2 \subset Q \subset P$, צריך להראות ש־$f \in Q$ או $g \in Q$ או $f g \in \sqrt{Q} = P$.
+	אם $g \in Q$ אז סיימנו, לכן נניח ש־$g \notin Q$.
+	אם $f \in P$ אז שוב סיימנו, אחרת,
+	\[
+		0
+		= \frac{\partial f g}{\partial x_i}
+		= f \frac{\partial g}{\partial x_i} + \overbrace{g \frac{\partial f}{\partial x_i}}^{\in P}
+	\]
+	לכן או $f \in P$ (סתירה) או ש־$\frac{\partial g}{\partial x_i} \in P$ לכל $i$, כלומר $\frac{\partial g}{\partial x_i} |_V = 0$ ולכן $g \in Q$ בסתירה.
+\end{example}
+\begin{proposition}
+	יהי $I \triangleleft A$ אידאל כך ש־$m = \sqrt{I}$ מקסימלי, אז $I$ פרימרי.
+\end{proposition}
+\begin{example}
+	יהי $K$ שדה, $A = K[x, y]$ ונגדיר את $I = (x^2, x y, y^7)$, אז $I$ פרימרי, זאת שכן $\sqrt{I} = (x, y)$ הוא מקסימלי.
+\end{example}
 
 \listoftheorems[title=הגדרות ומשפטים,ignoreall,show={theorem,definition},swapnumber,onlynamed={proposition}]
 \end{document}
