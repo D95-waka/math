@@ -225,10 +225,11 @@
 	}
 \fi
 
-% import lua and start of document
-\directlua{common = require ('../common')}
-
-\GetEnv{AUTHOR}
+\newcommand{\AUTHOR}{
+	\directlua{
+		tex.write(os.getenv("AUTHOR") or "") -- % chktex 8 chktex 18 chktex 36
+	}
+}
 
 % headers
 \author{\AUTHOR}
