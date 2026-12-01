@@ -1961,5 +1961,109 @@
 	הכפל מוגדר על־ידי כפל ב־$\delta$ כל רכיב קשירות שנפל במכפלת הנקודות.
 \end{example}
 
+\section{שיעור 13 --- 1.12.2026}
+ראינו שאם $A$ פשוטה למחצה מעל $\FF$ ואם,
+\[
+	A
+	\cong n_1 S_1 \oplus \cdots \oplus n_r S_r
+\]
+עבור $S_1, \ldots, S_r$ פשוטים ולא איזומורפיים אז,
+\[
+	A
+	\cong M_{n_1}(D_1) \oplus \cdots \oplus M_{n_r}(D_r) 
+\]
+איזומורפיזם כ־$\FF$ אלגברה,
+כאשר $D_i \cong {(\End_A(S_i))}^{op}$.
+נשים לב ש־$S_i \cong D_i^{n_i} \cong \{ {(x_1, \ldots, x_n)}^t \mid x_1, \ldots, x_n \in D_i \}$.
+לכן $\dim_\FF S_i = n_1 \cdot \dim_\FF D_i$.
+\begin{example}
+	נדון שוב ב־$\RR[Q]$, כאשר $Q$ חבורת הקוונטרניונים, טענו כי,
+	\[
+		\RR[Q]
+		\cong M_1(\RR) \oplus M_1(\RR) \oplus M_1(\RR) \oplus M_1(\RR) \oplus M_1(\HH)
+	\]
+	מתקיים $Q / [Q, Q] = Q / \{ \pm 1 \} \cong C_2 \times C_2$, ולכן נוכל לקחת את השרשרת $Q \to Q / \{ \pm 1 \} \to \GL_1(\RR) \cong \RR^*$.
+	ההצגה ה־$4$־מימדית של $Q$ מעל $\RR$ היא,
+	\[
+		Q \to \GL(\HH),
+		\qquad
+		q \mapsto (h \mapsto q . h)
+	\]
+	אז הפירוק של $\RR[Q]$ כ־$\RR[Q]$־מודול הוא,
+	\[
+		\RR[Q]
+		\cong S_1 \oplus S_2 \oplus S_3 \oplus S_4 \oplus S_5
+	\]
+	כאשר $S_i$ הוא חד־מימדי והצגה של $C_2 \times C_2$ עבור $i \le 4$ ו־$S_5$ הוא $4$־מימדי.
+\end{example}
+\begin{corollary}
+	עבור חבורה סופית $G$ ו־$\Char \FF \nmid |G|$ אז,
+	\[
+		|G|
+		= \sum_{i = 1}^r n_i^2 \dim_\FF D_i
+	\]
+\end{corollary}
+
+\subsection{תורת ודרבורן מעל שדה סגור אלגברית}
+\begin{theorem}[אנדומורפיזם של אלגברה מעל שדה סגור אלגברית]
+	אם $\FF$ סגור אלגברית ו־$A$ היא אלגברה מעל $\FF$ ו־$S$ מודול פשוט מעל $A$ אז,
+	\[
+		\End_A(S)
+		\cong \FF
+	\]
+\end{theorem}
+\begin{proof}
+	יהי $\varphi : S \to S$ הומומורפיזם של $A$־מודולים.
+	לפולינום האופייני של $\varphi$ יש שורש ב־$\FF$ (כי $\FF$ סגור אלגברית), נסמן שורש כזה כ־$\lambda \in \FF$.
+	אז להעתקה $\varphi - \varphi_\lambda : S \to S$ כאשר $\varphi_{\lambda} : S \to S, \varphi_{\lambda}(s) = \lambda . s$ יש וקטור שונה מאפס שהוא מאפס, כלומר $\ker(\varphi - \varphi_\lambda) \ne \{ 0 \}$.
+	אבל $S$ פשוט ולכן $\ker(\varphi - \varphi_{\lambda}) = S$, כלומר $\varphi = \varphi_{\lambda}$.
+	מצד שני נוכל לקבל $\varphi_{\lambda}$ לכל $\varphi \in \FF$, ולכן נקבל שיכון $\FF \hookrightarrow \End_A(S)$, כלומר נובע ש־$\End_A(S) \cong \FF$.
+\end{proof}
+\begin{corollary}
+	אם $\FF$ שדה סגור אלגברית ו־$A$ היא אלגברה פשוטה למחצה מעל $\FF$ ונניח ש־$A \cong n_1 S_1 \oplus \cdots \oplus n_r S_r$ עבור $S_1, \ldots, S_r$ פשוטים ולא איזומורפיים אז,
+	\begin{enumerate}
+		\item $A \cong M_{n_1}(\FF) \oplus \cdots \oplus M_{n_r}(\FF)$
+		\item המימד של $S_i$ מעל $\FF$ הוא $n_i$ (הריבוי של $S_i$ שווה למימד)
+		\item $\dim_\FF A = \sum_{i = 1}^r n_i^2$
+	\end{enumerate}
+\end{corollary}
+\begin{theorem}[הצגה של חבורה סופית מעל שדה סגור אלגברית]
+	תהי הצגה של חבורה סופית $G$ מעל שדה סגור אלגברית $\FF$ עם תנאי משקה ($\Char \FF \nmid |G|$).
+	אז,
+	\[
+		\FF[G]
+		\cong M_{n_1}(\FF) \oplus \cdots \oplus M_{n_r}(\FF),
+		\quad
+		g \mapsto (\rho_1(g), \ldots, \rho_r(g))
+	\]
+\end{theorem}
+\begin{corollary}
+	לכל הצגה אי־פריקה $\rho : G \to \GL_n(\FF)$ מתקיים שהמטריצות $\{ \rho(g) \mid g \in G \}$ פורשות את כל $M_n(\FF)$.
+\end{corollary}
+\begin{theorem}[מספר הצגות אי־פריקות]
+	מספר ההצגות האי־פריקות של $G$ מעל $\FF$ (עד כדי שקילות) שווה למספר מחלקות הצמידות ב־$G$.
+\end{theorem}
+\begin{proof}
+	נחשב את מימד המרכז של $\FF[G]$ (כמרחב וקטורי מעל $\FF$) בשתי דרכים.
+	לפי אגף ימין,
+	\[
+		Z(M_{n_1}(\FF) \oplus \cdots \oplus M_{n_r}(\FF))
+		= Z(M_{n_1}(\FF)) \oplus \cdots \oplus Z(M_{n_r}(\FF))
+		= \FF \oplus \cdots \oplus \FF
+		= \FF^r
+	\]
+	ולכן מימד המרכז הוא $r$, אך לפי אגף שמאל אם $\sum \alpha_g g$ במרכז, אז לכל $h \in G$,
+	\[
+		h \left(\sum \alpha_g g\right) h^{-1}
+		= \sum \alpha_g
+		= \sum \alpha_g (h g h^{-1})
+	\]
+	ולכן $\sum \alpha_g g$ במרכז של $\FF[G]$, לכן לכל מחלקת צמידות יש אותו מקדם וקיבלנו,
+	\[
+		\dim_\FF Z(\FF[G])
+		= \# \text{conjugacy classes}
+	\]
+\end{proof}
+
 \listoftheorems[title=הגדרות ומשפטים,ignoreall,show={theorem,definition},swapnumber,onlynamed={proposition}]
 \end{document}
