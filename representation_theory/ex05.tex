@@ -1,0 +1,694 @@
+\input{../article_base.tex}
+\title{פתרון מטלה 05 --- יסודות בתורת ההצגות}
+
+\begin{document}
+\maketitle
+\maketitleprint[red]
+
+\question{}
+\subquestion{}
+תהי $A$ אלגברה מעל $\FF$ כלשהי.
+נראה שאם $S$ הוא $A$־מודול פשוט, אז,
+\[
+	\End_A(n \cdot S)
+	\cong M_n(\End_A(S))
+\]
+\begin{proof}
+	נחשוב על איברי $n S$ כעמודות באורך $n$ של איברים מ־$S$ ונגדיר,
+	\[
+		\Gamma : M_n(\End_A(S)) \to \End_A(n S)
+	\]
+	על־ידי,
+	\[
+		\forall \Phi
+		= {(\varphi_{i, j})}_{i, j \in {[n]}^2}:
+		\qquad
+		\Gamma(\Phi) \begin{pmatrix} s_1 \\ \vdots \\ s_n \end{pmatrix}
+		= \begin{pmatrix}
+			\varphi_{1, 1}(s_1) + \varphi_{1, 2}(s_2) + \cdots + \varphi_{1, n}(s_n) \\
+			\vdots \\
+			\varphi_{n, 1}(s_1) + \varphi_{n, 2}(s_2) + \cdots + \varphi_{n, n}(s_n)
+		\end{pmatrix}
+	\]
+	צריך להראות ש־$\Gamma(\Phi)$ אנדומורפיזם של $A$־מודולים, כלומר,
+	\[
+		\Gamma(\Phi)(\bar{s} + \bar{t})
+		= \Gamma(\Phi)(\bar{s}) + \Gamma(\Phi)(\bar{t}),
+		\qquad
+		\Gamma(\Phi)(a \cdot \bar{s})
+		= a \Gamma(\Phi)(\bar{s})
+	\]
+	עבור $a \in A$.
+
+	נבדוק על־ידי הצבה,
+	\begin{align*}
+		\Gamma(\Phi)(\bar{s} + \bar{t})
+		& = \Gamma(\Phi) \begin{pmatrix} s_1 + t_1 \\ \vdots \\ s_n + t_n \end{pmatrix} \\
+		& = \begin{pmatrix}
+			\varphi_{1, 1}(s_1 + t_1) + \varphi_{1, 2}(s_2 + t_2) + \cdots + \varphi_{1, n}(s_n + t_n) \\
+			\vdots \\
+			\varphi_{n, 1}(s_1 + t_1) + \varphi_{n, 2}(s_2 + t_2) + \cdots + \varphi_{n, n}(s_n + t_n)
+		\end{pmatrix} \\
+		& = \begin{pmatrix}
+			\varphi_{1, 1}(s_1) + \cdots + \varphi_{1, n}(s_n) + \varphi_{1, 1}(t_1) + \cdots + \varphi_{1, n}(t_n) \\
+			\vdots \\
+			\varphi_{n, 1}(s_1) + \cdots + \varphi_{n, n}(s_n) + \varphi_{n, 1}(t_1) + \cdots + \varphi_{n, n}(t_n)
+		\end{pmatrix} \\
+		& = \begin{pmatrix}
+			\varphi_{1, 1}(s_1) + \cdots + \varphi_{1, n}(s_n) \\
+			\vdots \\
+			\varphi_{n, 1}(s_1) + \cdots + \varphi_{n, n}(s_n)
+		\end{pmatrix}
+		+ \begin{pmatrix}
+			\varphi_{1, 1}(t_1) + \cdots + \varphi_{1, n}(t_n) \\
+			\vdots \\
+			\varphi_{n, 1}(t_1) + \cdots + \varphi_{n, n}(t_n)
+		\end{pmatrix} \\
+		& = \Gamma(\Phi)(\bar{s}) + \Gamma(\Phi)(\bar{t})
+	\end{align*}
+	כלומר קיבלנו שימור של חיבור, ונראה גם שימור של פעולת כפל,
+	\begin{align*}
+		\Phi(a \bar{s})
+		& = \Gamma(\Phi) \begin{pmatrix} a s_1 \\ \vdots \\ a s_n \end{pmatrix} \\
+		& = \begin{pmatrix}
+			\varphi_{1, 1}(a s_1) + \varphi_{1, 2}(a s_2) + \cdots + \varphi_{1, n}(a s_n) \\
+			\vdots \\
+			\varphi_{n, 1}(a s_1) + \varphi_{n, 2}(a s_2) + \cdots + \varphi_{n, n}(a s_n)
+		\end{pmatrix} \\
+		& = \begin{pmatrix}
+			a (\varphi_{1, 1}(s_1) + \varphi_{1, 2}(s_2) + \cdots + \varphi_{1, n}(s_n)) \\
+			\vdots \\
+			a (\varphi_{n, 1}(s_1) + \varphi_{n, 2}(s_2) + \cdots + \varphi_{n, n}(s_n))
+		\end{pmatrix} \\
+		& = a \begin{pmatrix}
+			\varphi_{1, 1}(s_1) + \varphi_{1, 2}(s_2) + \cdots + \varphi_{1, n}(s_n) \\
+			\vdots \\
+			\varphi_{n, 1}(s_1) + \varphi_{n, 2}(s_2) + \cdots + \varphi_{n, n}(s_n)
+		\end{pmatrix} \\
+		& = a \Gamma(\Phi)(\bar{s})
+	\end{align*}
+	ולכן $\Gamma(\Phi)$ אכן אנדומורפיזם.
+
+	$\Gamma$ הוא הומומורפיזם של $\FF$־אלגברות, כלומר הוא שומר על חיבור, כפל ועל $\FF$.
+	עבור חיבור נסמן $\Psi = {( \psi_{i, j} )}_{i, j \in {[n]}^2}$ ונבדוק שימור,
+	\begin{align*}
+		\Gamma(\Phi + \Psi)(\bar{s})
+		& = \begin{pmatrix}
+			(\varphi_{1, 1} + \psi_{1, 1})(s_1) + \cdots + (\varphi_{1, n} + \psi_{1, n})(s_n) \\
+			\vdots \\
+			(\varphi_{n, 1} + \psi_{n, 1})(s_1) + \cdots + (\varphi_{n, n} + \psi_{n, n})(s_n)
+		\end{pmatrix} \\
+		& = \begin{pmatrix}
+			\varphi_{1, 1}(s_1) + \psi_{1, 1}(s_1) + \cdots + \varphi_{1, n}(s_n) + \psi_{1, n}(s_n) \\
+			\vdots \\
+			\varphi_{n, 1}(s_1) + \psi_{n, 1}(s_1) + \cdots + \varphi_{n, n}(s_n) + \psi_{n, n}(s_n)
+		\end{pmatrix} \\
+		& = \begin{pmatrix}
+			\varphi_{1, 1}(s_1) + \cdots + \varphi_{1, n}(s_n) \\
+			\vdots \\
+			\varphi_{n, 1}(s_1) + \cdots + \varphi_{n, n}(s_n)
+		\end{pmatrix}
+		+ \begin{pmatrix}
+			\psi_{1, 1}(s_1) + \cdots + \psi_{1, n}(s_n) \\
+			\vdots \\
+			\psi_{n, 1}(s_1) + \cdots + \psi_{n, n}(s_n)
+		\end{pmatrix} \\
+		& = \Gamma(\Phi)(\bar{s}) + \Gamma(\Psi)(\bar{s}) \\
+		& = (\Gamma(\Phi) + \Gamma(\Psi))(\bar{s})
+	\end{align*}
+	כפל מתקבל על־ידי בדיקה מהגדרת מכפלת מטריצות ולא נכתוב אותו פה מפאת האורך, נעבור לבדיקת שימור כפל בסקלר כאשר נזהה את $a \in \FF$ כ־$a I \in M_n(\End_A(S))$,
+	\begin{align*}
+		\Gamma(a I)(\bar{s})
+		& = \begin{pmatrix}
+			\phi_a(s_1) + 0(s_2) + \cdots + 0(s_n) \\
+			0(s_1) + \phi_a(s_2) + \cdots + 0(s_n) \\
+			\vdots \\
+			0(s_1) + 0(s_2) + \cdots + \phi_a(s_n)
+		\end{pmatrix} \\
+		& = \begin{pmatrix}
+			a s_1 \\
+			a s_2 \\
+			\vdots \\
+			a s_n
+		\end{pmatrix} \\
+		& = a \begin{pmatrix}
+			s_1 \\
+			s_2 \\
+			\vdots \\
+			s_n
+		\end{pmatrix} \\
+		& = a \bar{s} \\
+		& = (a \cdot \id_{S^n})(\bar{s})
+	\end{align*}
+
+	נראה ש־$\Gamma$ חד־חד ערכית.
+	נניח ש־$\Gamma(\Phi) = 0$ אז נובע שלכל $\bar{s} \in n S$,
+	\begin{align*}
+		\Gamma(\Phi)(\bar{s}) = 0
+		\implies \forall i,\ \sum_{j = 1}^n \varphi_{i, j}(s_j) = 0
+	\end{align*}
+	כלומר לכל $i, j$ על־ידי בחירת $\bar{s}$ כך ש־$s_j = s \in S$ נקבל $\varphi_{i, j}(s) = 0$, כלומר $\varphi_{i, j} \equiv 0$, או באופן שקול $\Phi = 0$.
+	נסיק ש־$\ker \Gamma = \{ 0 \}$ ולכן היא חד־חד ערכית.
+
+	בנוסף $\Gamma$ על, יהי $\psi : n S \to n S$ אנדומורפיזם.
+	נגדיר $\varphi_{i, j}(s) = \psi_i(\delta_j s)$ ונקבל,
+	\[
+		\Gamma(\Phi)(s)
+		= \begin{pmatrix}
+			\varphi_{1, 1}(s_1) + \varphi_{1, 2}(s_2) + \cdots + \varphi_{1, n}(s_n) \\
+			\vdots \\
+			\varphi_{n, 1}(s_1) + \varphi_{n, 2}(s_2) + \cdots + \varphi_{n, n}(s_n)
+		\end{pmatrix}
+		= \begin{pmatrix}
+			\psi_1(\delta_1 s) + \cdots + \psi_1(\delta_n s) \\
+			\vdots \\
+			\psi_n(\delta_1 s) + \cdots + \psi_n(\delta_n s)
+		\end{pmatrix}
+		= \begin{pmatrix}
+			\psi_1(s) \\
+			\vdots \\
+			\psi_n(s)
+		\end{pmatrix}
+		= \psi(s)
+	\]
+	ולכן קיבלנו ש־$\Gamma$ איזומורפיזם.
+\end{proof}
+
+\subquestion{}
+תהי $A$ אלגברה מעל $\FF$ ויהיו $S_1, \ldots, S_r$ מודולים פשוטים מעל $A$ לא איזומורפיים.
+יהיו $U_i = n_i \cdot S_i$ לכל $i$, וכן,
+\[
+	U
+	= U_1 \oplus \cdots \oplus U_r
+\]
+אז,
+\[
+	\End_A(U)
+	= \End_A(U_1) \oplus \cdots \oplus \End_A(U_r)
+\]
+\begin{proof}
+	תהי $\varphi \in \End_A(U)$ ונסמן $\varphi_{i, j}$ עבור,
+	\[
+		\varphi_{i, j} : U_i \to U_1 \oplus \cdots \oplus U_r \xrightarrow{\varphi} U \xrightarrow{\pi_j} U_j,
+		\quad
+		\varphi_{i, j}(x) = \varphi_j(0, \ldots, 0, x, 0, \ldots, 0)
+	\]
+	מתקיים שאם $i \ne j$ אז $\varphi_{i, j} = 0$ שכן כל הומומורפיזם של $A$־מודולים $U_i \to U_j$ הוא אפס מהלמה של שור.
+	אז,
+	\[
+		S_i
+		\to \overbrace{S_i \oplus \cdots \oplus S_i}^{U_i}
+		\xrightarrow{\varphi_{i, j}} U_j
+		\xrightarrow{\pi} S_j,
+		\quad
+		x \mapsto (0, \ldots, 0, x, 0, \ldots, 0)
+	\]
+	והכול אפס כי $S_i \ne S_j$ ולכן לכל $i \in [r]$ מתקיים $\varphi(U_i) \subseteq U_i$.
+	נסמן $\varphi_i = \varphi |_{U_i} : U_i \to U_i$ וניתן להגדיר,
+	\[
+		\Gamma : \End_A(U) \to \End_A(U_1) \oplus \cdots \oplus \End_A(U_r),
+		\qquad
+		\Gamma(\varphi) = (\varphi_1, \ldots, \varphi_r)
+	\]
+	ונותר להוכיח ש־$\Gamma$ הומומורפיזם של $\FF$־אלגברות, וכן שהיא חד־חד ערכית ושהיא על.
+
+	נתחיל בבדיקה ש־$\Gamma$ הומומורפיזם של $\FF$־אלגברות. \\
+	יהיו $\varphi, \psi \in \End_A(U)$ ויהי $a \in \FF$. לכל $i \in [r]$ ולכל $u_i \in U_i$ מתקיים:
+	\begin{align*}
+		& (\varphi + \psi)|_{U_i}(u_i) = \varphi(u_i) + \psi(u_i) = \varphi_i(u_i) + \psi_i(u_i) = (\varphi_i + \psi_i)(u_i), \\
+		& (\varphi \circ \psi)|_{U_i}(u_i) = \varphi(\psi(u_i)) = \varphi(\psi_i(u_i)) = \varphi_i(\psi_i(u_i)) = (\varphi_i \circ \psi_i)(u_i), \\
+		& (a \cdot \varphi)|_{U_i}(u_i) = a \cdot \varphi(u_i) = a \cdot \varphi_i(u_i) = (a \cdot \varphi_i)(u_i)
+	\end{align*}
+	ולכן,
+	\begin{align*}
+		& \Gamma(\varphi + \psi) = \left( (\varphi + \psi)|_{U_1}, \ldots, (\varphi + \psi)|_{U_r} \right) = (\varphi_1 + \psi_1, \ldots, \varphi_r + \psi_r) = \Gamma(\varphi) + \Gamma(\psi), \\
+		& \Gamma(\varphi \circ \psi) = \left( (\varphi \circ \psi)|_{U_1}, \ldots, (\varphi \circ \psi)|_{U_r} \right) = (\varphi_1 \circ \psi_1, \ldots, \varphi_r \circ \psi_r) = \Gamma(\varphi) \cdot \Gamma(\psi), \\
+		& \Gamma(a \cdot \varphi) = \left( (a \cdot \varphi)|_{U_1}, \ldots, (a \cdot \varphi)|_{U_r} \right) = (a \cdot \varphi_1, \ldots, a \cdot \varphi_r) = a \cdot \Gamma(\varphi)
+	\end{align*}
+	כמו כן, $\Gamma(\id_U) = (\id_{U_1}, \ldots, \id_{U_r})$, ולכן $\Gamma$ הומומורפיזם של $\FF$־אלגברות.
+
+	נראה ש־$\ker(\Gamma) = \{0\}$. תהי $\varphi \in \ker(\Gamma)$, כלומר $\Gamma(\varphi) = (\varphi_1, \ldots, \varphi_r) = (0, \ldots, 0)$.
+	מכאן ש־$\varphi|_{U_i} = \varphi_i = 0$ לכל $i \in [r]$.
+	יהי $u \in U$. כסכום ישר קיימים $u_1 \in U_1, \ldots, u_r \in U_r$ כך ש־$u = u_1 + \cdots + u_r$. מלינאריות $\varphi$ נקבל,
+	\[
+		\varphi(u) = \varphi(u_1 + \cdots + u_r) = \varphi(u_1) + \cdots + \varphi(u_r) = \varphi_1(u_1) + \cdots + \varphi_r(u_r) = 0 + \cdots + 0 = 0
+	\]
+	קיבלנו איפוס לכל $u \in U$, ולכן $\varphi = 0$, כלומר $\Gamma$ חד־חד ערכית.
+
+	יהי $(\psi_1, \ldots, \psi_r) \in \End_A(U_1) \oplus \cdots \oplus \End_A(U_r)$. נגדיר העתקה $\varphi : U \to U$ על־ידי:
+	\[
+		\varphi(u_1 + \cdots + u_r) = \psi_1(u_1) + \cdots + \psi_r(u_r)
+	\]
+	לכל $u_1 \in U_1, \ldots, u_r \in U_r$. \\
+	מכיוון ש־$U = U_1 \oplus \cdots \oplus U_r$ הוא סכום ישר, ההצגה $u = u_1 + \cdots + u_r$ היא יחידה לכל $u \in U$, ולכן $\varphi$ מוגדרת היטב. \\
+	נראה גם ש־$\varphi$ אנדומורפיזם. יהיו $u = u_1 + \cdots + u_r, \, v = v_1 + \cdots + v_r \in U$ ויהי $c \in A$. מכיוון שכל $\psi_i$ הוא הומומורפיזם של $A$־מודולים,
+	\begin{align*}
+		\varphi(u + v)
+		& = \varphi\left((u_1 + v_1) + \cdots + (u_r + v_r)\right) \\
+		& = \psi_1(u_1 + v_1) + \cdots + \psi_r(u_r + v_r) \\
+		& = \left(\psi_1(u_1) + \cdots + \psi_r(u_r)\right) + \left(\psi_1(v_1) + \cdots + \psi_r(v_r)\right) \\
+		& = \varphi(u) + \varphi(v)
+	\end{align*}
+	וכן,
+	\[
+		\varphi(c \cdot u)
+		= \varphi(c u_1 + \cdots + c u_r)
+		= \psi_1(c u_1) + \cdots + \psi_r(c u_r)
+		= c \psi_1(u_1) + \cdots + c \psi_r(u_r)
+		= c \cdot \varphi(u)
+	\]
+	לכן $\varphi \in \End_A(U)$. \\
+	לכל $i \in [r]$ ולכל $u_i \in U_i$, מתקיים $\varphi_i(u_i) = \varphi(0 + \cdots + u_i + \cdots + 0) = \psi_i(u_i)$, ולכן $\varphi_i = \psi_i$. נובע ש־$\Gamma(\varphi) = (\psi_1, \ldots, \psi_r)$, כלומר $\Gamma$ על.
+\end{proof}
+
+\subquestion{}
+ההוכחה של סעיף א' לא משתמשת בעובדה ש־$S$ פשוט ולמעשה עובדת לכל $A$־מודול.
+לדוגמה האלגברה $\End_A(n (S_1 \oplus 3 S_2)) = \End_A(n s_1 \oplus 3n S_2)$ או ישירות לפי סעיף א' או לפי סעיף ב' ואז שימוש בסעיף א' על כל קורדינטה.
+נראה שיש איזומורפיזם בין הפעלת למה א' ואז ב' ולמה ב' ואז א'.
+\begin{proof}
+	נתחיל בשימוש בסעיף א',
+	\[
+		\End_A(n (S_1 \oplus 3 S_2))
+		\cong M_n(\End_A(S_1 \oplus 3 S_2))
+	\]
+	ואז בסעיף ב',
+	\[
+		\cong M_n(\End(S_1) \oplus \End(3 S_2))
+	\]
+	מהצד השני נחיל את סעיף ב',
+	\[
+		\End(n (S_1 \oplus 3 S_2))
+		= \End(n S_1 \oplus 3n S_2)
+		\cong \End(n S_1) \oplus \End(3 n S_2)
+	\]
+	ואז את סעיף א',
+	\[
+		\cong M_n(\End(S_1)) \oplus M_n(\End(3 S_2))
+	\]
+	כלומר שימוש בשני הסעיפים בסדר הפוך נותן,
+	\[
+		M_n(\End(S_1) \oplus \End(3 S_2))
+		\cong M_n(\End(S_1)) \oplus M_n(\End(3 S_2))
+	\]
+	ולכן נרצה לבנות איזומורפיזם ישיר ביניהם.
+	נגדיר את,
+	\[
+		\Gamma : M_n(\End(S_1) \oplus \End(3 S_2)) \to M_n(\End(S_1)) \oplus M_n(\End(3 S_2)),
+		\qquad
+		\Gamma(\Phi)
+		= ({(\varphi_{i, j}^1)}_{i, j}, {(\varphi_{i, j}^2)}_{i, j})
+	\]
+	עבור $\Phi = {(\varphi_{i, j}^1, \varphi_{i, j}^2)}_{i, j}$, ונראה ש־$\Gamma$ היא איזומורפיזם של $\FF$־אלגברות. \\
+	יהיו $\Phi = {(\varphi_{i, j}^1, \varphi_{i, j}^2)}_{i, j}$ ו־$\Psi = {(\psi_{i, j}^1, \psi_{i, j}^2)}_{i, j}$ ב־$M_n(\End_A(S_1) \oplus \End_A(3 S_2))$ ויהי $a \in \FF$.
+
+	נבדוק שימור פעולות,
+	\begin{align*}
+		\Gamma(\Phi + \Psi)
+		& = \Gamma\left( {\left(\varphi_{i, j}^1 + \psi_{i, j}^1,\; \varphi_{i, j}^2 + \psi_{i, j}^2\right)}_{i, j} \right) \\
+		& = \left( {(\varphi_{i, j}^1 + \psi_{i, j}^1)}_{i, j},\; {(\varphi_{i, j}^2 + \psi_{i, j}^2)}_{i, j} \right) \\
+		& = \left( {(\varphi_{i, j}^1)}_{i, j} + {(\psi_{i, j}^1)}_{i, j},\; {(\varphi_{i, j}^2)}_{i, j} + {(\psi_{i, j}^2)}_{i, j} \right) \\
+		& = \left( {(\varphi_{i, j}^1)}_{i, j},\; {(\varphi_{i, j}^2)}_{i, j} \right) + \left( {(\psi_{i, j}^1)}_{i, j},\; {(\psi_{i, j}^2)}_{i, j} \right) \\
+		& = \Gamma(\Phi) + \Gamma(\Psi)
+	\end{align*}
+	ובאופן דומה עבור כפל בסקלר $a \in \FF$,
+	\begin{align*}
+		\Gamma(a \Phi)
+		& = \Gamma\left( {(a \varphi_{i, j}^1,\; a \varphi_{i, j}^2)}_{i, j} \right) \\
+		& = \left( {(a \varphi_{i, j}^1)}_{i, j},\; {(a \varphi_{i, j}^2)}_{i, j} \right) \\
+		& = a \left( {(\varphi_{i, j}^1)}_{i, j},\; {(\varphi_{i, j}^2)}_{i, j} \right)
+		= a \Gamma(\Phi)
+	\end{align*}
+	עבור כפל מטריצות, האיבר ה־$(i, j)$ במכפלה $\Phi \cdot \Psi$ הוא,
+	\[
+		\sum_{k=1}^n (\varphi_{i, k}^1, \varphi_{i, k}^2)(\psi_{k, j}^1, \psi_{k, j}^2)
+		= \left( \sum_{k=1}^n \varphi_{i, k}^1 \psi_{k, j}^1,\; \sum_{k=1}^n \varphi_{i, k}^2 \psi_{k, j}^2 \right),
+	\]
+	ולכן נקבל,
+	\begin{align*}
+		\Gamma(\Phi \cdot \Psi)
+		& = \left( {\left( \sum_{k=1}^n \varphi_{i, k}^1 \psi_{k, j}^1 \right)}_{i, j},\; {\left( \sum_{k=1}^n \varphi_{i, k}^2 \psi_{k, j}^2 \right)}_{i, j} \right) \\
+		& = \left( {(\varphi_{i, j}^1)}_{i, j} \cdot {(\psi_{i, j}^1)}_{i, j},\; {(\varphi_{i, j}^2)}_{i, j} \cdot {(\psi_{i, j}^2)}_{i, j} \right) \\
+		& = \Gamma(\Phi) \cdot \Gamma(\Psi).
+	\end{align*}
+	כמו כן, $\Gamma(I_n) = (I_n, I_n)$, ולכן $\Gamma$ הומומורפיזם של $\FF$־אלגברות.
+
+	על־ידי שוויון של מטריצות כשוויון איבר־איבר נסיק ש־$\Gamma$ חד־חד ערכית ועל.
+\end{proof}
+
+\question{}
+תהי $Q = \{ \pm 1, \pm i, \pm j, \pm k \}$ חבורת הקוונטרניונים ונגדיר את $\HH = \RR \oplus i \RR \oplus j \RR \oplus k \RR$ אלגברת הקוונטרניונים מעל $\RR$.
+
+\subquestion{}
+נגדיר את מבנה המודול הסטנדרטי מעל $\RR[Q]$ של $\HH$ ונראה שהוא פשוט.
+\begin{proof}
+	החיבור כבר מוגדר ולכן עלינו רק להגדיר את פעולת הכפל של $\RR[Q]$ באיבר $h \in \HH$.
+	נסמן,
+	\[
+		r
+		= \sum_{q \in Q} \alpha_q q,
+		\qquad
+		h
+		= a + i b + j c + k d
+	\]
+	ונגדיר את הכפל על־ידי,
+	\[
+		r . h
+		= \sum_{q \in Q} \alpha_q q \cdot (a + i b + j c + k d)
+		= \sum_{q \in Q} \alpha_q \cdot (q a + q i b + q j c + q k d)
+	\]
+	באופן שקול אם $q \in Q$ אז נגדיר $q . h = q a + q i b + q j c + q k d$ והרחבה על־ידי צירופים לינאריים ממשיים.
+
+	נעבור ונראה ש־$\HH$ פשוט כ־$\RR[Q]$ מודול.
+	יהי תת־מודול $H \subseteq \HH$ לא טריוויאלי ולכן נניח ש־$0 \ne h \in H$.
+	נסמן $h^{-1} = \frac{1}{a^2 + b^2 + c^2 + d^2} (a - i b - j c - k d)$ ונקבל ש־$h^{-1} \in R[Q]$ ולכן גם $h^{-1} . h \in H$, אבל,
+	\[
+		h^{-1} h
+		= \frac{1}{a^2 + b^2 + c^2 + d^2} (a - i b - j c - k d) . (a + i b + j c + k d)
+	\]
+	וכן,
+	\begin{align*}
+		(a - i b - j c - k d)(a + i b + j c + k d)
+		= & a(a + i b + j c + k d) - i b(a + i b + j c + k d) \\
+		& - j c(a + i b + j c + k d) - k d(a + i b + j c + k d) \\
+		= & (a^2 + i a b + j a c + k a d) \\
+		& + (-i b a - i^2 b^2 - i j b c - i k b d) \\
+		& + (-j c a - j i c b - j^2 c^2 - j k c d) \\
+		& + (-k d a - k i d b - k j d c - k^2 d^2) \\
+		= & a^2 + i a b + j a c + k a d \\
+		& - i a b + b^2 - k b c + j b d \\
+		& - j a c + k b c + c^2 - i c d \\
+		& - k a d - j b d + i c d + d^2 \\
+		= & a^2 + b^2 + c^2 + d^2
+	\end{align*}
+	ולכן $h^{-1} h = 1$, כלומר $1 \in H$ ולכן $H = \HH$ ונסיק ש־$\HH$ פשוט.
+\end{proof}
+
+\subquestion{}
+נבחן את $\HH^{op}$ האלגברה ההפוכה של $\HH$, כלומר האלגברה בה החיבור נשמר אך הכפל מוגדר על־ידי $a \circ b = b a$. \\
+נראה ש־$\End_{\RR[Q]}(\HH) \cong \HH^{op}$ כ־$\RR$ אלגברות.
+\begin{proof}
+	נגדיר את ההעתקה,
+	\[
+		\Gamma : \End_{\RR[Q]}(\HH) \to \HH^{op},
+		\qquad
+		\Gamma(\varphi)
+		= \varphi(1)
+	\]
+	ברור כי היא מוגדרת היטב, ונרצה להראות שהיא הומומורפיזם של $\RR$־אלגברות, וכן שהיא חד־חד ערכית ועל.
+
+	יהיו $\varphi, \psi \in \End_{\RR[Q]}(\HH)$ ויהי $a \in \RR$, אז מתקיים,
+	\[
+		\Gamma(\varphi + \psi)
+		= (\varphi + \psi)(1)
+		= \varphi(1) + \psi(1)
+		= \Gamma(\varphi) + \Gamma(\psi)
+	\]
+	ולכן קיבלנו שימור תחת חיבור.
+	\[
+		\Gamma(\varphi \circ \psi)
+		= (\varphi \circ \psi)(1)
+		= \varphi(\psi(1))
+		\overset{(1)}{=}  \psi(1) \cdot \varphi(1)
+		= \varphi(1) \circ \psi(1)
+		= \Gamma(\varphi) \circ \Gamma(\psi)
+	\]
+	כאשר $(1)$ נובע מהעובדה ש־$\psi(1) \in \RR[Q]$ ולכן סקלר שניתן להוציא מאנדומורפיזם $\RR[Q]$־אלגברות.
+	קיבלנו גם שימור של פעולת כפל, ולבסוף,
+	\[
+		\Gamma(a \varphi)
+		= (a \varphi)(1)
+		= a \varphi(1)
+		= a \Gamma(\varphi)
+	\]
+	נובע מהעובדה ש־$\varphi$ הוא אנדומורפיזם של $\RR[Q]$־מודולים ולכן בפרט גם משמר כפל ב־$\RR$ שכן $\RR \le \RR[Q]$.
+	נסיק ש־$\Gamma$ הומומורפיזם של $\RR$־אלגברות.
+
+	יהי $\varphi \in \ker \Gamma$, 
+	\[
+		\varphi(1)
+		= 0
+	\]
+	נסיק שגם $i . \varphi(1) = \varphi(i) = 0$ ולכן באופן דומה עם $j, k$ נקבל $\varphi \equiv 0$, לכן $\Gamma$ חד־חד ערכי.
+
+	יהי $h \in \HH^{op}$ ונגדיר את $\varphi \in \End_{\RR[Q]}(\HH)$ על־ידי $\varphi(x) = h . x$, אז $\Gamma(\varphi) = h$ ולכן $\Gamma$ גם על ולכן איזומורפיזם.
+\end{proof}
+
+\subquestion{}
+נראה ש־$\HH \cong \HH^{op}$ כ־$\RR$־אלגברות.
+\begin{proof}
+	נזכור כי $i j = - j i, i k = - k i, j k = - k j$ ונגדיר את ההעתקה,
+	\[
+		\varphi : \HH \to \HH^{op},
+		\qquad
+		\varphi(a + i b + j c + k d)
+		= a - i b - j c - k d
+	\]
+	ברור כי העתקה זו משמרת חיבור, וכן ברור כי היא משמרת כפל בממשי, וכן ברור כי היא חד־חד ערכית ועל, לכן עלינו רק להראות שהיא הופכת סדר כפל.
+	כדי להראות זאת מספיק שנראה שהטענה מתקיימת עבור בסיס של $\RR[Q]$, זאת שכן שימור חיבור כבר מתקיים,
+	\[
+		\varphi(i \cdot i)
+		= (-i) \cdot (-i)
+		= -1
+		= \varphi(-1)
+		= \varphi(i \cdot i)
+	\]
+	ולכן גם $j \cdot j$ ו־$k \cdot k$ נשמרים, וכן גם השליליים שלהם. נבדוק את $i \cdot j$,
+	\[
+		\varphi(i j)
+		= - i j
+		= j i
+		= i \circ j
+		= (-i) \circ (-j)
+		= \varphi(i) \circ \varphi(j)
+	\]
+	וקיבלנו שעבור כל מכפלה של שניים משמונת איברי $Q$ יש שימור של כפל, לכן $\varphi$ איזומורפיזם.
+\end{proof}
+
+\subquestion{}
+נמצא ארבעה $\RR[Q]$־מודולים לא איזומורפיים חד־מימדיים.
+\begin{solution}
+	נגדיר את $V = \RR$ כ־$\RR[Q]$ מודול עם ההומומורפיזם $\rho : \RR[Q] \to \End(\RR)$, מספיק שנמצא ארבעה הומומורפיזמים שונים ונבדוק שהם לא מתחלפים.
+	נסמן $\rho_{+, +}, \rho_{+, -}, \rho_{-, +}, \rho_{-, -}$ עבור,
+	\[
+		\rho_{a, b}(1) = 1,
+		\quad
+		\rho_{a, b}(i) = a,
+		\quad
+		\rho_{a, b}(j) = b,
+		\quad
+		\rho_{a, b}(k) = \rho_{a, b}(i j) = a b
+	\]
+	לכל $a, b \in \{ \pm 1 \}$, וכאשר ההגדרה עבור $-i, -j, -k$ היא בהתאמה ל־$i, j, k$.
+
+	נסמן $V_{a, b}$ עבור $(V, \rho_{a, b})$, אז $V_{a, b} \cong V_{c, d}$ אם ורק אם קיים $\varphi : V_{a, b} \to V_{c, d}$ איזומורפיזם מודולים.
+	ברור כי כל הומומורפיזם כזה משמר חיבור ולכן עלינו לבדוק אם הוא יכול לשמר כפל ב־$\RR[Q]$.
+	אז,
+	\[
+		a \varphi(1)
+		= \varphi(a)
+		= \varphi(i . 1)
+		= i . \varphi(1)
+		= c \varphi(1)
+		\implies a = c
+	\]
+	ולכן $V_{a, b} \cong V_{c, d}$ אם ורק אם $a = c, b = d$ (עם מהלך דומה עבור $b, d$), כלומר ארבעת המרחבים שהגדרנו זה עתה אכן לא איזומורפיים.
+\end{solution}
+
+\subquestion{}
+נסיק על־ידי שימוש במשפט ודרבורן שכ־$\RR$־אלגברות מתקיים,
+\[
+	\RR[Q]
+	\cong M_1(\RR) \oplus M_1(\RR) \oplus M_1(\RR) \oplus M_1(\RR) \oplus M_1(\HH)
+\]
+\begin{proof}
+	נבחין כי $\RR[Q]$ מקיימת את תנאי משקה (כי $\Char \RR = 0$ ו־$|Q| = 8$) ולכן $\RR[Q]$ פשוטה למחצה כאלגברה.
+	בסעיף הקודם מצאנו ארבעה מודולים ממימד אחד אשר נמצאים בפירוק, ובסעיף שלפניו ראינו כי $\HH \cong \End_{\RR[Q]}(\HH)$, לכן זהו מודול ממימד $4$ בדיוק ($\dim_{\RR} \HH = 4$).
+	לכן בהכרח מהצגה שמשפט ודרבורן נותן מתקיים,
+	\[
+		\RR[Q]
+		\cong M_1(\RR) \oplus M_1(\RR) \oplus M_1(\RR) \oplus M_1(\RR) \oplus M_1(\HH)
+	\]
+	זאת שכן $\dim \RR[Q] = 8$ בדיוק, וכן $\dim M_1(\RR) = 1$ ו־$\dim_\RR \HH = 4$ ונקבל שוויון מימדים,
+	וכן המודולים ממימד $1$ בהכרח פשוטים, וכן והאחרון פשוט מסעיף א'.
+\end{proof}
+
+\subquestion{}
+נמצא פירוק של $\RR[Q]$ כסכום פנימי של $\RR$־אלגברות, ונבדוק מה הזהות בכל אחד מאיברי הסכום.
+\begin{solution}
+	האיזומורפיזם בסעיף הקודם מוגדר על־ידי,
+	\[
+		\varphi = (\rho_{+, +}, \rho_{+, -}, \rho_{-, +}, \rho_{-, -}, \rho_\HH)
+	\]
+	כאשר כולם מלבד $\rho_\HH$ מוגדרים כבר, ו־$\rho_\HH : \RR[Q] \to \HH$ מוגדר על־ידי $\rho_\HH(q) = q$ עבור $q \in Q$.
+
+	אנו גם יודעים שמתקיים $e = e_{+, +} + \cdots + e_{\HH}$ עבור איברי זהות בכלל המודולים, וכן $e = 1$.
+
+	עבור $a, b \in \{ \pm 1 \}$ נבחן את $e_{a, b}$.
+	מתקיים $\rho_{a, b}(e_{a, b}) = 1$ בדיוק, נגדיר,
+	\[
+		e_{a, b}
+		= \frac{1}{8} ( 1_Q + {(-1)}_Q + a(i + (-i)) + b (j + (-j)) + a b (k + (-k)))
+	\]
+	זאת שכן $\rho_{a, b}(e_{a, b}) = 1$ בדיוק, וכן $\varphi(q e_{a, b}) = \rho_{a, b} \cdot (0, \ldots, 1, \ldots, 0) = \varphi(0, \ldots, \rho_{a, b}, \ldots, 0)$, כלומר $q e_{a, b} = \rho_{a, b}(q) e_{a, b}$.
+	על־ידי הצבה נקבל שבדיוק $i e_{a, b} = a e_{a, b}$ וכן הלאה, על־ידי השוואת מקדמים נקבל בדיוק את ההגדרה שלנו של $e_{a, b}$. \\
+	ידוע גם כי $V_{a, b}$ הוא חד־מימדי וכן $e_{a, b} \in V_{a, b}$ לא טריוויאלי ולכן $V_{a, b} = \Sp\{ e_{a, b} \}$ הוא בדיוק כל המרחב וגם איבר היחידה.
+
+	עבור $e_\HH$ נשתמש בזהות $e = e_{+, +} + \cdots + e_\HH$ ונקבל,
+	\[
+		e_\HH
+		= 1_Q - \frac{4}{8} (1_Q + {(-1)}_Q) - (2 - 2) (i + (-i)) - (2 - 2) (j + (-j)) - (2 - 2) (k + (-k))
+		= 1_Q - \frac{1}{2} (1_Q + {(-1)}_Q)
+		= \frac{1}{2} (1_Q - {(-1)}_Q)
+	\]
+	ולכן גם,
+	\[
+		V_{\HH}
+		= \Sp\{ 1_Q - {(-1)}_Q, i + (-i), j + (-j), k + (-k) \}
+	\]
+	זאת שכן $V = \RR[Q] \cdot e_\HH$.
+\end{solution}
+
+\question{}
+הפעם נחקור את $\CC[Q]$ כ־$\CC$ אלגברה.
+
+\subquestion{}
+נראה שקיימות ארבע הצגות חד־מימדיות לא איזומורפיות ל־$Q$ ובדיוק הצגה אחת דו־מימדית אי־פריקה.
+\begin{proof}
+	נסמן שוב את $V_{a, b}$ עבור $a, b \in \{ \pm 1 \}$, כאשר $V_{a, b} = \CC$ ו־$i . v = a v$ ו־$j . v = b v$.
+	זאת שכן אם $\rho : Q \to \CC^\times$ הצגה אז,
+	\[
+		\rho(i j)
+		= \rho(i) \rho(j)
+		= \rho(j) \rho(i)
+		= \rho(j i)
+		= \rho(-i j)
+		= \rho(-1) \rho(i j)
+	\]
+	כלומר $1 = \rho(1) = \rho(-1)$ וכן,
+	\[
+		{(\rho(i))}^2
+		= \rho(i^2)
+		= \rho(-1)
+		= 1
+	\]
+	ולכן $\rho(i) \in \{ \pm 1 \}$. \\
+	מסיבה שקולה לשאלה הקודמת גם הפעם ארבע ההצגות הנוצרות לא איזומורפיות.
+
+	נגדיר גם את $V_\HH = \CC^2$ עם הפעולות,
+	\[
+		i_Q . (z, w)
+		= (i z, -i w),
+		\quad
+		j_Q . (z, w)
+		= (w, -z) 
+	\]
+	ובהתאם $k . (z, w) = i . j . (z, w) = (i w, i z)$. \\
+	נותר אם כן להראות שהצגה זו איננה פריקה.
+	נניח בשלילה שהיא פריקה ו־$U \le V$ תת־מרחב אינווריאנטי לא טריוויאלי, לכן $\dim_\CC U = 1$ ולכן מהחלק הקודם $-1 . u = u$ לכל $u \in U$.
+	אבל $-1 . u = -u$ מהגדרה, לכן $u = 0$, כלומר $U = \{ 0 \}$ בסתירה.
+\end{proof}
+
+\subquestion{}
+נסיק שמתקיים,
+\[
+	\CC[Q]
+	\cong M_1(\CC) \oplus M_1(\CC) \oplus M_1(\CC) \oplus M_1(\CC) \oplus M_2(\CC)
+\]
+כ־$\CC$־אלגברות, ונמצא העתקה המעידה על איזומורפיזם זה.
+\begin{proof}
+	$\CC[Q]$ פשוטה למחצה שכן $\Char \CC = 0$ ולכן משפט משקה מתקיים.
+	אנו יודעים כי $\dim \CC[Q] = 8$ וכן בסעיף הקודם מצאנו ארבעה פירוקים למרחבים חד־מימדיים ואחד למרחב דו־מימדי, ונקבל $1 + 1 + 1 + 1 + 2^2 = 8$, לכן הפירוקים מהסעיף הקודם מעידים כי,
+	\[
+		\CC[Q]
+		\cong M_1(\CC) \oplus M_1(\CC) \oplus M_1(\CC) \oplus M_1(\CC) \oplus M_2(\CC)
+	\]
+	בלבד.
+
+	נגדיר את $\rho_{a, b} : \CC[Q] \to \CC$ על־ידי,
+	\[
+		\rho_{a, b}(i) = a,
+		\quad
+		\rho_{a, b}(j) = b
+	\]
+	וכן $\rho_{a, b}(-g) = -\rho_{a, b}(g)$ ו־$\rho_{a, b}(1) = 1, \rho_{a, b}(k) = \rho_{a, b}(i j) = a b$.
+
+	נגדיר גם את $\rho_\HH : \CC[Q] \to M_n(\CC)$ בהתאם להגדרה שלנו של $V_\HH$ מהסעיף הקודם,
+	\[
+		\rho_\HH(i)
+		= \begin{pmatrix}
+			i & 0 \\
+			0 & -i
+		\end{pmatrix},
+		\quad
+		\rho_\HH(i)
+		= \begin{pmatrix}
+			0 & 1 \\
+			-1 & 0
+		\end{pmatrix}
+	\]
+	וכל איבר אחר בהתאם על־ידי לינאריות וכפליות.
+
+	לבסוף נגדיר את,
+	\[
+		\varphi : \CC[Q] \to M_1(\CC) \oplus M_1(\CC) \oplus M_1(\CC) \oplus M_1(\CC) \oplus M_2(\CC),
+		\qquad
+		\varphi = (\rho_{+, +}, \rho_{+, -}, \rho_{-, +}, \rho_{-, -}, \rho_\HH)
+	\]
+	ונקבל איזומורפיזם בהתאם לסעיף א'.
+\end{proof}
+
+\subquestion{}
+נמצא פירוק של $\CC[Q]$ לחיבור ישר פנימי של $\CC$־אלגברות ונמצא את הזהות של כל אחד מהם.
+\begin{solution}
+	שוב נגדיר את איברי היחידה $1_Q = e_{+, +}, \ldots, e_\HH$, ושוב נרצה למצוא אותם.
+
+	עבור $e_{a, b}$ נזכור ש־$\rho_{a, b}(e_{a, b}) = 1$ וכן,
+	\[
+		\varphi(q e_{a, b})
+		= \rho_{a, b}(q) \varphi(e_{a, b})
+	\]
+	ולכן $q e_{a, b} = \rho_{a, b}(q) e_{a, b}$ לכל $q \in Q$ ונסיק ששוב,
+	\[
+		e_{a, b}
+		= \frac{1}{8} ( 1_Q + {(-1)}_Q + a(i + (-i)) + b (j + (-j)) + a b (k + (-k)))
+	\]
+	וכן $\dim V_{a, b} = 1$ ולכן $V_{a, b} = \Sp\{ e_{a, b} \}$ ושוב נקבל שנותר לחשב את $e_\HH$.
+	גם הפעם נוכל לחשב ולקבל שמתקיים,
+	\[
+		e_\HH = \frac{1}{2}(1_Q - {(-1)}_Q)
+	\]
+	בדיוק, אך הפעם $\dim V_\HH = 4$ ואנו יודעים כי $V_\HH = \Sp\{ q e_\HH \mid q \in Q \}$ ולכן נותר רק למצוא לפחות אחד מהם שלא פרופורציונלי ל־$e_\HH$.
+	מתקיים $i_Q e_\HH = \frac{1}{2}(i - (-i))$ ולכן כווקטור הוא בלתי־תלוי ולכן באופן דומה גם המכפלה ב־$j, k$ ונקבל שמתקיים,
+	\[
+		V_\HH
+		= \Sp\{ 1_Q - {(-1)}_Q, i + (-i), j + (-j), k + (-k) \}
+	\]
+\end{solution}
+
+\subquestion{}
+נסיק ש־$\CC[Q] \cong S_1 \oplus S_2 \oplus S_3 \oplus S_4 \oplus 2 S_5$ כ־$\CC[Q]$־מודולים, כאשר $S_1, \ldots, S_5$ הם מודולים פשוטים לא איזומורפיים, וכאשר $S_5$ דו־מימדי והשאר חד־מימדיים.
+\begin{proof}
+	איזומורפיזם של אלגברות הוא בפרט איזומורפיזם של מודולים ולכן נקבל,
+	\[
+		\CC[Q]
+		\cong S_1 \oplus S_2 \oplus S_3 \oplus S_4 \oplus M_2(\CC)
+	\]
+	כאשר $S_1 = M_1(\CC) \cong \CC$, ונשאר להראות ש־$M_2(\CC) \cong 2 S_5$, אבל ראינו בכיתה כי $M_2(\CC) \cong 2 \CC^2$ ולכן נוכל להגדיר את $S_5 = \CC^2$ וזהו אכן מודול מעל $\CC$.
+	ברור כי המימדים הם כנדרש, ועל־ידי טיעון דומה לשאלה 2 סעיף ה' נקבל ש־$\CC^2$ פשוט כ־$\CC[Q]$־מודול.
+\end{proof}
+
+\subquestion{}
+נמצא את הפירוק של $\CC[Q]$ כחיבור ישר פנימי של $\CC[Q]$־מודולים פשוטים, ונבדוק אם פירוק זה הוא יחיד.
+\begin{solution}
+	המודולים ממימד $1$ כבר נתונים לנו מהסעיפים הקודמים, ולכן למעשה נשאר רק למצוא פירוק פנימי ל־$M_2(\CC) \cong 2 \CC^2$.
+	יהי $\{e_1, e_2\}$ בסיס של $\CC^2$, ונגדיר את $\varphi_s : M_2(\CC) \to \CC^2$ על־ידי $\varphi_s(M) = M e_s$ עבור $s \in [2]$.
+	נקבל ש־$\varphi_s$ הומומורפיזם מודולים משימור כפל מטריצות, וכן ש־$M \mapsto M e_1 \oplus M e_2$ הוא איזומורפיזם שכן בחרנו בסיס, ולכן העתקות אלה מעידות על הפירוק שרצינו.
+	עתה נשאר רק להעביר את הפירוק החיצוני לפירוק פנימי על־ידי שימוש ב־$\rho_\HH : \CC[Q] \to M_2(\CC)$, ונבחר את $V_\HH^s = \rho_\HH^{-1}(\ker \varphi_s) \cap V_\HH$, נראה כי הם מקיימים את הרצוי.
+	לכל $v_s \in V_\HH^s$ נקבל $v_s \in V_\HH$ ואנו רוצים להראות שזהו פירוק לסכום ישר, נניח ש־$v_1 = v_2$ ונקבל $\rho_\HH(v_1) \in \ker \varphi_1 \cap \ker \varphi_2$,
+	כלומר אם $M = \rho_\HH(v_1)$ אז $M e_1 = M e_2 = 0$, אבל $(e_1, e_2)$ בסיס וכן $M (e_1, e_2) = 0$ ולכן $M = 0$ בלבד, כלומר $v_1 = 0$.
+	מהצד השני לכל $v \in V_\HH$ נוכל לסמן $M = \rho_\HH(v)$ וכן $v_s \in \rho_\HH^{-1}(M e_s)$ כאשר נזהה את $M e_s$ עם $M (e_1, 0)$ או $M (0, e_2)$, כך ש־$v_s \in V_\HH$ ולכן נקבל ש־$V_\HH = V_\HH^1 \oplus V_\HH^2$ כפי שרצינו.
+	בשל ההגדרה שלהם כמשיכות אחורה של מודולים פשוטים גם נוכל להסיק שזהו פירוק למודולים פנימיים פשוטים.
+	לבסוף, נוכל לבחור את $e_1, e_2$ כך שהפירוק שלהם למרחבי עמודות הוא שונה, לכן גם הפירוק של $V_\HH$ לא יחיד.
+\end{solution}
+
+\end{document}
