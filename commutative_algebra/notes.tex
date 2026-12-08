@@ -3349,5 +3349,345 @@ $C(X) |_x$ הוא חוג, ואפילו אלגברה מעל $\RR$.
 	יהי $K$ שדה, $A = K[x, y]$ ונגדיר את $I = (x^2, x y, y^7)$, אז $I$ פרימרי, זאת שכן $\sqrt{I} = (x, y)$ הוא מקסימלי.
 \end{example}
 
+\section{שיעור 14 --- 8.12.2026}
+\subsection{אידאלים פרימריים}
+נמשיך לאפיין אידאלים פרימריים.
+\begin{proposition}
+	אם $m = \sqrt{I}$ מקסימלי אז $I$ פרימרי.
+\end{proposition}
+\begin{proof}
+	יהיו $a, b \in A$ כך ש־$a b \in I$.
+	נניח ש־$a, b \notin I$ ונראה ש־$a, b \in \sqrt{I} = m$.
+	$m$ ראשוני ו־$a b \in m$ ולכן $a \in m$ או $b \in m$, ונניח בלי הגבלת הכלליות ש־$a \in m$.
+	אם $b \in m$ סיימנו, אחרת נניח בשלילה ש־$b \notin m$, לכן $b$  הפיך מודולו $m$ (שהרי $A / m$ שדה).
+	קיים $c \in A$ כך ש־$b c \equiv 1 \mod m$, כלומר $1 - b c \in m$, אבל $m = \sqrt{I}$ ולכן קיימת חזקה כך ש־${(1 - b c)}^n \in I$.
+	אז,
+	\[
+		0
+		\equiv a {(1 - b c)}^n
+		= \sum_{i = 1}^n \binom{n}{i} a {(- b c)}^i
+	\]
+	אבל $a {(- b c)}^i \in I$ כי $a b \in I$ ולכן גם כל הסכום ב־$I$ ונקבל קיבלנו ש־$a \in I$ בסתירה.
+\end{proof}
+\begin{remark}
+	אידאל $I \ne (1)$ נקרא \textbf{אי־פריק} אם לא ניתן להציג את $I = J \cap K$ חיתוך של שני אידאלים $J, K \supsetneq I$.
+	בחוג נתרי כל אידאל לא טריוויאלי הוא חיתוך סופי של אידאלים אי־פריקים.
+\end{remark}
+\begin{proposition}
+	יהי $A$ נתרי ו־$I \triangleleft A$ אי־פריק, אז $I$ פרימרי.
+\end{proposition}
+\begin{proof}
+	פרימריות ואי־פריקות נשמרות תחת מעבר מ־$A$ ל־$A / I$ (בהחלפת $I$ באידאל האפס).
+	נניח בלי הגבלת הכלליות ש־$I = (0)$.
+	יהיו $a, b \in A$ כך ש־$a b = 0$ וצריך להראות ש־$a = 0$ או $b = 0$ או $a, b \in \Nil(A)$.
+	נניח ש־$a \notin \Nil(A)$, כלומר $a^n \ne 0$ לכל $n \in \NN$.
+	מתקיים,
+	\[
+		\Ann(a)
+		\subset \Ann(a^2)
+		\subset \Ann(a^3)
+		\subset \cdots
+	\]
+	ולכן מהנחת הנתריות הסדרה מתייצבת, כלומר החל מ־$n$ מסוים מתקיים $\Ann(a^n) = \Ann(a^{n + 1})$.
+	נטען כי $(a^n) \cap (b) = 0$.
+	יהי $a^n x = b y \in (a^n) \cap (b)$ ולכן $a^{n + 1} x = a b y = 0$ אז $x \in \Ann(a^{n + 1}) = \Ann(a^n)$ ונקבל $a^n x = 0$.
+	$(0)$ אי־פריק ולכן או $b = 0$ או $a^n = 0$, אך הנחנו ש־$a$ לא נילפוטנטי ולכן $b = 0$.
+	הוכחנו ש־$a b = 0$ גורר ש־$b = 0$ או $a$ נילפוטנטי, כלומר כל מחלק אפס הוא נילפוטנטי ו־$(0)$ אידאל פרימרי.
+\end{proof}
+\begin{definition}[פירוק פרימרי]
+	יהי $I \triangleleft A$, \textbf{פירוק פרימרי} (primary decomposition) הוא הצגה,
+	\[
+		I
+		= \bigcap_{i = 1}^n Q_i
+	\]
+	כאשר כל $Q_i$ פרימרי.
+\end{definition}
+במאה הקודמת הוא היה בשימוש מאוד נרחב ואלמנט חשוב כאמצעי מחקר, אך לאחר מכן התגלה ששימוש בו אינו טבעי והוא פסק להיות משמעותי, בימינו עוסקים בו כאובייקט בפני עצמו, ואנו רואים אותו פה בעיקר מסיבות היסטוריות.
+\begin{theorem}[Noether-Lasker]
+	בכל חוג נתרי לכל אידאל יש פירוק פרימרי.
+\end{theorem}
+\begin{proof}
+	כל אידאל $I$ ניתן להצגה כחיתוך של אידאלים אי־פריקים $I = \bigcap_1^k Q_i$, כאשר $Q_i$ אי־פריקים.
+	בפרט $Q_i$ פרימריים.
+\end{proof}
+\begin{example}
+	אם $K$ שדה ו־$A = K[x, y]$, $I = (x^2, x y)$ אז לכל $n \in \NN$,
+	\[
+		(x^2, x y)
+		= (x) \cap (x^2, x y, y^n)
+	\]
+	עבור אידאל ראשוני ואידאל שהרדיקל $(x, y)$ רדיקלי.
+	פירוק זה \textbf{אינו} יחיד.
+\end{example}
+\begin{proposition}
+	יהיו $I, J \triangleleft A$ אידאלים $P$־פרימריים.
+	אז $I \cap J$ הוא גם $P$־פרימרי.
+\end{proposition}
+\begin{proof}
+	מתקיים,
+	\[
+		\sqrt{I \cap J}
+		= \sqrt{I} \cap \sqrt{J}
+		= P \cap P
+		= P
+	\]
+	נשאר להראות ש־$I \cap J$ פרימרי.
+	יהיו $a, b \in A$ כך ש־$a b \in I \cap J$.
+	נניח ש־$a, b \notin I \cap J$ ונראה ש־$a, b \in \sqrt{I \cap J}$.
+	$a b \in P$ ולכן $a \in P$ או $b \in P$, ונניח בשלילה ש־$a \in P$ ו־$b \notin P$.
+
+	$a b \in I$ ולכן או $a \in I$ או $a, b \in \sqrt{I} = P$ (סתירה), כי $b \notin I \subset P$.
+	לכן $a \in I$, אבל $a \notin I \cap J$ ולכן $a \notin I$.
+	$a b \in J$ ולכן או $a \in J$ (סתירה) או $b \in J$ (סתירה) או $a, b \in \sqrt{J} = P$ (סתירה).
+\end{proof}
+\begin{definition}[פירוק פרימרי מצומצם]
+	פירוק פרימרי $I = \bigcap_1^n Q_i$ נקרא \textbf{מצומצם} (reduced) אם הרדיקלים $P_i = \sqrt{Q_i}$ שונים.
+\end{definition}
+\begin{remark}
+	כל פירוק פרימרי ניתן להפוך למצומצם על־ידי קיבוץ איברים מאותו הרדיקל, תוך שימוש בטענה האחרונה.
+\end{remark}
+נוכל אם כך לדון במקרים שבהם הפירוק המצומצם הוא יחיד.
+\begin{example}
+	אם $A = \ZZ$ אז $n = \bigcap_1^k p_i^{e_i}$ פירוק לראשוניים ולכן,
+	\[
+		(n)
+		= \bigcap_{i = 1}^k (p_i^{e_i})
+	\]
+	פירוק פרימרי מצומצם יחיד של $(n)$.
+\end{example}
+נראה כמה תכונות על יחידות שלא נוכיח ושלא נשתמש בהן בעתיד.
+\begin{proposition}
+	יהי $I = \bigcap_1^n Q_i$ פירוק פרימרי מצומצם, אז מתקיים:
+	\begin{enumerate}
+		\item אוסף הרדיקלים $P_i = \sqrt{Q_i}$ נקרא ביחידות
+		\item נקרא לקבוצה $S = \{ P_1, \ldots, P_n \}$ סגורה כלפי מטה, כלומר אם $P_i \subset P_j \in S$ אז גם $P_i \in S$. \\
+			לכל תת־קבוצה סגורה כלפי מטה גם $\bigcap_{P_i \in S} Q_i$ נקבע ביחידות
+		\item $Q_i$ שמתאימים ל־$P_i$ באוסף $\{P_1, \ldots, P_n\}$ נקבעים ביחידות
+	\end{enumerate}
+\end{proposition}
+\begin{corollary}
+	יהי $A$ חוג נתרי ויהי $I \triangleleft A$ רדיקלי ($I = \sqrt{I}$).
+	אז $I$ הוא חיתוך סופי של אידאלים ראשוניים.
+\end{corollary}
+\begin{proof}
+	יהי $I = \bigcap_1^n Q_i$ פירוק פרימרי, אז,
+	\[
+		I
+		= \sqrt{I}
+		= \bigcap_1^n \sqrt{Q_i}
+	\]
+\end{proof}
+\begin{corollary}
+	יהי $A$ נתרי ו־$I \triangleleft A$ אידאל.
+	אז קיים מספר סופי בלבד של ראשוניים ומינימליים המכילים את $I$,
+	כאשר אידאל מינימלי אם $P \supset I$ ולא קיים $P \supsetneq Q \supset I$ ראשוני.
+\end{corollary}
+\begin{proof}
+	אם $P$ ראשוני אז $I \subset P \iff \sqrt{I} \subset P$.
+	על־פי המסקנה הקודמת נכתוב $\sqrt{I} = \bigcap_1^n P_i$ עבור $P_i$ ראשוניים, אז כל $I \subset P$ מקיים $\bigcap_1^n \subset P$.
+	לכן $P_i \subset P$ ל־$i$ כלשהו, זאת שכן אם $\bigcap J_i \subset P$ ראשוני אז $J_i \subset P$ עבור $i$ כלשהו, אחרת נבחר $a_i \in J_i \setminus P$ ונקבל $P \ni a_1 a_2 \cdots a_n \notin P$ מראשוניות.
+	קיבלנו שכל הראשוניים המינימליים המכילים את $I$ נמצאים ברשימה $P_1, \ldots, P_n$ ויש רק מספר סופי שלהם.
+\end{proof}
+נראה דוגמה גאומטרית.
+\begin{example}
+	אם $K$ שדה סגור־אלגברית, ו־$V \subset K^n$ קבוצה אלגברית,
+	$I = I(V) \triangleleft K[x_1, \ldots, x_n]$, אז $I = \sqrt{I}$ ולכן $I = \bigcap_1^k P_i$.
+	$P_i$ ראשוניים מינימליים המכילים את $I$ ונסמן $W_i = Z(P_i)$ לכל $i$.
+	ממשפט האפסים של הילברט $P_i = I(W_i)$ ולכן $W_i \subset V$ קבוצה אלגברית אי־פריקה, $V = \bigcup_1^n W_i$. \\
+	$W_1, \ldots, W_k$ נקראים \textbf{הרכיבים האי־פריקים} (irreducible components) של $V$.
+
+	לדוגמה אם $V = \{ x y = 0 \} = \{x = 0\} \cup \{y = 0\}$.
+\end{example}
+
+\subsection{מודולים ארטיניים}
+קרויים על שם Emil Artin.
+יהי $A$ חוג כלשהו (לא בהכרח חילופי), וכל המודולים בפרק זה יהיו מעל $A$.
+\begin{definition}[מודול ארטיני]
+	מודול $M$ נקרא \textbf{ארטיני} אם הוא מקיים את אחד מהתנאים השקולים הבאים:
+	\begin{enumerate}
+		\item כל סדרה יורדת של תת־מודולים $M \supset M_1 \supset M_2 \supset \cdots$ מתייצבת
+		\item כל אוסף לא ריק של תת־מודולים מכיל איבר מינימלי ביחס ההכלה
+	\end{enumerate}
+\end{definition}
+\begin{exercise}
+	הראו ששתי ההגדרות אכן שקולות
+\end{exercise}
+באופן כללי ההגדרה של מודול ארטיני מאוד מזכירה מודול נתרי, אך דמיון זה עלול לתעתע, מודולים אלה שונים מאוד.
+\begin{example}
+	הבאים הם מודולים ארטיניים:
+	\begin{enumerate}
+		\item $A = F$ ו־$M = V$ עבור מרחב וקטורי מעל $F$ הוא ארטיני אם ורק אם $\dim_F V < \infty$ אם ורק אם $V$ נתרי
+		\item $A = \ZZ$ ו־$p$ מספר ראשוני, אז,
+			\[
+				G
+				= \{ \frac{a}{p^k} \mod \ZZ \mid a \in \ZZ, k \in \NN \}
+				\subset \QQ / \ZZ,
+				\qquad
+				G_k
+				= \{ \frac{a}{p^k} \mod \ZZ \mid a \in \ZZ \}
+				\subset \QQ / \ZZ
+				\subset \RR / \ZZ
+			\]
+			אז נוכל לחשוב על נקודות עלה כנקודות במעגל, $G_k$ סופית, ו־$G$ שמכילה את $G_k$ לכל $k \in \NN$ הוא לא סופית, ומתקיים,
+			\[
+				G_0
+				\subsetneq G_1
+				\subsetneq G_2
+				\subsetneq \cdots
+				\subset G = \bigcup_{k = 1}^\infty G_k
+			\]
+			$G$ לא נתרי כי זו סדרה עולה לא מתייצבת, אבל הוא ארטיני, כל תת־החבורות הן מהצורה $G_k$ (או $G$ עצמו)
+	\end{enumerate}
+\end{example}
+$\ZZ$ עצמו נתרי אבל לא ארטיני, דוגמה לסדרה יורדת לא מתייצבת היא,
+\[
+	(2)
+	\supsetneq (2^2)
+	\supsetneq (s^3)
+	\supsetneq \cdots
+\]
+\begin{proposition}
+	הבאות הן תכונות של מודולים ארטיניים:
+	\begin{enumerate}
+		\item אם $M$ ארטיני ו־$N \subset M$ תת־מודול אז $N$ ארטיני וכן $M / N$ ארטיני
+		\item הרחבה של מודולים ארטיניים היא ארטינית, כלומר אם,
+			\[
+				0
+				\to N
+				\to M
+				\to P
+				\to 0
+			\]
+			מדויקת ו־$P, N$ ארטיניים אז גם $M$ ארטיני
+		\item אם $N_1, \ldots, N_k \subset M$ ארטיניים אז גם $\sum N_i$ ארטיני
+	\end{enumerate}
+\end{proposition}
+\begin{proof}
+	שקול למקרה הנתרי.
+\end{proof}
+\begin{definition}[חוג ארטיני]
+	יהי $A$ חוג חילופי, $A$ נקרא \textbf{ארטיני} אם הוא מודול ארטיני מעל עצמו, כלומר התנאים השקולים הבאים מתקיימים:
+	\begin{enumerate}
+		\item על סדרה יורדת של אידאלים מתייצבת
+		\item לכל אוסף לא ריק של אידאלים יש איבר מינימלי
+	\end{enumerate}
+\end{definition}
+מעתה נניח שכל החוגים הם חילופיים.
+\begin{example}
+	הבאים הם חוגים ארטיניים:
+	\begin{enumerate}
+		\item $A = \ZZ / (n)$ עבור $n \in \NN$, זאת שכן יש לו מספר סופי של אידאלים
+		\item אם $F$ שדה, וכן $0 \ne f \in F[x]$, אז $A = F[x] / (f)$, זאת שכן יש מספר סופי של אידאלים ב־$A$ (המתאימים למחלקי $f$)
+	\end{enumerate}
+\end{example}
+\begin{definition}[חוג ממימד 0]
+	חוג $A \ne 0$ נקרא \textbf{חוג ממימד 0} אם כל אידאל ראשוני בו מקסימלי.
+\end{definition}
+\begin{theorem}[ארטיניות ונתריות]
+	יהי $A$ חוג, אז $A$ ארטיני אם ורק אם $A$ נתרי ממימד 0.
+\end{theorem}
+כדי להוכיח את המשפט ננסח ונוכיח מספר למות.
+\begin{lemma}
+	כל חוג ארטיני הוא ממימד 0.
+\end{lemma}
+\begin{proof}
+	יהי $A$ ארטיני, ויהי $P \triangleleft A$ ראשוני, ויש להראות ש־$P$ מקסימלי.
+	גם $B = A / P$ ארטיני (מנה של חוג ארטיני היא ארטינית).
+	$B$ תחום ארטיני ונרצה להראות ש־$B$ שדה.
+	יהי $0 \ne x \in B$ ונבחן את הסדרה,
+	\[
+		(x)
+		\supset (x^2)
+		\supset \cdots
+	\]
+	מתייצבת, כלומר $(x^n) = (x^{n + 1})$, ולכן $x^n = a x^{n + 1}$, ונצמצם את $x^n$, נקבל ש־$1 = a x$ ולכן $x$ הפיך.
+	$B$ שדה ולכן $P$ מקסימלי.
+\end{proof}
+\begin{corollary}
+	אם $A$ ארטיני אז $\Nil(A) = \Jj(A)$.
+\end{corollary}
+\begin{lemma}
+	יהי $A$ ארטיני (או נתרי ממימד 0), אז ב־$A$ יש מספר סופי של אידאלים מקסימליים.
+\end{lemma}
+\begin{proof}
+	אם $A \ne 0$ ארטיני אז נבחן את אוסף האידאלים ב־$A$ שהם חיתוך של מספר סופי של אידאלים מקסימליים.
+	ממשפט האידאל המקסימלי אוסף זה לא ריק, ולכן יש בו איבר מינימלי $I = m_1 \cap \cdots \cap m_n$ (עבור $m_i$ מקסימליים).
+	אם $m \triangleleft A$ מקסימלי אז $m \supset I$ אחרת $m \cap I = m \cap m_1 \cap \cdots \cap m_n$ סותר את המינימליות של $I$.
+	לכן $m \supset m_1 \cap m_1 \cap \cdots \cap m_n$ ולכן בהכרח $m \supset m_i$ לאיזשהו $i$, ולכן $m = m_i$ כי שניהם מקסימליים. נסיק ש־$m \in \{m_1, \ldots, m_n\}$.
+
+	אם $A$ נתרי ממימד 0 אז $\Nil(A) = m_1 \cap \cdots \cap m_n$ כאשר $m_i$ ראשוניים ולכן מקסימליים ולכן וכל $m \triangleleft A$ מקסימלי מכיל את $\Nil(A)$ אז $m = m_i$ לאיזשהו $i$.
+\end{proof}
+\begin{lemma}
+	יהי $A$ חוג ארטיני, ויהי $I = \Nil(A)$, אז קיים $n \in \NN$ כך ש־$I^n = 0$.
+\end{lemma}
+\begin{proof}
+	נבחן את הסדרה,
+	\[
+		I
+		\supset I^2
+		\supset I^3
+		\supset \cdots
+	\]
+	היא מתייצבת ונסמן $I^n = I^{n + 1}$.
+	נניח בשלילה ש־$I^n \ne 0$, ויהי $J \triangleleft A$ מינימלי כך ש־$I^n J \ne 0$.
+	בפרט קיים $a \in J$ כך ש־$a I^n \ne 0$, ו־$(a) \subset J$ לא מאפס את $I^n$, ומינימליות $J = (a)$.
+	$0 \ne a I^n = a I^{2 n} = (a I^n) I^n$ ולכן $a I^n$ לא מאפס את $I^n$ ולכן ממינימליות $a I^n = (a)$, כלומר קיים $b \in I^n$ כך ש־$a = a b$.
+	$b \in I$ נילפוטנט ולכן $a = a b = a b^2 = \cdots = a b^N = 0$ וקיבלנו ש־$a = 0$ בסתירה.
+\end{proof}
+\begin{lemma}
+	יהי $A$ חוג, ונניח שקיימים $m_1, \ldots, m_n \triangleleft A$ מקסימליים כך ש־$m_1 \cdots m_n = 0$.
+	אז $A$ ארטיני אם ורק אם $A$ נתרי.
+\end{lemma}
+\begin{proof}
+	נסמן $M_k = m_1 \cdots m_{k - 1} / m_1 \cdots m_k$ עבור $1 \le k \le n$, לכן גם $M_k \cong m_1 \cdots m_{k - 1} \otimes A / m_k$, אבל $A / m_k$ שדה ולכן $M_k$ מרחב וקטורי מעל $A / m_k$.
+	לכן $M_k$ נתרי אם ורק אם $\dim_{A / m_k} M_k < \infty$ אם ורק אם $M_k$ ארטיני.
+	\[
+		0
+		\to M_k
+		\to A / m_1 \cdots m_k
+		\to A / m_1 \cdots m_{k - 1}
+		\to 0
+	\]
+	ברקורסיה $A / m_1 \cdots m_n = A$ נבנה מ־$M_1, \ldots, M_k$ על־ידי סדרת הרחבות.
+	מכיוון שנתריות וארטיניות נשמרות תחת הרחבה גם השקילות נשמרת ולכן $A$ ארטיני אם ורק אם הוא נתרי.
+\end{proof}
+\begin{lemma}
+	נניח ש־$A$ ארטיני או נתרי ממימד 0.
+	אז קיימים $m_1, \ldots, m_n \triangleleft A$ מקסימליים כך ש־$m_1 \cdots m_n = 0$.
+\end{lemma}
+\begin{proof}
+	נניח ש־$A$ ארטיני, אז יש בו מספר סופי של אידאלים מקסימליים מהלמה השנייה.
+	לכן,
+	\[
+		\Nil(A)
+		= \Jj(A)
+		= m_1 \cap \cdots \cap m_k
+	\]
+	לפי המסקנה מהלמה הראשונה.
+	לפי למה 3 קיים $\Nil {(A)}^N = 0$ ולכן ${(m_1 \cdots m_k)}^N \subset {(m_1 \cap \cdots \cap m_k)}^N = \Nil {(A)}^N$ כנדרש.
+
+	נניח ש־$A$ נתרי ממימד 0, אז ההוכחה למקרה הארטיני עובדת אם נוכיח ש־$\Nil {(A)}^N = 0$ לאיזשהו $N \in \NN$.
+	$A$ נתרי ולכן $\Nil(A) = (a_1, \ldots, a_m)$, וכן $a_i^M = 0$ לכל $i$.
+	ויש רק לבדוק ש־$\Nil {(A)}^{M_m} = 0$, ישירות ממציאת חזקה שתספיק לאחר פתיחת סוגריים.
+\end{proof}
+\begin{proof}[הוכחת המשפט]
+	אם $A$ ארטיני אז קיימים $m_1, \ldots, m_n \triangleleft A$ מקסימליים כך ש־$m_1 \cdots m_n = 0$ ולכן מהלמה הרביעית $A$ נתרי.
+	מהלמה הראשונה $A$ הוא ממימד 0.
+
+	בכיוון ההפוך אם $A$ נתרי ממימד 0 אז קיימים $m_1, \ldots, m_n \triangleleft A$ מקסימליים כך ש־$m_1 \cdots m_n = 0$, לכן מהלמה הרביעית $A$ ארטיני.
+\end{proof}
+\begin{definition}[אורך של מודול]
+	יהי $A$ חוג כלשהו (לא בהכרח חילופי), ויהי $M$ מודול מעל $A$.
+	נגדיר את \textbf{האורך} של $M$ על־ידי,
+	\[
+		l(M)
+		= \sup_k\{ \exists N_0 \subsetneq N_1 \subsetneq \cdots \subsetneq N_k \mid \text{submodules} \}
+	\]
+	אז $l(M) \in \NN_0 \cup \{ \infty \}$.
+\end{definition}
+\begin{example}
+	אם $A = F$ שדה אז $l(M) = \dim_F M$.
+\end{example}
+
 \listoftheorems[title=הגדרות ומשפטים,ignoreall,show={theorem,definition},swapnumber,onlynamed={proposition}]
 \end{document}
