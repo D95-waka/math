@@ -189,4 +189,43 @@ We will complete the second part of Schur's lemma,
 	we get a homomorphism such that it is surjective (by the previous statement) and injective, therefore $\End_{\CC G}(V) \cong \CC$.
 \end{proof}
 
+\section{Journal 6}
+We will focus on the trace and character in light of the course.
+The book contains two equivalent definitions of the trace, the first one is common, the diagonal summation of a matrix corresponding to a given linear map over a finitely generated vector space.
+This definition can be shown to be invariant under the selection of a basis for the corresponding matrix.
+We will bring the second definition of the book:
+\begin{definition}[Bourbaki, trace]
+	Let $f : V \to V$ be a linear map over $V$, a finitely generated vector space over $\CC$.
+	Define the isomorphism,
+	\[
+		\alpha : V^* \otimes V \to \Hom_\CC(V, V),
+		\qquad
+		\alpha(\varphi \otimes v)
+		= w \mapsto \varphi(w) v
+	\]
+	and let $\varepsilon : V^* \otimes V \to \CC$ given by $\varepsilon(\varphi \otimes v) = \varphi(v)$ be the evaluation map. \\
+	We define the trace as $\tr f = \varepsilon(a^{-1}(f))$.
+\end{definition}
+The two definitions can be shown to be equivalent by using decomposition of a linear map by projections of some given basis.
+\begin{definition}[character]
+	Let $G$ be a group and let $\rho : G \to \GL(V)$ be a $G \CC$-representation.
+	We define the character of $\rho$ as $\chi_V : G \to \CC$ by,
+	\[
+		\chi_{\rho}(g)
+		= \tr \rho(g)
+	\]
+	Representations are commonly referred by the vector space they are mapping, then we will refer to a character similarly as $\chi_V$ instead of $\chi_{\rho}$.
+\end{definition}
+Lastly, we will show some of the propositions of the trace that were discussed during the lecture.
+\begin{proposition}
+	Assuming that $G$ assumes the structure of a topological group and $V$ is a finitely generated vector space, $\rho : G \to \GL(V)$ a continuous representation.
+	Then $\chi_V : G \to \CC$ is continuous.
+\end{proposition}
+\begin{proof}
+	Choose a basis $\Bb = (e_1, \ldots, e_n)$ of $V$, then $\chi_V(g) = \tr {[ \rho(g) ]}_\Bb = \sum_{i = 1}^n \pi_i(\varepsilon(\rho(g), e_i))$.
+	Summation of continuous functions is continuous and projection as a linear map over a finite dimensional space is also continuous, then it suffices to show that $g \mapsto \varepsilon(\rho(g), e_1)$.
+	But the last claim is equivalent to the claim that matrix multiplication is continuous, this already holds as it is a polynomial.
+\end{proof}
+This proof gives us a glimpse of the style of proofs of other propositions as well.
+
 \end{document}
