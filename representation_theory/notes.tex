@@ -8,6 +8,9 @@
 \pagestyle{fancy}
 \renewcommand{\headrulewidth}{0pt}
 
+\DeclareMathOperator{\triv}{triv}
+\DeclareMathOperator{\std}{std}
+
 \begin{document}
 \maketitle
 \maketitleprint[red]{}
@@ -2063,6 +2066,492 @@
 		\dim_\FF Z(\FF[G])
 		= \# \text{conjugacy classes}
 	\]
+\end{proof}
+
+\section{הרצאה 14 --- 7.12.2026}
+\subsection{קרקטרים מעל המרוכבים}
+ראינו כי אם $A$ היא $\FF$־אלגברה ממימד סופי וכן $A \cong n_1 S_1 \oplus \cdots \oplus n_r S_r$ כ־$A$־מודול אז $A$ פשוטה למחצה ו־$A \cong M_{n_1}(D_1) \oplus \cdots \oplus M_{n_r}(D_r)$ כאשר $D_i = {(\End_A(S_i))}^{op}$,
+כ־$\FF$־אלגברה. מתקיים גם $\dim_\FF S_i = n_i \cdot \dim_\FF D_i$.
+בנוסף כל $A$־מודול פשוט הוא אחד מבין $S_1, \ldots, S_r$.
+לבסוף ראינו שאם $\FF$ סגור אלגברית אז $A \cong M_{n_1}(\FF) \oplus \cdots \oplus M_{n_r}(\FF)$ כ־$\FF$־אלגברה, ו־$\dim_\FF S_i = n_i$, וכן,
+\[
+	\dim_\FF A = \sum_1^r n_i^2
+\]
+\begin{remark}
+	אם $\FF$ שדה סגור אלגברית ו־$D$ אלגברת חילוק סוף־מימדית מעל $\FF$ אז $D = \FF$.
+\end{remark}
+הסיבה היא שלכל $\alpha \in D$, הקבוצה $\FF \le \FF[\alpha] \le D$ היא שדה.
+זהו שדה הרחבה סוף־מימדי של $\FF$ ולכן $\FF[\alpha] = \FF$, כלומר $\alpha \in \FF$.
+
+מעתה נתמקד באלגברה $\CC[G]$ כאשר $G$ חבורה סופית.
+$\CC[G]$ פשוטה למחצה לפי משקה, ונזכור כי מודולים פשוטים הם הצגות (אי־פריקות), ההצגה שמתאימה ל־$\CC[G]$ עצמו (כמודול מעל עצמו) נקראת ההצגה הרגולרית.
+אם $\rho_1, \ldots, \rho_r$ כאשר $\rho_i : G \to \GL_{n_i}(\CC)$ הם נציגים של מחלקת שקילות של ההצגות האי־פריקות של $G$ מעל $\CC$, אז האיזומורפיזם ממשפט ודרבורן נתון על־ידי,
+\[
+	\CC[G]
+	\cong m_{n_1}(\CC) \oplus \cdots \oplus M_{n_r}(\CC),
+	\qquad
+	g \mapsto (\rho_1(g), \ldots, \rho_r(g))
+\]
+\begin{corollary}
+	בכל הצגה אי־פריקה של $G$ מעל $\CC$, $\rho : G \to \GL_n(\CC)$ מתקיים,
+	\[
+		\Sp_\CC\{ \rho(g) \mid g \in G \}
+		= M_n(\CC)
+	\]
+\end{corollary}
+\begin{corollary}
+	מספר ההצגות האי־פריקות (עד כדי שקילות) שווה למספר מחלקות הצמידות ב־$G$.
+\end{corollary}
+\begin{example}
+	נניח ש־$G = C_2$ ונסמן $C_2 = \langle \sigma \rangle$.
+
+	כאיזומורפיזם של מודולים $\CC[C_2] \cong \triv \oplus \sgn$ כ־$\CC[C_2]$־מודולים, כאשר $\triv : \sigma, e \mapsto 1$ וכן $\sgn : \sigma \to -1$.
+	כמטריצות,
+	\[
+		e \mapsto
+		\begin{pmatrix}
+			1 & 0 \\
+			0 & 1
+		\end{pmatrix},
+		\quad
+		\sigma \mapsto
+		\begin{pmatrix}
+			0 & 1 \\
+			1 & 0
+		\end{pmatrix}
+	\]
+	ועל־ידי שינוי בסיס נקבל,
+	\[
+		e \mapsto
+		\begin{pmatrix}
+			1 & 0 \\
+			0 & 1
+		\end{pmatrix},
+		\quad
+		\sigma \mapsto
+		\begin{pmatrix}
+			1 & 0 \\
+			0 & -1
+		\end{pmatrix}
+	\]
+	הבסיס שמשרה זאת הוא $e + \sigma, e - \sigma$.
+
+	נעבור לבחינה של מקרה זה כאיזומורפיזם של $\CC$־אלגברות. \\
+	הפעם $\CC[C_2] \cong M_1(\CC) \oplus M_1(\CC)$ והוא מתקבל על־ידי,
+	\[
+		\alpha e + \beta \sigma
+		\mapsto (\alpha + \beta, \alpha - \beta)
+	\]
+	נבדוק את פעולת הכפל משני צדי המיפוי,
+	\[
+		(\alpha e + \beta \sigma)(\gamma e + \delta \sigma)
+		= (\alpha \gamma + \beta \delta) e + (\alpha \delta + \beta \gamma) \sigma
+	\]
+	ומהצד השני,
+	\[
+		(\alpha + \beta, \alpha - \beta)(\gamma + \delta, \gamma - \delta)
+		= ((\alpha + \beta)(\gamma + \delta), (\alpha - \beta)(\gamma - \delta))
+	\]
+\end{example}
+נעבור לדוגמה נוספת.
+\begin{example}
+	הפעם נסמן את $G = \CC[S_3]$.
+
+	נבדוק את הפירוק של ההצגה הרגולרית.
+	כ־$\CC[S_3]$־מודולים,
+	\[
+		\CC[S_3]
+		\cong \triv \oplus \sgn \oplus 2 \std
+	\]
+	נסמן את $v_1 = (1, -1, 0), v_2 = (1, 0, -1)$,
+	\[
+		\begin{array}{c | cccccc} % chktex 44
+			& e & (1\ 2\ 3) & (1\ 3\ 2) & (1\ 2) & (1\ 3) & (2\ 3) \\
+			\hline % chktex 44
+			\triv & 1 & 1 & 1 & 1 & 1 & 1 \\
+			\sgn & 1 & 1 & 1 & -1 & -1 & -1 \\
+			\std & \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} & \begin{pmatrix} -1 & -1 \\ 1 & 0 \end{pmatrix} & & \begin{pmatrix} -1 & -1 \\ 0 & 1 \end{pmatrix} &
+		\end{array}
+	\]
+	אז לדוגמה נוכל לקבל כך,
+	\[
+		\rho(1\ 2\ 3)
+		= \begin{pmatrix}
+			0 & 0 & 1 \\
+			1 & 0 & 0 \\
+			0 & 1 & 0 \\
+			&&& 0 & 0 & 1 \\
+			&&& 1 & 0 & 0 \\
+			&&& 0 & 1 & 0 \\
+		\end{pmatrix}
+	\]
+	ועל־ידי שינוי בסיס,
+	\[
+		\rho(1\ 2\ 3)
+		= \begin{pmatrix}
+			1 \\
+			& 1 \\
+			&& -1 & -1 \\
+			&& 1 & 0 \\
+			&&&& -1 & -1 \\
+			&&&& 1 & 0 \\
+		\end{pmatrix}
+	\]
+	זאת כמטריצת בלוקים של הפירוק ושימוש בחישובים המופיעים בטבלה.
+
+	נעבור לפירוק של האלגברה $\CC[S_3]$.
+	\[
+		\CC[S_3]
+		\cong M_1(\CC) \oplus M_1(\CC) \oplus M_2(\CC),
+		\qquad
+		\sigma \mapsto (1, \sgn \sigma, \std \sigma)
+	\]
+	כ־$\CC$־אלגברות.
+	לדוגמה,
+	\[
+		(1\ 2\ 3)
+		\mapsto (1, 1, \begin{pmatrix} -1 & -1 \\ 1 & 0 \end{pmatrix})
+	\]
+\end{example}
+נחזור לדבר על קרקטרים.
+בשיעור השני ראינו תשע טענות על קרקטרים מעל $\CC$, ראינו כבר את הטענה השנייה, החמישי והתשיעית.
+עתה נעבור להוכיח את כל השאר.
+\begin{lemma}[תכונות בסיסיות של קרקטרים]
+	תהי $\rho : G \to \GL(U)$ הצגה ויהי $g \in G$ איבר מסדר $n$.
+	אז שמתקיים:
+	\begin{enumerate}
+		\item $\rho(g)$ לכסינה
+		\item $\chi_U(g)$ סכום של הערכים העצמיים של $\rho(g)$
+		\item $\chi_U(g)$ הוא סכום של $n$ שורשי יחידה
+		\item $\chi_U(g^{-1}) = \overline{\chi_U(g)}$
+		\item $|\chi_U(g)| = \dim \xi_U$
+		\item $\chi_U(g) = \xi_U(1) = \dim \chi_U$ אם ורק אם $\rho(g) = I$ ולכן $\ker \rho = \{ g \in G \mid \chi_U(g) = \chi_U(1) \}$
+	\end{enumerate}
+\end{lemma}
+\begin{proof}
+	\textbf{1.}
+	מתקיים $g^n = e$ ולכן $\rho {(g)}^n = I$ ולכן $m_{(g^n)}(x) \mid x^n - 1$ עבור $m_{(g^n)}$ הפולינום המינימלי, בפרט כל גורם בפירוק של $m_{(g^n)}$ מופיע בריבוי $1$.
+	לכן בצורת ז'ורדן $\rho(g)$ אלכסונית.
+
+	\textbf{2.}
+	נובע מיידית מ־1.
+
+	\textbf{3.}
+	כל הערכים העצמיים הם שורשים של $x^n - 1$.
+
+	\textbf{4.}
+	אם $\lambda_1, \ldots, \lambda_n$ הערכים העצמיים של $g$ (עם ריבוי) אז $\lambda_1^{-1} - \bar{\lambda_1}, \ldots, \lambda_n^{-1} = \bar{\lambda_n}$ הערכים העצמיים של $g^{-1}$.
+
+	\textbf{5.}
+	ערך מוחלט של סכום של $n$ שורשי יחידה הוא קטן מ־$n$ לפי אי־שוויון המשולש.
+
+	\textbf{6.}
+	אם $\lambda_1, \ldots, \lambda_n$ שורשי יחידה ו־$\lambda_1 + \cdots + \lambda_n = n$ אז $\lambda_1 = \cdots = \lambda_n$.
+\end{proof}
+\begin{theorem}[פריסת מרחב פונקציות המחלקה]
+	הקרקטרים האי־פריקים של $G$ מהווים בסיס למרחב פונקציות המחלקה,
+	\[
+		\{ f : G \to \CC \mid \forall g, x \in G,\ f(x g x^{-1}) = f(g) \}
+	\]
+\end{theorem}
+\begin{proof}
+	מימד מרחב פונקציות המחלקה על $G$ שווה למספר מחלקות הצמידות ולכן שווה למספר הקרקטרים האי־פריקים, \\
+	ונותר להראות שהקרקטרים בלתי תלויים לינארית.
+	מתקיים מוודרבורן,
+	\[
+		\CC[G]
+		\cong M_{n_1}(\CC) \oplus \cdots \oplus M_{n_r}(\CC),
+		\qquad
+		g \mapsto (\rho_1(g), \ldots, \rho_r(g))
+	\]
+	ונסמן $e_i = (0, \ldots, 0, I_{n_i}, 0, \ldots, 0)$.
+	נסמן גם $\chi_i = \chi_{\rho_i}$.
+	אם $e_i = \sum \alpha_g g$ אז,
+	\[
+		\chi_j(e_i)
+		= \sum \alpha_g \chi_j(g)
+		= \sum \alpha_g \tr(\rho_j(g))
+		= \tr \sum \alpha_g \rho_j(g)
+		= \begin{cases}
+			\tr I_{n_j} = n_i & j = i \\
+			\tr 0 = 0 & j \ne i
+		\end{cases}
+	\]
+	אם $\sum \beta_j \chi_j = 0$ אז $\sum \beta_j \chi_j(e_i) = \beta_i \chi_i(e_i) = \beta_i n_i$ ולכן $\beta_i = 0$ לכל $i$.
+\end{proof}
+\begin{example}
+	נניח ש־$G = C_3$ אז,
+	\[
+		\begin{array}{c | ccc} % chktex 44
+			& e & (1\ 2\ 3) & (1\ 2) \\
+			\hline % chktex 44
+			\chi_{\triv} & 1 & 1 & 1 \\
+			\chi_{\sgn} & 1 & 1 & -1 \\
+			\chi_{\std} & 2 & -1 & 0 \\
+		\end{array}
+	\]
+	כאשר ההצגה הסטנדרטית שווה למספר נקודות השבת פחות 1.
+	קיבלנו שהפונקציות אכן בלתי תלויות לינארית.
+\end{example}
+\begin{corollary}
+	הקרקטר של הצגה קובע את ההצגה, כלומר $\chi_{\mu_1} = \chi_{\mu_2} \implies \mu_1 \cong \mu_2$.
+\end{corollary}
+\begin{proof}
+	נסמן שוב את $\rho_1, \ldots, \rho_r$ את ההצגות האי־פריקות של $G$.
+	לפי משקה ומספר טענות נוספות נקבל,
+	\[
+		\mu_1
+		= a_1 \rho_1 \oplus \cdots a_r \rho_r
+		\qquad
+		\mu_2
+		= b_1 \rho_1 \oplus \cdots b_r \rho_r
+	\]
+	כאשר $a_i, b_i \in \ZZ$.
+	נתון כי $\chi_{\mu_1} = \chi_{\mu_2}$ ולכן,
+	\[
+		a_1 \chi_1 + \cdots + a_r \chi_r
+		= b_1 \chi_1 + \cdots + b_r \chi_r
+	\]
+	אבל $\chi_1, \ldots, \chi_r$ הן בסיס ולכן $a_i = b_i$ לכל $i$, כלומר $\mu_1 \cong \mu_2$.
+\end{proof}
+\begin{definition}[טבלת קרקטרים]
+	לכל חבורה סופית $G$, טבלת הקרקטרים של $G$ היא הבאה:
+	נסמן את מחלקות הצמידות של $G$ על־ידי $C_1 = \{ e \}, C_2, \ldots, C_r$, ואת הקרקטרים האי־פריקים על־ידי $\chi_1 = \chi_{\triv} = 1, \chi_2, \ldots, \chi_r$,
+	וכן נגדיר את הטבלה עם השורות $C_j$ ועמודות $\xi_i$ כך ש־$a_{i, j} = \chi_i(C_j) = \chi_i(g)$ לאיזשהו $g \in C_j$.
+\end{definition}
+ניתן להגדיר על $G$ (חבורה סופית) מכפלה פנימית שבה הקרקטרים האי־פריקים הופכים לאורתוגונליים.
+\begin{proposition}
+	אם $\alpha, \beta : G \to \CC$ שתי פונקציות, אז נגדיר את,
+	\[
+		\langle \alpha, \beta \rangle_G
+		= \EE_{g \in G} [\alpha(g), \bar{\beta}(g)]
+		= \frac{1}{|G|} \alpha(g) \bar{\beta}(g)
+	\]
+	וזו מכפלה פנימית, כלומר $\langle \alpha, \alpha \rangle_G \ge 0$, $\langle \beta, \alpha \rangle_G = \overline{\langle \alpha, \beta \rangle_G}$,
+	$\lambda \langle \alpha, \beta \rangle_G = \langle \lambda \alpha, \beta \rangle_G = \langle \alpha, \bar{\lambda} \beta \rangle_G$ וכן בילינאריות.
+\end{proposition}
+\begin{remark}
+	אם $U, V$ הצגות של $G$ מעל $\CC$ אז $\Hom_{\CC[G]}(U, V)$ היא קבוצת הפונקציות $U \to V$ המשמרות פעולה בשדה, וכן כפל ב־$g \in G$.
+	זהו גם מרחב וקטורי מעל $\CC$.
+
+	$\Hom_\CC(U, V)$ היא קבוצת הפונקציות $U \to V$ המשמרות סקלר וחיבור, אבל לא כפל בחבורה, זהו מרחב וקטורי מעל $\CC$, והגדרנו מעליו מבנה של $\CC[G]$־מודול (הצגה) על־ידי,
+	\[
+		(g . f)(u)
+		= g . f(g^{-1} u)
+	\]
+	מתקיים,
+	\[
+		\Hom_{\CC[G]}(U, V)
+		\le \Hom_\CC(U, V)
+	\]
+	כמרחבים וקטוריים.
+\end{remark}
+\begin{definition}[מרכז של הצגה]
+	עבור הצגה $\rho : G \to \GL(U)$ נסמן,
+	\[
+		U^G
+		= \{ u \in U \mid \forall g \in G,\ g . u = u \}
+	\]
+\end{definition}
+נשים לב שאם $U = a_1 \triv \oplus a_2 \rho_2 \oplus \cdots \oplus a_r \rho_r$ אז $a_1 \triv = U^G$ בדיוק.
+\begin{example}
+	מתקיים,
+	\[
+		{(\Hom_\CC(U, V))}^G
+		= \Hom_{\CC[G]}(U, V)
+	\]
+	שכן אם $f : U \to V \in \Hom_\CC(U, V)$ אז,
+	\[
+		g . f = f
+		\iff
+		(g . f)(u)
+		= g . f(g^{-1} . u)
+		= f(u)
+		\iff
+		f(g^{-1} . u)
+		= g^{-1} . f(u)
+	\]
+	כלומר מצאנו את הקשר בין שני המבנים.
+\end{example}
+
+\section{הרצאה 15 --- 8.12.2026}
+\subsection{קרקטרים מעל המרוכבים --- המשך}
+\begin{lemma}
+	לכל $\CC[G]$־מודול $U$,
+	\[
+		\dim_\CC U^G
+		= \frac{1}{|G|} \sum_{g \in G} \chi_U(g)
+	\]
+\end{lemma}
+\begin{proof}
+	נזכור כי ההטלה במרחב וקטורי $V$ היא העתקה לינארית $T : V \to V$ המקיימת $T^2 = T$.
+	מתקיים $V = \ker T \oplus \im T$, ונסמן $V_0$ המרחב העצמי של $0$, ו־$V_1$ המרחב העצמי של $1$.
+	מתקיים גם $\tr T = \dim \im T = \dim V_1$.
+	נרצה למצוא את ההטלה על הרכיב הטריוויאלי של $U$, והטלה זו נתונה על־ידי הפעולה של האיבר $a = \frac{1}{|G|} \sum_{g \in G} g$.
+
+	נראה שזו הטלה.
+	לכל $h \in G$ מתקיים $h a = a = a h$ וכן $a^2 = \frac{1}{|G|} \sum_{h \in G} h a = a$.
+	אם $\rho : \CC[G] \to \End(U)$ ההצגה, אז $\rho(a^2) = \rho {(a)}^2 = \rho(a)$.
+
+	אם כן $T = \rho(a)$ זו הטלה במרחב הווקטורי $U$.
+	נראה שזו הטלה על $U^G$, כלומר ש־$U^G = U_1$. \\
+	אם $u \in U_1$ אז לכל $g \in G$,
+	\[
+		g . u
+		= g(a u)
+		= (g a) . u
+		= a . u
+		= u
+	\]
+	ולכן $u \in U^G$.
+	מהצד השני אם $u \in U^G$ אז,
+	\[
+		a . u
+		= \frac{1}{|G|} \sum_g g . u
+		= \frac{1}{|G|} \sum_g g
+		= u
+	\]
+	וקיבלנו שוויון.
+	לבסוף,
+	\[
+		\dim_\CC U^G
+		= \dim_\CC U_1
+		= \tr T
+		= \tr \rho(a)
+		= \chi(a)
+		= \frac{1}{|G|} \sum_g \chi(g)
+	\]
+	וקיבלנו בדיוק את המבוקש.
+\end{proof}
+\begin{corollary}
+	כל הקרקטרים האי־פריקים הלא טריוויאליים מאונכים לקרקטר הטריוויאלי.
+\end{corollary}
+זאת שכן בקרקטר לא טריוויאלי אין רכיב טריוויאלי ולכן $U^G = \{ 0 \}$ ונובע,
+\[
+	\langle \chi, 1 \rangle_G
+	= \frac{1}{|G|} \sum_{g \in G} \chi_U(g)
+	= \dim_\CC U^G
+	= 0
+\]
+מלמה זו נובעת מיידית הטענה השמינית ש־$\langle \chi_1, \chi_{\triv} \rangle_G = 0$ אם ורק אם $\chi \ne \chi_{\triv}$ אי־פריקה.
+\begin{lemma}
+	לכל $\CC[G]$־מודולים $U, V$ מתקיים,
+	\[
+		\langle \chi_U, \chi_V \rangle_G
+		= \dim_\CC \Hom_{\CC G}(U, V)
+	\]
+\end{lemma}
+\begin{proof}
+	לפי הלמה הקודמת,
+	\begin{multline*}
+		\dim_\CC \Hom_{\CC G}(U, V)
+		= \dim_\CC {(\Hom_\CC(U, V))}^G
+		= \frac{1}{|G|} \sum_{g \in G} \chi_{\Hom_\CC(U, V)}(g) \\
+		= \frac{1}{|G|} \sum_g \bar{\chi_U}(g) \chi_V(g)
+		= \langle \chi_V, \chi_U \rangle_G
+		= \langle \chi_U, \chi_V \rangle_G
+	\end{multline*}
+	כנביעה מטענה שראינו בתרגילי הבית,
+	\[
+		\chi_{\Hom(U, V)}
+		= \chi_{U^\times \oplus V}
+		= \chi_{U^\times} \cdot \chi_V
+		= \overline{\chi_U} \cdot \chi_V
+	\]
+	וכאשר המעבר האחרון נובע מהעובדה ש־$\langle \chi_U, \chi_V \rangle_G$ מספר טבעי.
+\end{proof}
+\begin{corollary}
+	אורתוגונליות השורות:
+	הקרקטרים האי־פריקים מהווים בסיס אורתונורמלי למרחב פונקציות המחלקה (לפי המכפלה הפנימית $\langle \cdot, \cdot \rangle_G$).
+\end{corollary}
+\begin{proof}
+	לפי הלמה הראשונה,
+	\[
+		\langle \chi_i, \chi_j \rangle_G
+		= \dim_\CC \Hom_{\CC G}(S_i, S_j)
+		= \begin{cases}
+			0 & i \ne j \\
+			1 & i = j
+		\end{cases}
+	\]
+	מהלמה של שור לשדות סגורים אלגברית.
+\end{proof}
+\begin{corollary}
+	אם $\alpha = \sum \alpha_i \chi_i$ ו־$\beta = \sum \beta_i \chi_i$ אז,
+	\[
+		\langle \alpha, \beta \rangle_G
+		= \sum_{i = 1}^r a_i b_i
+	\]
+\end{corollary}
+\begin{corollary}
+	יהי $\chi$ קרקטר (כלומר $\chi = \sum a_i \chi_i$ עם $a_i \in \ZZ_{\ge 0}$) אז $\chi$ אי־פריק אם ורק אם $\langle \chi, \chi \rangle_G = 1$.
+\end{corollary}
+\begin{proof}
+	נכתוב,
+	\[
+		\chi
+		= \sum a_i \chi_i
+	\]
+	עבור $a_i \in \ZZ_{\ge 0}$ ואז,
+	\[
+		\langle \chi, \chi \rangle_G
+		= \sum a_i^2
+	\]
+	והסכום שווה ל־$1$ אם ורק אם כל $a_i = 0$ פרט לאחד ששווה ל־$1$.
+\end{proof}
+\begin{corollary}
+	אם $\chi$ קרקטר ו־$\langle \chi, \chi \rangle_G \in \{2, 3\}$ אז $\chi$ סכום של שניים או שלושה (בהתאמה) קרקטרים אי־פריקים שונים.
+\end{corollary}
+\begin{theorem}[אורתוגונליות העמודות של טבלת הקרקטרים]
+	יהיו $g_1, \ldots, g_r$ נציגים של מחלקות הצמידות של $G$ ו־$k_1, \ldots, k_r$ גדלי המחלקות.
+	אז לכל $i, j$,
+	\[
+		\sum_{t = 0}^r \chi_t(g_i) \cdot \bar{\chi_t}(g_j)
+		= \begin{cases}
+			0 & i \ne j \\
+			\frac{|G|}{k_i} = |C_G(g_i)| & i = j
+		\end{cases}
+	\]
+\end{theorem}
+\begin{proof}
+	תהי $A$ מטריצת הקרקטרים ו־$K = \diag(k_1, \ldots, k_r)$ אז,
+	\[
+		{(A K)}_{i, j}
+		= \sum_{l = 1}^r A_{i, l} K_{l, j}
+		= A_{i, j} \cdot k_i
+		= \chi_i(g_j) \cdot j_j
+	\]
+	ואם $A^* = \bar{A^t}$ אז,
+	\[
+		{(A K A^*)}_{i, j}
+		= \sum_{l = 1}^r {(A K)}_{i, l} {(A^*)}_{l, i}
+		= \sum_{l = 1}^r \chi_i(g_l) k_l \cdot \bar{\chi_j}(g_l)
+		= \sum_{g \in G} \chi_i(g) \bar{\chi_j}(g)
+		= |G| \langle \chi_i, \chi_j \rangle_G
+		= \delta_{i, j} |G|
+	\]
+	קיבלנו ש־$A K A^* = |G| I_r$ ולכן $\frac{K A^*}{|G|}$ ההופכית של $A$ וכן,
+	\[
+		I
+		= \frac{K A^*}{|G|} A
+		= \frac{{(K A)}^*}{|G|} A
+	\]
+	ולכן,
+	\[
+		\delta_{i, j}
+		= \frac{1}{|G|} \sum_{l = 1}^r {(K A^*)}_{i, l} A_{l, j}
+		= \frac{1}{|G|} \sum_{l = 1}^r {( \overline{A K} )}_{i, l} A_{l, j}
+		= \frac{1}{|G|} \bar{\chi_l(g_i)} k_i \chi_l(g_j)
+	\]
+	כלומר קיבלנו שמתקיים,
+	\[
+		\sum_{t = 1}^r \bar{\chi_t}(g_i) \chi_t(g_j)
+		= \begin{cases}
+			0 & i \ne j \\
+			\frac{|G|}{k_i} & j = j
+		\end{cases}
+	\]
+	כפי שנדרש.
 \end{proof}
 
 \listoftheorems[title=הגדרות ומשפטים,ignoreall,show={theorem,definition},swapnumber,onlynamed={proposition}]
