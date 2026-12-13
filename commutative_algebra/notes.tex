@@ -3676,18 +3676,219 @@ $\ZZ$ עצמו נתרי אבל לא ארטיני, דוגמה לסדרה יורד
 
 	בכיוון ההפוך אם $A$ נתרי ממימד 0 אז קיימים $m_1, \ldots, m_n \triangleleft A$ מקסימליים כך ש־$m_1 \cdots m_n = 0$, לכן מהלמה הרביעית $A$ ארטיני.
 \end{proof}
+
+\section{שיעור 15 --- 13.12.2026}
+\subsection{אורך של מודול}
 \begin{definition}[אורך של מודול]
 	יהי $A$ חוג כלשהו (לא בהכרח חילופי), ויהי $M$ מודול מעל $A$.
 	נגדיר את \textbf{האורך} של $M$ על־ידי,
 	\[
 		l(M)
-		= \sup_k\{ \exists N_0 \subsetneq N_1 \subsetneq \cdots \subsetneq N_k \mid \text{submodules} \}
+		= \sup_k\{ \exists N_0 \subsetneq N_1 \subsetneq \cdots \subsetneq N_k \subset M \mid \text{submodules} \}
 	\]
 	אז $l(M) \in \NN_0 \cup \{ \infty \}$.
 \end{definition}
 \begin{example}
 	אם $A = F$ שדה אז $l(M) = \dim_F M$.
 \end{example}
+\begin{remark}
+	$l(M) = \sup_k \{ 0 = M_0 \subsetneq \cdots \subsetneq M_k = M \}$ אחרת נוכל לבחור שוב את $M_k = M$.
+\end{remark}
+\begin{proposition}[תכונת האדיטיביות]
+	אם $0 \to N \to M \to P \to 0$ מדויקת אז,
+	\[
+		l(M)
+		= l(N) + l(P)
+	\]
+	ופרט $l(M / N) = l(M) - l(N)$.
+\end{proposition}
+\begin{proof}
+	$M$ מודול, $N \subset M$ ונראה ש־$l(M) = l(N) + l(M / N)$.
+
+	נתחיל ונראה ש־$l(M) \ge l(N) + l(M / N)$. \\
+	יהיו $s \le l(M / N)$ ו־$k \le l(N)$, קיימות סדרות,
+	\[
+		0 = N_0
+		\subsetneq \cdots
+		\subsetneq N_k = N,
+		\qquad
+		0 = P_0
+		\subsetneq \cdots
+		\subsetneq P_s = M / N
+	\]
+	נרכיב מהן סדרה באורך $k + s$ של תת־מודל של $M$.
+	תהי $\pi : M \to M / N$ העתקת המנה.
+	\[
+		0
+		= N_0
+		\subsetneq \cdots
+		\subsetneq N_k
+		= \pi^{-1}(P_0)
+		\subsetneq \pi^{-1}(P_1)
+		\subsetneq \cdots
+		\subsetneq \pi^{-1}(P_s)
+	\]
+	וקיבלנו סדרת תת־מודולים באורך $k + s$.
+	במקרה זה כמובן האורך הוא בדיוק מספר הקפיצות, כלומר מספר תתי־המודולים בשרשרת פחות 1.
+	לכן $k + s \le l(M)$, ניקח סופרימום ונראה את הדרוש.
+
+	נעבור ל־$l(M) \le l(N) + l(M / N)$.
+	יהי $k \le l(M)$, אז קיימת סדרה $0 = M_0 \subsetneq \cdots \subsetneq M_k = M$.
+	נגדיר את שתי הסדרות,
+	\[
+		0 = M_0 \cap N
+		\subset \cdots
+		\subset M_k \cap N
+		= N,
+		\qquad
+		0 = \pi(M_0)
+		\subset \cdots
+		\subset \pi(M_k)
+		= M / N
+	\]
+	נבחין כי לכל $1 \le i \le k$ מתקיים $M_{i - 1} \cap N \subsetneq M_i \cap N$ או $\pi(M_{i - 1}) \subsetneq \pi(M_i)$.
+	ראינו זאת כשהראינו שנתריות נשמרת תחת הרחבה.
+	בכל $i$ יש קפיצה באחת הסדרות ולכן מספר הקפיצות הכולל בשתיהן הוא לפחות $k$, מכאן נובע $l(N) + l(M / N) \ge k$, ניקח שוב $\sup$ ונקבל את הדרוש.
+\end{proof}
+\begin{definition}[מודול פשוט]
+	מודול $M$ נקרא \textbf{פשוט} (simple) אם $l(M) = 1$.
+	באופן שקול $M \ne 0$ ולא קיים תת־מודול $0 \subsetneq N \subsetneq M$.
+\end{definition}
+\begin{proposition}
+	אם $A$ חוג חילופי אז $M$ הוא $A$־מודול פשוט אם ורק אם $M \cong A / m$ כאשר $m \triangleleft A$ מקסימלי.
+\end{proposition}
+\begin{proof}
+	אם $m$ מקסימלי אז $A / m$ שדה ולכן אין בו תת־מודולים לא טריוויאליים.
+
+	בכיוון ההפוך נניח ש־$M$ פשוט, ויהי $0 \ne x \in M$.
+	$0 \subsetneq A x \subset M$ ולכן $M = A x$, אם נסמן $m = \Ann(x)$ אז נקבל $M \cong A / m$ מתקבל מ־$a x \mapsto a \mod m$.
+	$A / m$ פשוט ולכן ממשפט ההתאמה $m$ מקסימלי.
+\end{proof}
+\begin{definition}[סדרת הרכב]
+	יהי $M$ מודול מעל $A$.
+	סדרה $0 = M_0 \subsetneq M_1 \subsetneq \cdots \subsetneq M_k = M$ נקראת \textbf{סדרת הרכב} (composition series) אם כל המנות בסדרה פשוטות.
+	במקרה זה נקרא למנות $P_i = M_i / M_{i - 1}$ \textbf{גורמי ההרכב} (composition factors).
+\end{definition}
+\begin{remark}
+	אם נתונה סדרת הרכב כזו, אז,
+	\[
+		k
+		= \sum_{i = 1}^k l(M_i / M_{i - 1})
+		= l(M)
+	\]
+	כלומר האורך הוא בדיוק מספר גורמי ההרכב.
+\end{remark}
+\begin{example}
+	אם $A = F$ שדה ו־$M$ מרחב וקטורי נוצר סופית מעל $F$, אז סדרת הרכב היא סדרת תתי־מרחבים מהצורה,
+	\[
+		0
+		= V_0
+		\subset V_1
+		\subset \cdots
+		\subset V_n
+		= M
+	\]
+	כך ש־$\dim_F V_i = i$.
+\end{example}
+\begin{proposition}
+	ל־$M$ יש סדרת הרכב אם ורק אם $l(M) < \infty$.
+\end{proposition}
+\begin{proof}
+	הכיוון הראשון נובע מיידית מההערה האחרונה.
+
+	בכיוון ההפוך נוכיח באינדוקציה על $l(M)$.
+	אם $l(M) = 1$ אז $0 \subsetneq M$ סדרת הרכב.
+	אם $l(M) > 1$ אז נמצא $0 \subsetneq N \subsetneq M$ כך ש־$l(N) < l(M)$, מהנחת האינדוקציה יש סדרות הרכב ל־$N, M / N$ ונוכל להרכיב אותן לסדרת הרכב של $M$ (כמו בהוכחת האדיטיביות).
+\end{proof}
+\begin{theorem}[ז'ורדן־הולדר, Jordan-Hölder]
+	יהי $M$ מודול מאורך סופי, אז גורמי ההרכב של כל סדרת הרכב של $M$ נקבעים ביחידות (לא תלויים בסדרה) עד־כדי סדר ואיזומורפיזם.
+\end{theorem}
+נוכיח את המשפט עבור חוגים חילופיים בלבד.
+\begin{proof}
+	יהי $m \triangleleft A$ מקסימלי ונסמן גם $S = A \setminus m$.
+	יהי $M$ מודול מאורך סופי, ותהי סדרת הרכב,
+	\[
+		0
+		= M_0
+		\subsetneq \cdots
+		\subsetneq M_n
+		= M
+	\]
+	נוכיח כי,
+	\[
+		|\{ 1 \le i \le n \mid M_i / M_{i - 1} \cong A / m \}|
+		= l(S^{-1} M)
+	\]
+	$l(S^{-1} M)$ תלוי רק ב־$M$ ולא בסדרת ההרכב, לכן אם נוכיח אז נסיים.
+	נמקם את הסדרה ב־$S$ ונקבל,
+	\[
+		0
+		= S^{-1} M_0
+		\subset \cdots
+		\subset S^{-1} M_n
+		= S^{-1} M
+	\]
+	כל $M_i / M_{i - 1}$ פשוט ולכן איזומורפי ל־$A / m_i$ עבור $m_i \triangleleft A$ מקסימלי כלשהו.
+	\[
+		S^{-1} M_i / S^{-1} M_{i - 1}
+		\cong S^{-1}(M_i / M_{i - 1})
+		= S^{-1} (A / m_i)
+		= \begin{cases}
+			0 & m_i \ne m \\
+			A / m & m_i = m
+		\end{cases}
+	\]
+	זאת שכן אם $m_i \ne m$ אז קיים $s \in m_i \setminus m$, הוא מאפס את $A / m_i$, מצד שני הוא פועל באופן הפיך על $S^{-1} (A / m_i)$ ולכן בהכרח $S^{-1} (A / m_i) = 0$.
+	נובע,
+	\[
+		l(S^{-1} M)
+		\overset{\text{אדיטיביות}}{=} \sum_{i = 1}^n l(S^{-1} (M_i / M_{i - 1}))
+		= \sum_{i = 1}^n \begin{cases}
+			0 & m_i \ne m \\
+			1 & m_i = m
+		\end{cases}
+		= |\{ 1 \le i \le n \mid M_i / M_{i - 1} \cong A / m \}|
+	\]
+\end{proof}
+במקרה הלא חילופי מוכיחים את למת הפרפר של זנהאוס, לאחריה מוכיחים את משפט העידון של שרייר, ולבסוף מוכיחים את המשפט.
+\begin{proposition}
+	יהי $M$ מודול, אז התנאים הבאים שקולים:
+	\begin{enumerate}
+		\item $l(M) < \infty$
+		\item $M$ נתרי וארטיני
+	\end{enumerate}
+\end{proposition}
+\begin{proof}
+	$1 \to 2$:
+	נניח בשלילה ש־$M$ מאורך סופי אבל לא נתרי.
+	קיימת סדרה $M_0 \subsetneq M_1 \subsetneq \cdots$ ולכן בהכרח $l(M) = \infty$ בסתירה.
+	ארטיניות מתקבלת בצורה כמעט זהה.
+
+	$2 \implies 1$:
+	נניח ש־$M$ נתרי וארטיני ונרצה להראות שאורכו סופי.
+	יהי $\Hh$ אוסף כל תתי־המודולים של $M$ שיש להם סדרת הרכב.
+	בפרט $0 \in \Hh$.
+	$M$ נתרי ולכן קיים $N \in \Hh$ מקסימלי, ל־$N$ יש סדרת הרכב אבל לכל $N \subsetneq P \subset M$ אין סדרת הרכב.
+	אם $N = M$ סיימו, ולכן נניח ש־$N \subsetneq M$.
+	נבחן את $M \in \Bb = \{ N \subsetneq P \subset M \mid P \text{ submodule} \}$.
+	מכיוון ש־$M$ ארטיני יש איבר מינימלי $P$, $N \subsetneq P$ אבל לא קיים $N \subsetneq Q \subsetneq P$ תת־מודול.
+	אם $0 = N_0 \subset \cdots \subset M_n = N$ סדרת הרכב אז $0 = N_0 \subset \cdots \subset N_n = P$ סדרת הרכב של $P$ כי $P / N_n$ פשוט.
+	זו סתירה להנחה שאין סדרת הרכב לאף תת־מודול שמכיל את $N$ ממש.
+\end{proof}
+
+\subsection{חלוקה}
+באנגלית divisibility.
+יהי $A$ תחום.
+\begin{definition}[חלוקה]
+	עבור $a, b \in A$, נאמר ש־$b$ \textbf{מחלק} את $a$ (או $a$ מחלק את $b$) אם קיים $c \in A$ כך ש־$b = a c$.
+\end{definition}
+אלא אם $a = b = 0$ אז $c$ נקבע ביחידות, זאת שכן אם $a c = a c'$ אז $a \ne 0$ ולכן $c = c'$, זאת שכן אנו בתחום.
+\begin{notation}
+	אם $a$ מחלק את $b$ אז נסמן $a \mid b$.
+\end{notation}
+\begin{remark}
+	$(b) \subset (a) \iff a \mid b$.
+\end{remark}
 
 \listoftheorems[title=הגדרות ומשפטים,ignoreall,show={theorem,definition},swapnumber,onlynamed={proposition}]
 \end{document}
