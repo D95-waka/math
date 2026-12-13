@@ -1367,5 +1367,228 @@ then,
 	= B(z) \exp\left( \frac{1}{2 \pi} \int_{-\pi}^{\pi} \frac{e^{i \theta} - z}{e^{i \theta} + z}\ d \mu(t) + i \alpha \right)
 \]
 
+\section{Lecture 8 --- 13.12.2026}
+We begin with two exercises.
+\begin{lemma}
+	$\Hh^p$, where $1 \le p \le \infty$, is complete.
+\end{lemma}
+\begin{proof}
+	$\Hh^p \subseteq \Ll^p$, $f \in \Ll^p$ belongs to $\Hh^p$ iff it's negative Fourier coefficients vanish,
+	\[
+		\int_{-\pi}^{\pi} f(e^{i \theta}) e^{i n \theta}\ d \theta
+		= 0
+	\]
+	for all $n \in \NN$.
+	This is a closed condition that can be shown with Hölder inequality.
+\end{proof}
+\begin{lemma}
+	Polynomials in $e^{i \theta}$ are dense in $\Hh^p$.
+\end{lemma}
+\begin{proof}
+	\textbf{Step 1}:
+	We approximate $f \in \Hh^p$ by its dilates,
+	\[
+		f_n
+		= f(r z)
+	\]
+	for $0 < r < 1$.
+	Then as $r \to r^-$, $f_r \to f$.
+
+	\textbf{Step 2}:
+	We approximate $f_r$ by its Taylor polynomials $P_{n, r}$ where $P_{n, r} \rightrightarrows f_r$ on $\partial \DD$ (and so in $\Ll^p$).
+\end{proof}
+Suppose $f \in \Hh^p$, by Jensen's formula the zeroes of $f$ form a Blaschke-sequence,
+\[
+	\sum (1 - |a_i|)
+	< \infty
+\]
+Then there exists a Blaschke-product $B$ with zeroes as of $f$, therefore $f = B g$ where $g$ has no zeroes and thus can be written as $g = e^h$.
+\begin{definition}[inner function]
+	A holomorphic function $f : \DD \to \DD$ is \textbf{inner} if for almost every $\theta \in [0, 2 \pi]$,
+	\[
+		f(e^{i \theta})
+		= \lim_{r \to 1^-} f(r e^{i \theta})
+		\in \partial \DD
+	\]
+\end{definition}
+\begin{example}
+	Any Blaschke-product is inner.
+\end{example}
+\begin{example}
+	Singular inner functions,
+	\[
+		S_{\sigma}(z)
+		= \exp( \int_{\partial \DD} \frac{\zeta + z}{\zeta - z}\ d \sigma(\zeta) )
+	\]
+	where $\sigma \ge 0$ is a singular measure on $\partial \DD$.
+\end{example}
+\begin{theorem}
+	If $F$ is inner, then $F = B S$.
+\end{theorem}
+\begin{theorem}
+	Any Nevalinna class function has a $B(S_1 / S_2) O$ decomposition, where $O$ is outer,
+	\[
+		O(z)
+		= \exp( \int_{\partial \DD} \frac{\zeta + z}{\zeta - z} h(\zeta)\ d \zeta )
+	\]
+	almost everywhere on $\partial \DD$, $| O(z) | = e^{h(z)}$.
+\end{theorem}
+\begin{theorem}
+	If $f \in \Hh^p$ then $f = B S O$.
+	We call $B S$ the inner part and $O$ the outer part.
+\end{theorem}
+\begin{definition}[bi-invariance]
+	$E \subseteq \Ll^2(\partial \DD)$ is called bi-invariant if $e^{i \theta} E = E$.
+	equivalently, if $S\ g(e^{i \theta}) = e^{i \theta} g(e^{i \theta})$ is the shift operator, then $S\ E \subseteq E$ and $S^{-1}\ E \subseteq E$.
+\end{definition}
+\begin{theorem}[Beurling]
+	Let $E \subsetneq \Ll^2(\partial \DD)$ be a proper bi-invariant (closed) subspace. \\
+	Then, $E = \chi_A \Ll^2$, for some measurable set $A \subseteq \partial \DD$.
+\end{theorem}
+\begin{remark}
+	If $g \in \chi_A \Ll^2$ then $g e^{i \theta} \in \chi_A \Ll^2$ as well, providing us with a characterization of those subspaces.
+\end{remark}
+\begin{proof}
+	If $1 \in E$ then $e^{i n \theta} \in E$ and so,
+	\[
+		\sum_{n = -N}^N a_n e^{i n \theta}
+		\in E
+		\implies
+		E
+		= \Ll^2
+	\]
+	Let $\phi$ be the closest element in $E$ to $1$, $1 - \phi \perp E$.
+	Then also $1 - \phi \perp e^{i n \theta} \phi$ for all $n \in \ZZ$.
+	\[
+		\forall n \in \ZZ,\ 
+		\int_{-\pi}^{\pi} e^{i n \theta} \phi \cdot \overline{1 - \phi}\ d \theta
+		= 0
+	\]
+	Or equivalently,
+	\[
+		\forall n \in \ZZ,\ 
+		\int_{-\pi}^{\pi} e^{i n \theta} (\phi - {| \phi |}^2)\ d \theta
+		= 0
+	\]
+	which means that $\phi - {| \phi |}^2 \equiv 0$ then $\phi(1 - \phi) \equiv 0$, therefore $\phi = 0$ or $1$ almost everywhere, so $\phi = \chi_A$.
+
+	We showed that $\phi = \chi_A \in E$, so $\chi_A$ times any trigonometric polynomial is also in $E$, then $\chi_A \Ll^2 \subseteq E$.
+	It's remain to show that $\chi_A \Ll^2 = E$, the other direction. \\
+	If $\chi_A \Ll^2 \subsetneq E$ then there is $\psi \in E$ such that $\psi \perp \chi_A \Ll^2$.
+	Then for any $n \in \ZZ$,
+	\[
+		\int_{\partial \DD} \chi_A e^{i n \theta} \cdot \bar{\psi} = 0
+	\]
+	It follows that $\chi_A \bar{\psi} \equiv 0 \implies \psi = 0$ on $A$.
+\end{proof}
+\begin{theorem}
+	Let $E \subsetneq \Ll^2(\partial \DD)$ be a proper subspace which is invariant but not bi-invariant: $e^{i \theta} E \subsetneq E$. \\
+	Then there is $\omega : \partial \DD \to \RR$ with $| \omega | = 1$ almost everywhere, such that $E = \omega \Hh^2$.
+\end{theorem}
+\begin{corollary}
+	If $E \subset \Hh^2(\partial \DD)$ then $E = \omega \HH^2$ and $\omega$ is inner.
+\end{corollary}
+Recall that,
+\[
+	\Ll^2
+	= \left\{ \sum_{n = -\infty}^\infty a_n e^{i n \theta} \mid \sum {|a_n|}^2 < \infty \right\}
+\]
+$\Hh \subseteq \Ll^2$ and $a_{-n} = 0$ for all $n > 0$, meaning that,
+\[
+	\Hh^2
+	= \left\{ \sum_{n = 0}^\infty a_n e^{i n \theta} \mid \sum {|a_n|}^2 < \infty \right\}
+\]
+We also denote $\Hh^2(0) \subseteq \Hh^2$ as all functions in $\Hh^2$ such that $a_n = 0$.
+${(\Hh^2)}^\perp = \overline{\Hh^2(0)}$ (for complement in $\Ll^2$ and complex conjugate) and these are generated by $\{ e^{i n \theta \mid n \ge 0} \}$ and $\{ e^{i n \theta} \mid n \le -1 \}$.
+\begin{proof}
+	Let $\omega \in E \ominus e^{i \theta} E$ where $\Hh$ is a Hilbert space, $\Kk \subset \Hh$ a subspace and,
+	\[
+		\Hh \ominus \Kk
+		= \Kk^{\perp_\Hh}
+		= \{ x \in \Hh \mid \forall k \in \Kk,\ \langle x, k \rangle = 0 \}
+	\]
+	By definition, $\omega \perp e^{i \theta} E$.
+	In particular, $\omega \perp e^{i n \theta} \omega$ where $n \ge 1$.
+	\[
+		\forall n \ge 1,\ 
+		\int_{-\pi}^{\pi} e^{i n \theta} {| \omega |}^2 = 0,
+		\qquad
+		\forall n \le -1,\ 
+		\int_{-\pi}^{\pi} e^{i n \theta} {| \omega |}^2 = 0,
+	\]
+	then ${| \omega |}^2$ is constant, and we can multiply $\omega$ by a constant so that $|\omega| = 1$.
+\end{proof}
+\begin{exercise}
+	${(\omega \Hh^2)}^\perp = \overline{\omega \Hh^2(0)}$.
+\end{exercise}
+\begin{proof}[Proof of the theorem]
+	Suppose $F \in E$ and $g(e^{i \theta}) = \sum_{n = 0}^N a_n e^{i n \theta}$ is a polynomial in $e^{i \theta}$.
+	Then $\omega \perp e^{i \theta} g F$ i.e.,
+	\[
+		\int e^{-i \theta} \bar{g} \bar{F} \omega
+		= 0
+	\]
+	Since polynomials are dense in $\Hh^2$,
+	\[
+		\langle e^{-i \theta} \bar{g} \omega, F \rangle
+		= \int e^{-i \theta} \bar{g} \bar{F} \omega
+		= 0
+	\]
+	for all $g \in \Hh^2$.
+	$F \perp e^{-i \theta} \bar{\Hh^2} \omega = \overline{\omega \Hh^2(0)} = {(\omega \Hh^2)}^\perp$.
+	Then $F \subseteq \omega \Hh^2$ and $E \subseteq \omega \Hh^2$.
+\end{proof}
+
+We move to Beurling's theorem in $\Hh^p$ for $1 \le p < \infty$.
+Let $F \in \Hh^p$, and denote $[F]$ for the invariant subspace generated by $F$.
+\[
+	[F]
+	= \overline{F \Pp}
+\]
+where $\Pp$ is the polynomials.
+$F(z) \in [F]$ and $z^n F(z) \in [F]$ for all $n \ge 0$, as well $(a_0 z^0 + \cdots + a_n z^n) F(z) \in [F]$. \\
+How can we determine $[F]$?
+\begin{theorem}
+	Suppose $F = I_F \cdot O_F$ where $I_F$ is inner and $O_F$ is outer, then,
+	\[
+		[F]
+		= [I_F]
+	\]
+	Moreover, $[F] = [G]$ iff $I_F = I_G$.
+\end{theorem}
+\begin{lemma}
+	Suppose $I_F P_n \to g$ in $\Hh^p$, then $g = I_F h$ for some $h \in \Hh^p$.
+\end{lemma}
+\begin{proof}
+	$\{ I_F P_n \}$ is Cauchy in $\Hh^p$, meaning that $\lVert I_F (P_m - P_n) \rVert_{\Hh^p} \to 0$ as $m, n \to \infty$.
+	But $\lVert P_m - P_n \rVert_{\Hh^p} = \lVert I_F (P_m - P_n) \rVert_{\Hh^p}$,
+	therefore $\{ P_n \}$ is Cauchy in $\Hh^p$, then $P_n \to h$ in $\Ll^p$.
+\end{proof}
+\begin{proof}[Proof of the theorem]
+	The inner part survives, $[F] \subseteq I_F \Hh^p$, this is achieved by the first lemma.
+
+	The outer part dies, $[O_F] = \Hh^p$, iff there exists a polynomial sequence such that $P_n O_F \to 1$ in $\Hh^p$ as $n \to \infty$. \\
+	To show that, we use duality, $\frac{1}{p} + \frac{1}{q} = 1$.
+	Suppose $[O_F] \subsetneq \Hh^p$.
+	By the Hahn-Banach theorem there is $\bar{k} \in \Ll^q$ such that,
+	\[
+		\int O_F e^{i n \theta} k = 0
+		\tag{1}
+	\]
+	for $n \in \NN$, but there is $G \in \Hh^p$ such that,
+	\[
+		\int G k
+		\ne 0
+		\tag{2}
+	\]
+	$(1)$ implies that $O_F(e^{i \theta}) k(\theta) \in \Hh^1(0)$ and define $k(\theta) = e^{i \theta} H$ for $H \in \Hh^1$.
+	Then $k(\theta) = \frac{e^{i \theta} H}{O_F(e^{i \theta})} = e^{i \theta} I_H \frac{O_H}{O_F}$ where $k(\theta) \in \Ll^q, \frac{O_H}{O_F} \in \Hh^q$.
+\end{proof}
+\begin{remark}
+	Suppose $f(\theta) = \sum_{n = -N}^N a_n e^{i n \theta}$.
+	Then $f \in \Hh^p$ if $f(\theta) = \sum_{n = 0}^N a_n e^{i n \theta}$ and $f \in \Hh^p(0)$ if $f(\theta) = \sum_{n = 1}^N a_n e^{i n \theta}$.
+	Let $u = \sum_{n = -N}^N a_n r^n e^{i n \theta}$ be the Poisson extension to $\DD$, $u$ defines a holomorphic function which vanishes at $0$ iff $f \in \Hh^p(0)$.
+\end{remark}
+
 \listoftheorems[title=theorems \& definitions,ignoreall,show={theorem,definition},swapnumber,onlynamed={proposition}]
 \end{document}
