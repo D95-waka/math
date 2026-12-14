@@ -2554,5 +2554,217 @@ $\CC[G]$ פשוטה למחצה לפי משקה, ונזכור כי מודולים
 	כפי שנדרש.
 \end{proof}
 
+\section{שיעור 16 --- 14.12.2026}
+\subsection{קרקטרים מעל שדות סגורים אלגברית --- המשך}
+\begin{example}
+	נראה שוב שהצגת התמורות של $S_N$ היא פריקה.
+	נסמן $\rho : S_N \to \GL_N(\CC)$ כך שכל תמורה הולכת למטריצת התמורה המתאימה.
+	נסמן $\chi = \chi_{\rho}$ ולכן $\chi(\sigma)$ היא בדיוק מספר נקודות השבת של $\sigma$.
+	\begin{align*}
+		\langle \chi, \chi \rangle_{S_N}
+		& = \frac{1}{N!} \sum_{\sigma \in S_N} \chi(\sigma) \cdot \overline{\chi(\sigma)} \\
+		& = \frac{1}{N!} \sum_{\sigma \in S_N} {(\operatorname{fix}(\sigma))}^2 \\
+		& = \frac{1}{N!} \sum_{\sigma \in S_N} (\sum_{i, j = 1}^N \delta_{\sigma(i) = i} \delta_{\sigma(j) = j}) \\
+		& = \frac{1}{N!} \sum_{\sigma \in S_N} (\sum_{i = 1}^N \delta_{\sigma(i) = i} + \sum_{j \ne i} \delta_{\sigma(i) = i} \delta_{\sigma(j) = j}) \\
+		& = \frac{1}{N!} (\sum_{i = 1}^N \#\{ \sigma \in S_N \mid \sigma(i) = i \} + \sum_{j \ne i} \#\{ \sigma \in S_N \mid \sigma(i) = i, \sigma(j) = j \}) \\
+		& = \frac{1}{N!} (\sum_{i = 1}^N (N - 1)! + \sum_{i \ne j} (N - 2)!) \\
+		& = 2
+	\end{align*}
+	כלומר הצגה זו פריקה והיא סכום של בדיוק שתי הצגות אי־פריקות.
+
+	כדי לבחון אם אחת משתי ההצגות האי־פריקות היא הטריוויאלית, נחשב את $\langle \chi, 1 \rangle_G$, כך נקבל את הריבוי של ההצגה הטריוויאלית ב־$\chi$.
+	\[
+		\langle \chi, 1 \rangle_{S_N}
+		= \frac{1}{N!} \sum_{\sigma \in S_N} \operatorname{fix}(\sigma)
+		= \frac{1}{N!} \sum_{i = 1}^N \#\{ \sigma \in S_N \mid \sigma(i) = i \}
+		= 1
+	\]
+	ולכן נסיק ש־$\rho = \triv \oplus (\rho - \triv)$ ו־$\chi = 1 + (\operatorname{fix} - 1)$.
+\end{example}
+ניזכר כי אם $g \in G$ מסדר $n$ אז $\rho(g)$ לכסינה, וערכיה העצמיים הם שורשי יחידה מסדר $n$.
+בנוסף ראינו ש־$\chi_{\rho}(g^{-1}) = \overline{\chi_{\rho}(g)}$.
+בתרגילי הבית ראינו כי,
+\[
+	\chi_{U \oplus V}
+	= \chi_U + \chi_V,
+	\qquad
+	\chi_{U \otimes V}
+	= \chi_U \cdot \chi_V,
+	\qquad
+	\chi_{U^*}(g)
+	= \chi_U(g^{-1})
+	= \overline{\chi_U(g)}
+\]
+וכן ש־$\chi_{U^*} = \overline{\chi_U}$. \\
+שתי הטענות האחרונות יותר פשוטות להוכחה מעל $\CC$, נוכיח זאת.
+\begin{proof}
+	נבחן את הזהות של $\chi_{U \otimes V}$, יהי $g \in G$.
+	בכל אחת משתי ההצגות יש בסיס של וקטורים עצמיים של $\rho_U(g)$ ו־$\rho_V(g)$,
+	נסמן $v_1, \ldots, v_d \in V$ המתאימים לווקטורים $\lambda_1, \ldots, \lambda_d \in \CC$ וכן $u_1, \ldots, u_m \in U$ המתאימים ל־$\mu_1, \ldots, \mu_m \in \CC$.
+	למכפלה הטנזורית $U \otimes_\CC V$ יש בסיס $\{ v_i \otimes u_j \}$ ואלו הם וקטורים עצמיים,
+	\[
+		g(v_i \otimes u_j)
+		= g . v_i \otimes g . u_j
+		= (\lambda_i v_i) \otimes (\mu_j u_j)
+		= \lambda_i \mu_j (v_i \otimes u_j)
+	\]
+	ולכן,
+	\[
+		\chi_{U \otimes V}(g)
+		= \sum_{i = 1}^d \sum_{j = 1}^m \lambda_i \mu_j
+		= \left(\sum_{i = 1}^d \lambda_i\right) \left(\sum_{j = 1}^m \mu_j\right)
+		= \chi_V(g) \cdot \chi_U(g)
+	\]
+	וקיבלנו בדיוק את הדרוש.
+
+	נעבור להראות ש־$\chi_{U^*} = \overline{\chi_U}$.
+	ניקח שוב בסיס של וקטורים עצמיים של $\rho(g)$, $u_1, \ldots, u_m$ המתאימים לערכים העצמיים $\mu_1, \ldots, \mu_m \in \CC$.
+	יהי $\varphi_1, \ldots, \varphi_m$ בסיס של המרחב הדואלי.
+	נקבל,
+	\[
+		(g . \varphi_i)(u_j)
+		= \varphi_i(g^{-1} u_j)
+		= \varphi_i(\mu_j^{-1} u_j)
+		= \varphi_i(\bar{\mu}_j u_j)
+		= \bar{\mu}_j \varphi_i(u_j)
+		= \bar{\mu}_j \delta_{i, j}
+	\]
+	וקיבלנו ש־$g . \varphi_i = \bar{\mu}_j \varphi_i$.
+	אז $\varphi_1, \ldots, \varphi_m$ בסיס של וקטורים עצמיים עם ערכים עצמיים $\bar{\mu}_1, \ldots, \bar{\mu}_m$, ונובע ש־$\chi_{U^*}(g) = \overline{\chi_U(g)}$.
+\end{proof}
+\begin{remark}
+	העובדה שמכפלה של שני קרקטרים היא קרקטר היא כלל לא מובנת מאליה.
+\end{remark}
+\begin{remark}
+	אפשר להפוך את הקרקטרים של $G$ לחוג אם מרשים גם מקדמים שליליים, להם קוראים \textbf{קרקטרים וירטואליים}, והם הפרשי קרקטרים.
+\end{remark}
+\begin{remark}
+	אם $\chi$ קרקטר אי־פריק, אז גם $\overline{\chi}$ אי־פריק.
+\end{remark}
+\begin{proof}
+	$\overline{\chi}$ הוא הקרקטר של ההצגה הדואלית, לכן הוא בכלל קרקטר.
+	הוא אי־פריק כי,
+	\[
+		\langle \overline{\chi}, \overline{\chi} \rangle_G
+		= \frac{1}{|G|} \sum_{g \in G} \overline{\chi(g)} \cdot \overline{\overline{\chi(g)}}
+		= \langle \chi, \chi \rangle_G
+		= 1
+	\]
+	ומשוויון ל־$1$ נקבל שהוא אי־פריק.
+\end{proof}
+נעבור לדוגמות שונות.
+\begin{example}
+	אם $G = C_n = \langle \sigma \rangle$, ונסמן $\omega = e^{\frac{2 \pi i}{n}}$ אז,
+	\[
+		\begin{array}{c|c c c c c c} % chktex 44
+			& 1 & \sigma & \sigma^2 & \hdots & \sigma^{n - 1} \\
+			\hline % chktex 44
+			\triv & 1 & 1 & 1 & \hdots & 1 \\
+			\chi_2 & 1 & \omega & \omega^2 & \hdots & \omega^{n - 1} \\
+			\chi_3 & 1 & \omega^2 & \omega^4 & \hdots \\
+			\vdots \\
+			\chi_n & 1 & \omega^{n - 1} & \omega^{2 n - 2} & \hdots
+		\end{array}
+	\]
+\end{example}
+\begin{example}
+	אם $G = C_2 \times C_2$ אז,
+	\[
+		\begin{array}{c|c c c c} % chktex 44
+			& (1, 1) & (1, -1) & (-1, 1) & (-1, -1) \\
+			\hline % chktex 44
+			\triv & 1 & 1 & 1 & 1 \\
+			\chi_2 & 1 & 1 & -1 & -1 \\
+			\chi_3 & 1 & -1 & 1 & -1 \\
+			\chi_4 & 1 & -1 & -1 & 1
+		\end{array}
+	\]
+\end{example}
+\begin{example}
+	אם $G = D_4 = \langle \sigma, \tau \rangle$ אז נקבל את האבלה עם שש הצגות שונות כפי שעשינו בתרגיל הבית. \\
+	הצגות חד־מימדיות של $G$ מגיעות מההצגות של $G / [G, G]$,
+	\[
+		G
+		\to G / [G, G]
+		\to \GL_1(\CC)
+		\cong \CC^*
+	\]
+	אז $[D_4, D_4] = Z(D_4) = \{e, \sigma^2\}$ ונסיק ש־$D_4 / Z(D_4) \cong C_2 \times C_2$.
+	לכן נקבל,
+	\[
+		\begin{array}{c|c c c c c c} % chktex 44
+			& e & \sigma^2 & \{\sigma, \sigma^2\} & \{\tau, \tau \sigma^2\} & \{\tau \sigma, \tau \sigma^3\} \\
+			\hline % chktex 44
+			\triv & 1 & 1 & 1 & 1 & 1 \\
+			\chi_2 & 1 & 1 & 1 & -1 & -1 \\
+			\chi_3 & 1 & -1 & 1 & 1 & -1 \\
+			\chi_4 & 1 & 1 & -1 & -1 & 1 \\
+			\chi_5 & 2 & -2 & 0 & 0 & 0
+		\end{array}
+	\]
+	זאת על־ידי שימוש עבור ההצגות האחרונות בתכונות קרקטרים מרוכבים.
+\end{example}
+\begin{example}
+	נבחן את $G = Q = \{ \pm 1, \pm i, \pm j, \pm k \}$.
+	הפעם $Q / Z(Q) \cong C_2 \times C_2$. \\
+	המחלקות של $Z(Q)$ ב־$Q$ הן בדיוק $\{ \pm 1 \}, \{ \pm i \}, \{ \pm j \}, \{ \pm k \}$ ולכן שוב נוכל להעתיק את הטבלה של $C_2 \times C_2$,
+	\[
+		\begin{array}{c|c c c c c c} % chktex 44
+			& 1 & -1 & \{ \pm i \} & \{ \pm j \} & \{ \pm k \} \\
+			\hline % chktex 44
+			\triv & 1 & 1 & 1 & 1 & 1 \\
+			\chi_2 & 1 & 1 & 1 & -1 & -1 \\
+			\chi_3 & 1 & -1 & 1 & 1 & -1 \\
+			\chi_4 & 1 & 1 & -1 & -1 & 1 \\
+			\chi_5 & 2 & -2 & 0 & 0 & 0
+		\end{array}
+	\]
+	זוהי בדיוק הטבלה של $D_4$.
+\end{example}
+\begin{corollary}
+	טבלות קרקטרים זהות לא מעידות על איזומורפיזם של חבורות.
+\end{corollary}
+\begin{remark}
+	אם $\chi$ קרקטר אי־פריק ו־$\psi$ קרקטר אי־פריק לינארי (ממימד 1) אז $\chi \cdot \psi$ קרקטר אי־פריק.
+\end{remark}
+\begin{example}
+	נגדיר $G = S_4$.
+	\[
+		\begin{array}{c|c c c c c c} % chktex 44
+			& 1 & 8 & 3 & 6 & 6 \\
+			& e & (1\ 2\ 3) & (1\ 2)(3\ 4) & (1\ 2) & (1\ 2\ 3\ 4) \\
+			\hline % chktex 44
+			\triv & 1 & 1 & 1 & 1 & 1 \\
+			\sgn & 1 & 1 & 1 & -1 & -1 \\
+			\chi_{\std} = \operatorname{fix} - 1 & 3 & 0 & -1 & 1 & -1 \\
+			\sgn \cdot \chi_{\std} & 3 & 0 & -1 & -1 & 1 \\
+			\chi_5 & 2 & -1 & 2 & 0 & 0
+		\end{array}
+	\]
+	את $\chi_5$ חישבנו ישירות מתכונות טבלת קרקטרים, ננסה למצוא הצגה מתאימה.
+	ראינו כי $\rho : G \to \GL_n(\CC)$ מקיימת $\ker \rho = \{ g \in G \mid \chi_{\rho}(g) = \dim \chi_{\rho} \}$.
+	הגרעין של $\chi_5$ הוא $V = \{ e, (1\ 2)(3\ 4), (1\ 3)(2\ 4), (1\ 4)(2\ 3) \}$ (חבורת קליין).
+	נקבל $S_4 \to S_4 / V \to \GL_2(\CC)$.
+\end{example}
+\begin{example}
+	נעבור ל־$G = A_5$, הפעם $|G| = 60$.
+	\[
+		\begin{array}{c|c c c c c c} % chktex 44
+			& 1 & 20 & 15 & 12 & 12 \\
+			& e & (1\ 2\ 3) & (1\ 2)(3\ 4) & (1\ 2\ 3\ 4\ 5) & (1\ 2\ 3\ 5\ 4) \\
+			\hline % chktex 44
+			\triv & 1 & 1 & 1 & 1 & 1 \\
+			\operatorname{fix} - 1 & 4 & 1 & 0 & -1 & -1 \\
+		\end{array}
+	\]
+	נבדוק ש־$\operatorname{fix} - 1$ אכן אי־פריקה,
+	\[
+		\langle \std, \std \rangle_{A_5}
+		= \frac{1}{60} (16 + 20 + 0 + 12 + 12)
+		= 1
+	\]
+	וקיבלנו אי־פריקות.
+\end{example}
+
 \listoftheorems[title=הגדרות ומשפטים,ignoreall,show={theorem,definition},swapnumber,onlynamed={proposition}]
 \end{document}
