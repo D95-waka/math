@@ -5,6 +5,7 @@
 % chktex-file 17
 
 \usepackage{fancyhdr}
+\usepackage{multicol}
 \pagestyle{fancy}
 \renewcommand{\headrulewidth}{0pt}
 
@@ -15,6 +16,8 @@
 \DeclareMathOperator\Mor{Mor}
 \DeclareMathOperator\Ann{Ann}
 \DeclareMathOperator\lc{lc}
+\DeclareMathOperator\cont{cont}
+\DeclareMathOperator\Spec{Spec}
 
 \begin{document}
 \maketitle
@@ -3876,7 +3879,8 @@ $\ZZ$ עצמו נתרי אבל לא ארטיני, דוגמה לסדרה יורד
 	זו סתירה להנחה שאין סדרת הרכב לאף תת־מודול שמכיל את $N$ ממש.
 \end{proof}
 
-\subsection{חלוקה}
+\section{שיעור 16 --- 15.12.2026}
+\subsection{חלוקה ופריקות יחידה}
 באנגלית divisibility.
 יהי $A$ תחום.
 \begin{definition}[חלוקה]
@@ -3889,6 +3893,396 @@ $\ZZ$ עצמו נתרי אבל לא ארטיני, דוגמה לסדרה יורד
 \begin{remark}
 	$(b) \subset (a) \iff a \mid b$.
 \end{remark}
+השאלה שאנו מנסים לפתור היא באילו תחומים כל איבר שונה מאפס ניתן לפרק לאיברים ראשוניים.
+\begin{proposition}
+	הבאות תכונות של חלוקה:
+	\begin{enumerate}
+		\item אם $a \mid b$ אז $a \mid e b + f c$ עבור $e, f \in A$
+		\item אם $a \mid b, b \mid c$ אז $a \mid c$
+		\item $a \mid 0$ לכל $a$
+		\item $1 \mid a$ לכל $a$, ולמעשה $u \mid a$ לכל $u \in A^\times$
+	\end{enumerate}
+\end{proposition}
+\begin{exercise}
+	הוכיחו תכונות אלה.
+\end{exercise}
+\begin{definition}[חברים]
+	$a, b \in A$ נקראים \textbf{חברים} (associated) אם $a \mid b, b \mid a$.
+\end{definition}
+\begin{notation}
+	אם $a, b$ חברים אז נסמן $a \sim b$.
+\end{notation}
+\begin{proposition}
+	התנאים הבאים שקולים:
+	\begin{enumerate}
+		\item $a \sim b$
+		\item $(a) = (b)$
+		\item $a = b u$ עבור $u \in A^\times$
+		\item אם $a, b \ne 0$ אז $\frac{a}{b} \in A^\times$
+	\end{enumerate}
+\end{proposition}
+\begin{proof}
+	$1 \iff 2$:
+	$a \mid b \iff (b) \subset (a)$.
 
-\listoftheorems[title=הגדרות ומשפטים,ignoreall,show={theorem,definition},swapnumber,onlynamed={proposition}]
+	$3 \implies 1$:
+	אם $a = b u$ אז $b \mid a$ וגם $b = a u^{-1}$, לכן גם $a \mid b$ ונקבל $a \sim b$.
+
+	$1 \implies 3$:
+	אם $a = b = 0$ אז ניקח $u = 1$.
+	אם $a = 0$ ו־$a \mid b$ אז $b = 0$, לכן נוכל להניח ש־$a, b \ne 0$.
+	אז $u = \frac{b}{a} \in A$ הפיך כי $u^{-1} = \frac{a}{b} \in A$ ונקבל $b = a u$ כנדרש.
+\end{proof}
+\begin{corollary}
+	$\sim$ הוא יחס שקילות.
+\end{corollary}
+\begin{example}
+	אם $A = \ZZ$ אז $m \sim n$ אם ורק אם $m = \pm n$.
+\end{example}
+\begin{example}
+	אם $F$ שדה ו־$A = F[x]$, אז $f \sim g$ אם ורק אם $f = c g$ עבור $c \in F \setminus \{ 0 \}$.
+\end{example}
+\begin{proposition}
+	התכונות הבאות מתקיימות ליחס החברות:
+	\begin{enumerate}
+		\item $a \sim a', b \sim b'$ גורר ש־$a b \sim a' b'$
+		\item $a \sim a', b \sim b'$ גורר ש־$a' \mid b' \iff a \mid b$
+	\end{enumerate}
+\end{proposition}
+\begin{definition}[איבר אי־פריק]
+	איבר $p \in A \setminus (A^\times \cup \{ 0 \})$ נקרא \textbf{אי־פריק} אם לא ניתן לכתוב $p = a b$ עבור $a, b \in A$ כאשר $a, b \notin A^\times$.
+\end{definition}
+\begin{definition}[איבר ראשוני]
+	$p \in A \setminus \{ 0 \}$ נקרא \textbf{ראשוני} אם $(p)$ אידאל ראשוני.
+\end{definition}
+תנאי שקול הוא שלכל $p \mid a b$ מתקיים $p \mid a$ או $p \mid b$, וכן $p \ne 0$ ו־$p \notin A^\times$.
+\begin{example}
+	ב־$\ZZ$ מספר הוא אי־פריק אם ורק אם הוא ראשוני.
+\end{example}
+\begin{proposition}
+	אם $p$ ראשוני אז הוא אי־פריק.
+\end{proposition}
+\begin{proof}
+	אם $p = a b$ אז או $p \mid a$ ולכן $p \sim a$ ולכן $b = \frac{p}{a} \in A^\times$.
+	אם $p \mid b$ אז $a \in A^\times$.
+\end{proof}
+מתי ניתן להציג כל איבר שונה מאפס כמכפלה של איברים אי־פריקים?
+לא נענה על שאלה זאת באופן מלא, אבל נבחן כמה מקרים כאלו.
+\begin{proposition}
+	יהי $A$ תחום נתרי.
+	אז כל $0 \ne a \in A$ ניתן לרשום כ־$a \sim p_1 \cdots p_k$ כאשר $p_i$ אי־פריקים.
+\end{proposition}
+\begin{notation}
+	הצגה כזו נקראת \textbf{פירוק} של $a$ לאי־פריקים.
+	אם $a \in A^\times$ אז קיים הפירוק $a \sim 1$ (כלומר מכפלה ריקה).
+\end{notation}
+\begin{proof}
+	יהי $0 \ne a \in A$, אם $a \in A^\times$ או $a$ אי־פריק אז סיימנו.
+	אם לא אז $a = b c$ עבור $b, c \notin A^\times$.
+	אם ל־$b$ ול־$c$ יש פירוק לאי־פריקים אז גם ל־$a$ יש.
+
+	נניח בשלילה ש־$b$ או $c$ אין פירוק, ללא הגבלת הכלליות ל־$b$, ונסמן $b = a_1$.
+	$a_1$ אינו יחידה ולא אי־פריק ולכן נוכל לכתוב $a_1 = b_1 c_1$ כאשר לאחד מהם אין פירוק, שוב בלי הגבלת הכלליות ל־$b_1$, נסמן $a_2 = b_1$ ונמשיך כך ברקורסיה.
+
+	נשים לב ש־$a_1 \mid a_0$ אבל $a_1 \not\sim a_0$ כי $c \notin A^\times$.
+	באופן דומה נקבל ש־$a_{i + 1} \mid a_i$ אבל $a_{i + 1} \not\sim a_i$ לכל $i$.
+	קיבלנו סדרה $\ldots \mid a_3 \mid a_2 \mid a_1 \mid a_0$, כלומר סדרה $(a_0) \subsetneq (a_1) \subsetneq \cdots$ סדרה עולה ממש בסתירה לנתריות.
+\end{proof}
+\begin{remark}
+	אי־פריקות וראשוניות נשמרות תחת חברות.
+\end{remark}
+\begin{definition}[פירוקים שקולים]
+	יהי $0 \ne a \in A$, שני פירוקים,
+	\[
+		a \sim \prod_{i = 1}^k p_i,
+		\qquad
+		a \sim \prod_{i = 1}^m q_i
+	\]
+	נקראים \textbf{שקולים} אם $k = m$ וכן קיימת תמורה $\sigma \in S_k$ כך ש־$p_i \sim q_{\sigma(i)}$.
+\end{definition}
+\begin{definition}[תחום פריקות יחידה]
+	$A$ נקרא \textbf{תחום פריקות יחידה} (unique factorization domain, UFD) אם לכל איבר $0 \ne a \in A$ יש פירוק יחיד עד־כדי שקילות לאיברים אי־פריקים.
+\end{definition}
+\begin{example}
+	הבאים הם תחומי פריקות יחידה:
+	\begin{enumerate}
+		\item $\ZZ$
+		\item $F[x]$ כאשר $F$ שדה
+		\item $\ZZ[i] = \{ a + b i \mid a, b \in \ZZ \}$ ו־$i = \sqrt{-1}$, נקרא גם חוג שלמי גאוס (Gaussian Integers)
+		\item $F[S]$ כאשר $F$ שדה ו־$S$ קבוצת משתנים כלשהי (לא בהכרח סופית)
+	\end{enumerate}
+\end{example}
+\begin{proposition}
+	יהי $A$ תחום שבו לכל $a \ne 0$ יש פירוק לאי־פריקים.
+	אז $A$ תחום פריקות יחידה אם ורק אם כל איבר אי־פריק ב־$A$ ראשוני.
+\end{proposition}
+\begin{proof}
+	בכיוון הראשון נניח ש־$p \in A \setminus (A^\times \cup \{ 0 \})$ אי־פריק, וצריך להראות ש־$p$ ראשוני.
+	נניח ש־$p \mid a b$ ויהיו,
+	\[
+		a \sim \prod p_i,
+		\qquad
+		b \sim \prod q_j
+	\]
+	כאשר $p_i, q_j$ אי־פריקים.
+	מתקיים,
+	\[
+		\frac{a b}{p}
+		\sim \prod r_k
+	\]
+	כלומר $p \prod r_k \sim \prod p_i \prod q_j$.
+	מכיוון שב־$A$ יש פריקות יחידה הפירוקים הללו שקולים, כלומר $p \sim p_i$ או $p \sim q_j$.
+	במקרה הראשון $p \mid a$ ובמקרה השני $p \mid b$, כלומר $p$ ראשוני.
+
+	בכיוון השני נניח שכל אי־פריק ב־$A$ ראשוני, ויהיו,
+	\[
+		a
+		\sim \prod_1^k p_i
+		\sim \prod_1^m q_j
+	\]
+	שני פירוקים של $a$ לאי־פריקים, נרצה להראות שהם שקולים.
+
+	אם $m = 0$ או $k = 0$ אז הטענה טריוויאלית.
+	נניח ש־$k, m > 0$, ונבחין כי $p_i \mid \prod_1^m q_j$, מראשוניות $p_1$ נקבל ש־$p_1 \mid q_j$ עבור $j$ מסוים, לכן $p_1 \sim q_j$.
+	נניח בלי הגבלת הכלליות ש־$j = 1$ (עד כדי סידור מחדש שלהם). \\
+	על־ידי צמצום $p_1$ נקבל,
+	\[
+		\prod_2^k p_i
+		\sim \prod_2^m q_j
+	\]
+	על־ידי שימוש בהליך זהה נקבל באינדוקציה שכלל האינדקסים שווים.
+\end{proof}
+קיבלנו דרך לבדוק שתחום הוא תחום יחידות פריקה, נראה שתי טכניקות בסיסיות לבדיקת קריטריון זה.
+\begin{definition}[תחום ראשי]
+	$A$ נקרא \textbf{תחום ראשי} (principal domain, PID) אם כל אידאל בו הוא ראשי (נוצר על־ידי איבר יחיד).
+\end{definition}
+\begin{proposition}
+	כל תחום ראשי הוא תחום פריקות יחידה.
+\end{proposition}
+\begin{proof}
+	נניח ש־$A$ ראשי, לכן בפרט הוא נתרי (כל איבר נוצר על־ידי אידאל יחיד ולכן בפרט נוצר סופית), ולכן לכל $0 \ne a \in A$ יש פירוק לאי־פריקים.
+	נשאר להראות שכל אי־פריק הוא ראשוני.
+
+	יהי $p \in A$ אי־פריק, נניח ש־$p \mid a b$, ויהי $d \in A$ יוצר של האידאל $(d) = (p, a)$.
+	$d \mid p$ ומאי־פריקות או $d \sim 1$ או $d \sim p$, נבחין גם כי $d \mid a, p$.
+	אם $d \sim p$ אז $p \mid a$. \\
+	אם $d \sim 1$ נניח בלי הגבלת הכלליות ש־$d = 1$ ונכתוב $1 = e p + f a \in (p, a)$.
+	לכן $b = e p b + f a b$ ולכן $p \mid b$, כלומר $p$ ראשוני.
+\end{proof}
+קיבלנו שדרך אחת להוכיח פריקות יחידה היא להראות שתחום הוא ראשי, לכאורה משימה קשה לא פחות מהמשימה המקורית שלנו.
+נראה קריטריון שמקל על משימה זו, ובשבילה נגדיר את ההגדרה הבאה.
+\begin{definition}[נורמה אוקלידית]
+	יהי $A$ תחום, \textbf{נורמה אוקלידית} של $A$ היא פונקציה $N : A \to \NN_0$ המקיימת:
+	\begin{enumerate}
+		\item $N(a) = 0 \iff a = 0$
+		\item חלוקה עם שארית:
+			לכל $a, d \in A$ כך ש־$d \ne 0$ קיימים $q, r \in A$ כך ש־$a = q d + r$ כך ש־$N(r) < N(d)$.
+	\end{enumerate}
+\end{definition}
+\begin{definition}[תחום אוקלידי]
+	$A$ נקרא \textbf{תחום אוקלידי} אם קיימת נורמה אוקלידית על $A$.
+\end{definition}
+\begin{proposition}
+	תחום אוקלידי הוא ראשי.
+\end{proposition}
+\begin{proof}
+	יהי $I \triangleleft A$ ונניח ש־$I \ne (0)$.
+	יהי $0 \ne d \in I$ מנורמה מינימלית.
+	אם $a \in I$ אז נחלק אותו עם שארית ב־$d$, $a = q d + r$ עבור $N(r) < N(d)$.
+	לכן ממינימליות $N(d)$ נקבל $r = 0$ ו־$a = q d$, כלומר $a = (d)$ ולכן קיבלנו ש־$I = (d)$.
+\end{proof}
+\begin{example}
+	הבאים הם חוגים אוקלידיים:
+	\begin{enumerate}
+		\item $\ZZ$ עם $N(a) = |a|$
+		\item $F[x]$ עם $N(f) = \max(0, \deg(f) + 1)$
+		\item $\ZZ[i]$ עם $N(\alpha) = {| \alpha |}^2 = a^2 + b^2$ כאשר $\alpha = a + b i$
+		\item $\ZZ[\sqrt{-2}], \ZZ[\sqrt{2}], \ZZ[\frac{1 + \sqrt{-3}}{2}]$ (ללא הוכחה)
+	\end{enumerate}
+\end{example}
+\begin{exercise}
+	הראו כי ניתן לחלק עם שארית ב־$\ZZ[i]$. \\
+	רמז: לכל נקודה $z \in \CC$ יש $\alpha \in \ZZ[i]$ כך ש־$|z - \alpha| < 1$.
+\end{exercise}
+עד לאחרונה בדיקה שתחומים הם אוקלידיים הייתה משימה קשה מאוד, אך לאחרונה הוכח המשפט,
+\begin{theorem}[AI כלשהו, 2026]
+	$\ZZ[\sqrt{d}]$ עם $d > 0$ אוקלידי אם ורק אם הוא ראשי.
+\end{theorem}
+שקילות זאת נובעת מהשערת רימן.
+\begin{example}
+	$\ZZ[\frac{1 + \sqrt{-10}}{2}]$ הוא ראשי אבל לא אוקלידי.
+\end{example}
+נעבור לדוגמה לחוג שהוא לא תחום יחידות פריקה.
+\begin{example}
+	נגדיר את,
+	\[
+		A
+		= \ZZ[\sqrt{-5}]
+		= \{ a + b \sqrt{-5} \mid a, b \in \ZZ \}
+	\]
+	ונראה שהוא לא פריקות יחידה.
+	נגדיר נורמה (לא אוקלידית),
+	\[
+		N(a + b \sqrt{-5})
+		= (a + b \sqrt{-5})(a - b \sqrt{-5})
+		= a^2 + 5 b^2
+	\]
+	זהו מספר שלם ואי־שלילי לכל $a, b$.
+	מתקיים $N(\alpha) N(\beta) = N(\alpha \beta)$.
+
+	נראה כי $\alpha \in A^\times \iff N(\alpha) = 1$.
+	הכיוון הראשון הוא ברור, בכיוון ההפוך נניח ש־$a^2 + 5 b^2 = 1$ ולכן $a = \pm 1$ ו־$b = 0$ בלבד.
+
+	קל לבדוק שאין פתרונות שלמים ל־$a^2 + 5 b^2 = 3, a^2 + 5 b^2 = 2$.
+	נבחן את זוג הפירוקים,
+	\[
+		6
+		= 2 \cdot 3
+		= (1 + \sqrt{-5}) (1 - \sqrt{-5})
+	\]
+	נראה כי הפירוקים לא שקולים.
+	$N(2) = 4$ ולא ניתן לפרק אותה לשתי נורמות שונות מ־$1$.
+	לכן $2$ אי־פריק. באותו האופן גם $3, \alpha, \beta$ אי־פריקים מנורמה $6, 9$.
+	$2 \not\sim \alpha, \beta$ כי $\frac{1 \pm \sqrt{-5}}{2} \notin A$ ולכן הפירוקים אינם שקולים.
+\end{example}
+נרצה להוכיח שאם $A$ תחום פריקות יחידה אז גם $A[x_1, \ldots, x_n]$ תחום פריקות יחידה, בפרט נקבל שגם $F[x_1, \ldots, x_n]$ תחום פריקות יחידה כאשר $F$ שדה.
+לשם כך נפתח כלי שנקרא \textbf{הלמה של גאוס}.
+
+יהי $A$ תחום פריקות יחידה, יהי $p \in A$ ראשוני, ונסמן $K = \Frac(A)$.
+\begin{notation}
+	נסמן ב־$v_p(a)$ את מספר הפעמים ש־$p$ מופיע עד־כדי חברות בפירוק של $a$, אם $a = 0$ אז נקבע $v_p(a) = \infty$.
+\end{notation}
+\begin{remark}
+	כל $c \in K^\times$ ניתן לכתוב $c = \frac{a}{b}$ כאשר $a, b \in A$ ול־$a, b$ אין אף גורם ראשוני משותף, אז $a, b$ נקבעים ביחידות עד־כדי חברות.
+\end{remark}
+\begin{definition}[הערכה p־אדית]
+	נגדיר את $v_p(c) = v_p(a) - v_p(b)$.
+\end{definition}
+לכל מחלקת חברות של איברים ראשוניים נבחר נציג ספציפי ותהי $\Pp$ מערכת הנציגים המלאה.
+כל $0 \ne a \in A$ נוכל לכתוב ביחידות כ־$a = u \cdot \prod_{p \in \Pp} p^{v_p(a)}$ עבור $u \in A^\times$.
+כל $0 \ne c \in K$ ניתן להציג בהתאם ביחידות באופן דומה על־ידי $c = u \prod_p p^{v_p(c)}$ עבור $u \in A^\times$, במקרה זה $v_p(c) \in \ZZ$ מתאפסים לכמעט כל $p$.
+\begin{definition}[מחלק משותף מקסימלי]
+	החלק המשותף המקסימלי (GCD) של $a_1, \ldots, a_k \in K$ מוגדר להיות,
+	\[
+		\gcd(a_1, \ldots, a_k)
+		= \prod_{p \in \Pp} p^{\min_{1 \le i \le k} v_p(a_i)}
+		\in K
+	\]
+	אם כל ה־$a_i$ מתאפסים אז נגדיר $\gcd(a_1, \ldots, a_k) = 0$.
+\end{definition}
+$\gcd(a_1, \ldots, a_k)$ תלוי בבחירת $\Pp$, אבל רק עד כדי כפל באיבר יחידה.
+לכן נחשוב עליו כאיבר ב־$K / \sim$, כאשר $c \sim d$ אם $\frac{c}{d} \in A^\times$.
+\begin{proposition}
+	אם $a_1, \ldots, a_n \in A$ ו־$d = \gcd(a_1, \ldots, a_n) \in A / \sim$ אז $d \mid a_i$ לכל $i$,
+	וכן לכל $e \in A$ מתקיים $e \mid a_1, \ldots, a_n$ וכן $e \mid d$.
+\end{proposition}
+יהי $f \in A[x]$ ונסמן,
+\[
+	f
+	= \sum_{i = 0}^n a_i x^i
+\]
+\begin{definition}[תוכן]
+	\textbf{התוכן} (content) של $f$ מוגדר להיות,
+	\[
+		\cont(f)
+		= (a_0, \ldots, a_n)
+		\triangleleft A
+	\]
+\end{definition}
+\begin{definition}[מחלק משותף מקסימלי של פולינום]
+	אם $A$ תחום פירוק יחידה אז נגדיר לכל $f = \sum_0^k a_i x^i \in K[x]$ את,
+	\[
+		\gcd f
+		= \gcd(a_0, \ldots, a_n)
+		\in K / \sim
+	\]
+\end{definition}
+\begin{exercise}
+	הראו שאם $A$ תחום ראשי אז $\cont(f) = (\gcd(f))$ לכל $f \in A[x]$.
+\end{exercise}
+\begin{theorem}[הלמה של גאוס]
+	הטענות הבאות מתקיימות:
+	\begin{enumerate}
+		\item אם $A$ חוג חילופי ו־$f, g \in A[x]$ אז,
+			\[
+				\cont(f g)
+				\subset \cont(f) \cont(g)
+				\subset \sqrt{\cont(f g)}
+			\]
+		\item אם $A$ תחום פריקות יחידה אז,
+			\[
+				\gcd(f g)
+				\sim \gcd(f) \gcd(g)
+			\]
+	\end{enumerate}
+\end{theorem}
+\begin{proof}
+	\textbf{1.}
+	$\cont(f g) \subset \cont(f) \cont(g)$ שכן $f = \sum a_i x^i, g = \sum b_i x^i$ גורר,
+	\[
+		f g
+		= \sum_k \left(\sum_{0 \le i \le k} a_i b_{k - i}\right) x^k
+	\]
+	אבל $\sum_{0 \le i \le k} a_i b_{k - i} \in \cont(f) \cont(g)$.
+
+	נעבור להכלה השנייה.
+	יהי $P \supset \cont(f g)$ אידאל ראשוני, וצריך להראות ש־$P \subset \cont(f) \cont(g)$ ואז,
+	\[
+		\cont(f) \cont(g)
+		\subset \bigcap_{\substack{P \in \Spec(A) \\ P \supset \cont(f g)}} P
+		= \sqrt{\cont(f g)}
+	\]
+	נסמן את $f_p = \sum (a_i \mod P) x^i \in (A / P)[x]$ ובאותו אופן גם את $g_p$.
+	$A / P$ חסום ולכן גם $(A / P)[x]$.
+	אז,
+	\[
+		P \supset \cont(f g)
+		\iff f_p g_p = {(f g)}_p
+		\iff g_p = 0 \lor f_p = 0
+		\iff P \supset \cont f \lor P \supset \cont g
+		\implies P \supset \cont(f) \cont(g)
+	\]
+	כפי שרצינו.
+
+	\textbf{2.}
+	נניח ש־$A$ תחום פריקות יחידה ונשתמש בעובדה השימושית ש־$\gcd(a f) = a \gcd(f)$ לכל $a \in A, f \in A[x]$ (תרגיל).
+	באופן כללי $\gcd(a a_1, \ldots, a a_k) = a \gcd(a_1, \ldots, a_k)$ ולכן כל $f$ נוכל לכתוב כ־$f \sim \gcd(f) \cdot \tilde{f}$ עבור $\tilde{f} \in A[x]$ כאשר $\gcd \tilde{f} \sim 1$. \\
+	יהיו $f, g \in A[x]$ ונכתוב,
+	\[
+		f \sim \gcd(f) \cdot \tilde{f},
+		\qquad
+		g \sim \gcd(g) \cdot \tilde{g}
+	\]
+	ונקבל,
+	\[
+		f g
+		\sim \gcd(f) \gcd(g) \cdot \tilde{f} \tilde{g}
+		= \gcd(f g) \tilde{f g}
+	\]
+	נקבל גם ש־$\gcd(\tilde{f}), \gcd(\tilde{g}), \gcd(\tilde{f g}) = 1$. \\
+	נראה ש־$\tilde{f g} \sim \tilde{f} \tilde{g}$ ונקבל $\gcd(f) \gcd(g) \sim \gcd(f g)$.
+	זה שקול לכך ש־$\gcd(\tilde{f} \tilde{g}) \sim 1$.
+	נניח בשלילה ש־$\gcd(\tilde{f}, \tilde{g}) \ne 1$ ולכן קיים $p \in A$ ראשוני כך ש־$p \mid \gcd(\tilde{f} \tilde{g})$ ולכן $p \mid \tilde{f} \tilde{g}$.
+	נגדיר,
+	\[
+		{(\sum_0^k a_i x^i)}_p
+		= \sum (a_i \mod p) xi
+		\in (A / P)[x]
+	\]
+	ולכן או $\tilde{f}_p, \tilde{g}_p = {(\tilde{f} \tilde{g})}_p = 0$ ולכן מכיוון ש־$(A / P)[x]$ תחום אז $\tilde{f}_p \ge 0$ ואז $p \mid \gcd(\tilde{f}) \sim 1$ וזו סתירה.
+	או לחילופין $\tilde{g}_p = 0$ וזו גם סתירה.
+\end{proof}
+\begin{corollary}
+	יהי $A$ תחום פריקות יחידה ויהי $f \in A[x] \setminus A$, נסמן $K = \Frac(A)$.
+	אז $f \in A[x]$ אי־פריק אם ורק אם $f \in K[x]$ אי־פריק ב־$K[x]$ ובנוסף $\gcd(f) \sim 1$.
+\end{corollary}
+\begin{proof}
+	בכיוון השני אם $f = g h$ עבור $g, h \in A[x]$ אז או $g$ או $h$ קבועים כי $f$ אי־פריק ב־$K[x]$.
+	נניח ש־$g$ קבוע, אז $g \mid \gcd(f) \sim 1$ ולכן $g \in A^\times$ וכל פירוק הוא טריוויאלי.
+\end{proof}
+
+\pagebreak
+\begin{multicols}{2}
+	\listoftheorems[title=הגדרות ומשפטים,ignoreall,show={theorem,definition},swapnumber,onlynamed={proposition}]
+\end{multicols}
 \end{document}
