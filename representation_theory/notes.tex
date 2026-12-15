@@ -10,6 +10,7 @@
 
 \DeclareMathOperator{\triv}{triv}
 \DeclareMathOperator{\std}{std}
+\DeclareMathOperator{\Res}{Res}
 
 \begin{document}
 \maketitle
@@ -2746,6 +2747,9 @@ $\CC[G]$ פשוטה למחצה לפי משקה, ונזכור כי מודולים
 	הגרעין של $\chi_5$ הוא $V = \{ e, (1\ 2)(3\ 4), (1\ 3)(2\ 4), (1\ 4)(2\ 3) \}$ (חבורת קליין).
 	נקבל $S_4 \to S_4 / V \to \GL_2(\CC)$.
 \end{example}
+
+\section{שיעור 15 --- 15.12.2026}
+\subsection{דוגמות נוספות לקרקטרים}
 \begin{example}
 	נעבור ל־$G = A_5$, הפעם $|G| = 60$.
 	\[
@@ -2755,6 +2759,11 @@ $\CC[G]$ פשוטה למחצה לפי משקה, ונזכור כי מודולים
 			\hline % chktex 44
 			\triv & 1 & 1 & 1 & 1 & 1 \\
 			\operatorname{fix} - 1 & 4 & 1 & 0 & -1 & -1 \\
+			\chi_3 & 5 & -1 & 1 & 0 & 0 \\
+			\chi_4 & 3 & 0 & -1 & \frac{1 + \sqrt{5}}{2} & \frac{1 - \sqrt{5}}{2} \\
+			\chi_5 & 3 & 0 & -1 & \frac{1 - \sqrt{5}}{2} & \frac{1 + \sqrt{5}}{2} \\
+			\hline % chktex 44
+			\chi_{\rho} & 10 & 1 & 2 & 0 & 0
 		\end{array}
 	\]
 	נבדוק ש־$\operatorname{fix} - 1$ אכן אי־פריקה,
@@ -2764,7 +2773,66 @@ $\CC[G]$ פשוטה למחצה לפי משקה, ונזכור כי מודולים
 		= 1
 	\]
 	וקיבלנו אי־פריקות.
+	נתבונן בפעולת $A_5$ על הזוגות הלא סדורים מתוך $[5] = \{1, \ldots, 5\}$, $A_5 \to \binom{[5]}{2} = \{ X \subseteq [5] \mid |X| = 2 \}$, נקבל הצגה $10$־מימדית $\rho$, כל תמורה נשלחת למטריצה שמתארת את התמורה של כלל הזוגות.
+	בהתאם $\chi_{\rho}$ הוא בדיוק מספר הזוגות ש־$\sigma$ שולחת לעצמם.
+	על־ידי חישוב ישיר של הקרקטר נקבל את המכפלה הפנימית,
+	\[
+		\langle \chi_{\rho}, \chi_{\rho} \rangle_{A_5}
+		= \frac{1}{60} (1 \cdot 10^2 + 20 \cdot 1^2 + 15 \cdot 2^2 + 0 + 0)
+		= 3
+	\]
+	כלומר הצגה זו היא סכום של שלוש הצגות אי־פריקות שונות. נבדוק אם השתיים שאנחנו מכירים כבר מופיעות בפירוק של $\rho$.
+	$\langle \chi_{\rho}, \triv \rangle_{A_5} = 1$ ולכן הטריוויאלית בפירוק, וכן $\langle \chi_{\rho}, \operatorname{fix} - 1 \rangle_{A_5} = 1$ ולכן גם היא בפירוק.
+	קיבלנו ש־$\chi_{\rho} - \triv - \chi_{\std}$ קרקטר אי־פריק, נסמן את הקרקטר הזה ב־$\chi_3$.
+
+	מאורתוגונליות העמודות אם נסמן את $\chi_4((1\ 2)(3\ 4)) = a, \chi_5((1\ 2)(3\ 4)) = b$ נקבל $6 + 3 (a + b) = 0 \implies a + b = -2$ וכן ${|a|}^2 + {|b|}^2 + 1 + 1 = 4 \implies {|a|}^2 + {|b|}^2 = 2$.
+	$a$ ו־$b$ הם סכום של שלושה שורשי יחידה מסדר $2$, כלומר $\pm 1 \pm 1 \pm 1 = \{3, 1, -1, -3\}$ ולכן נובע ש־$a = b = -1$ בלבד.
+
+	נסמן $\chi_4((1\ 2\ 3)) = c, \chi_5((1\ 2\ 3)) = d$ ולכן מאורתוגונליות העמודות נקבל $c + d = 0$ ו־${|c|}^2 + {|d|}^2 + 3 = 3 \implies c = d = 0$.
+
+	לבסוף נסמן $\chi_4(1\ 2\ 3\ 4\ 5) = x, \chi_4(1\ 2\ 3\ 5\ 4) = z, \chi_5(1\ 2\ 3\ 4\ 5) = y, \chi_5(1\ 2\ 3\ 5\ 4) = t$ ונקבל,
+	\[
+		1 - x - y = 0
+		\implies x + y = 1,
+		\qquad
+		1 + 1 + {|x|}^2 + {|y|}^2 = 5
+		\implies
+		{|x|}^2 + {|y|}^2 = 3
+	\]
+	מתקיים $\chi(g^{-1}) = \overline{\chi(g)}$ וכן ${(1\ 2\ 3\ 4\ 5)}^{-1} = (1\ 5\ 4\ 3\ 2)$ ולכן הם באותה מחלקת צמידות ב־$A_5$ ולכן $\chi(g) = \chi(g^{-1}) = \overline{\chi(g)}$ ונובע ש־$\chi(g)$ ממשי.
+	נסיר ש־$x, y, z, t$ ממשיים.
+	נפתור את שתי המשוואות ונקבל $x^2 + {(1 - x)}^2 = 3 \implies x^2 - x - 1 = 0 \implies x = \frac{1 \pm \sqrt{5}}{2}$.
 \end{example}
+
+\subsection{אינדוקציה של הצגות}
+\begin{definition}[צמצום הצגה]
+	תהי $G$ חבורה סופית ותהי $H \le G$ תת־חבורה.
+	כל הצגה של $G$ היא גם הצגה של $H$ על־ידי צמצום.
+	אם $(V, \rho)$ הצגה של $G$ נסמן $\Res_H^G \rho = \Res_H^G V = \rho |_H : H \to \GL(V)$.
+\end{definition}
+\begin{example}
+	תהי הצגה של $S_4$, $\std \otimes \sgn$, ונצמצם אותה ל־$D_4$.
+	מתקיים,
+	\[
+		\chi_{\std \otimes \sgn}(\sigma)
+		= \sgn(\sigma) \cdot (\operatorname{fix}(\sigma) - 1)
+	\]
+	נסמן $\chi = \chi_{\Res_{D_4}^{S_4}(\std \otimes \sgn)}$.
+	על־ידי עיון בטבלת הקרקטרים של $D_4$ נקבל,
+	\[
+		\chi(e) = 3,
+		\quad
+		\chi(\sigma^2) = -1,
+		\quad
+		\chi(\sigma) = \chi(\sigma^3) = 1,
+		\quad
+		\sigma(\tau) = \sigma(\tau \sigma^2) = -1,
+		\quad
+		\sigma(\tau \sigma) = \sigma(\tau \sigma^3) = -1
+	\]
+	ולכן $\chi = \chi_2 \oplus \chi_5$.
+\end{example}
+בהמשך נראה כי ניתן גם לבצע הליך הפוך לצמצום, כלומר בנייה של הצגה של $G$ מהצגה של $H$.
 
 \listoftheorems[title=הגדרות ומשפטים,ignoreall,show={theorem,definition},swapnumber,onlynamed={proposition}]
 \end{document}
