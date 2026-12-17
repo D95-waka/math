@@ -15,7 +15,7 @@
 \maketitle
 \maketitleprint[teal]{}
 
-\section{Journal 1}
+\section{Entry 1}
 We will discuss several definitions of a smooth manifold on the special case that the manifold $X$ is a euclidean manifold (embedded manifold), namely $X \subseteq \RR^n$ for some $n \in \NN$.
 Note that $\RR^n$ is a T4 topological space of 2nd countability, therefore if $A$ is an atlas on $X$ then $(X, A)$, or for the sake of convenience $A$ alone, is a smooth manifold.
 When discussing embedded manifolds, there are several definitions, they are generally give substance to the concept of a manifold.
@@ -44,7 +44,7 @@ giving us motivation to compare our definition of a manifold in euclidean space 
 \end{proof}
 This result together with Whitney embedding theorem lead us to the conclusion that a manifold is a smooth manifold iff its a GP manifold (up to embedding).
 
-\section{Journal 2}
+\section{Entry 2}
 We will discuss the claim that $\exp : L(G) \to G$ is a local homeomorphism, and in particular the fact that $\ker \exp$ is a discrete set.
 In general, the following theorem is known about embedded manifolds,
 \begin{theorem}[Preimage theorem]
@@ -67,7 +67,7 @@ Let us proceed to prove the claim in discussion directly.
 	but $\exp(x_n) = g$ therefore $h(x_n)$ is constant for any $n$, a contradiction.
 \end{proof}
 
-\section{Journal 3}
+\section{Entry 3}
 We will bring a full and formal proof of the closed subgroup theorem, assuming that the three lemmas Adams formulate hold.
 \begin{theorem}[Closed subgroup]
 	If $G$ is a lie group and $H \le G$ is a closed subgroup, then $H$ assumes a smooth manifold structure.
@@ -84,7 +84,7 @@ We will bring a full and formal proof of the closed subgroup theorem, assuming t
 	Construct $A = \{ \varphi_p : U_p \to \Omega \mid p \in H \}$, a collection of smooth maps such that $\bigcup_{p \in H} \dom \varphi_p = H$, therefore $(H, A)$ is indeed a smooth map.
 \end{proof}
 
-\section{Journal 4}
+\section{Entry 4}
 We will discuss examples of Lie groups.
 In class we saw that if $G$ is an Abelian Lie group, then it is isomorphic to $T^n \times \RR^k$ where $T^n$ is an $n$-torus.
 We also know that $\GL_n(\FF)$ is a Lie group for $\FF \in \{\RR, \CC, \HH\}$ and $n \in \NN$.
@@ -162,7 +162,7 @@ We show that its image is subset of $S^2(\frac{1}{2})$ and that any $q \in S^2(\
 \end{proof}
 By looking into intersection theory of embedded smooth manifolds we can deduce that $S^1 \to S^2 \xrightarrow{h} S^3$ is a fibration, in particular it assumes Lie group structure.
 
-\section{Journal 5}
+\section{Entry 5}
 We will complete the second part of Schur's lemma,
 \begin{lemma}[Schur]
 	Let $G$ be a topological group.
@@ -189,7 +189,7 @@ We will complete the second part of Schur's lemma,
 	we get a homomorphism such that it is surjective (by the previous statement) and injective, therefore $\End_{\CC G}(V) \cong \CC$.
 \end{proof}
 
-\section{Journal 6}
+\section{Entry 6}
 We will focus on the trace and character in light of the course.
 The book contains two equivalent definitions of the trace, the first one is common, the diagonal summation of a matrix corresponding to a given linear map over a finitely generated vector space.
 This definition can be shown to be invariant under the selection of a basis for the corresponding matrix.
@@ -227,5 +227,53 @@ Lastly, we will show some of the propositions of the trace that were discussed d
 	But the last claim is equivalent to the claim that matrix multiplication is continuous, this already holds as it is a polynomial.
 \end{proof}
 This proof gives us a glimpse of the style of proofs of other propositions as well.
+
+\section{Entry 7}
+During the lecture we used the next theorem,
+\begin{theorem}
+	Let $V$ be a finitely generated vector space ($\dim V = n$) and let,
+	\[
+		B : V \times V \to \CC,
+		\qquad
+		H : V \times V \to \CC
+	\]
+	such that $B$ is a symmetric, non-degenerate bilinear form and $H$ a positive-definite Hermitian form.
+	Then there exists a basis $\{v_1, \ldots, v_n\} \subseteq V$ such that,
+	\[
+		\forall i, j \le n,
+		\quad
+		H(v_i, v_j)
+		= \delta_{i, j},
+		\quad
+		B(v_i, v_j)
+		= \lambda_i \delta_{i, j}
+	\]
+	where $\lambda_i > 0$ for all $i \le n$.
+\end{theorem}
+\begin{proof}
+	By the spectral theorem there exists a basis $E_0 = \{e_1, \ldots, e_n\} \subseteq V$ such that ${[H]}_{E_0} = I_n$, we also need here the positive-definite condition to factor the orthogonal basis to an orthonormal one.
+	Recall that if $A$ is Hermitian then $E A E^*$ is Hermitian as well, in particular $E I_n E^* = E E^*$, we want to retain $E E^* = I_n$ to keep $H$ diagonalized, thus we require $E$ to be unitary.
+	Therefore, we can change basis to diagonalize $B$ as long as the basis form unitary matrix, equivalently that $\langle v_i, v_j \rangle = \delta_{i, j}$ for all $i, j \le n$.
+
+	Let $A = {[B]}_{E_0}$, then $A$ is an invertible symmetric matrix, and let $E_1 = \{u_1, \ldots, u_n\} \subseteq \CC^n$ be a basis such that ${[A^* A]}_{E_1}$ is diagonal, using the spectral theorem again.
+	Denote ${[A^* A]}_{E_1} = \diag(\lambda_1^2, \ldots, \lambda_n^2)$ notice that $\lambda_i > 0$ (and in particular real) by the symmetry, the spectral theorem and the non-degeneracy.
+	$A^* = \overline{A^t} = \overline{A}$ then $\overline{A} A u_i = \lambda_i^2 u_i$, and by a Gram-Schmidt we can assume that in particular $A u_i = \lambda_i \overline{u_i}$. \\
+	Up to embedding $u_i$ in $V$ by $E_0$,
+	\[
+		B(u_i, u_j)
+		= u_i^t A u_j
+		= u_i^t \lambda_j \overline{u_j}
+		= \lambda_j \delta_{i, j}
+	\]
+	Then by setting $v_i = {[u_i]}_{E_1}$ and let $E_2 = \{v_1, \ldots, v_n\}$, then,
+	\[
+		{[H]}_{E_2}
+		= I_n,
+		\qquad
+		{[B]}_{E_2}
+		= \{\lambda_1, \ldots, \lambda_n\}
+	\]
+	Thus concluding the proof.
+\end{proof}
 
 \end{document}
