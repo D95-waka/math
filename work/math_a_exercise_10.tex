@@ -1,0 +1,63 @@
+\newcounter{stoppagebreaks}
+\input{../article_base.tex}
+\setcounter{secnumdepth}{6}
+% chktex-file 9
+% chktex-file 17
+
+\title{מתמטיקה א' --- תרגיל 10}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{enumerate}
+	\item
+		הוכיחו כי קיים פתרון למשוואה הנתונה בכל סעיף, אין צורך למצוא את הפתרון עצמו אלא רק להראות שקיים אחד:
+		\begin{enumerate}
+			\item $e^x = x + 3$
+			\item $\sin x = x^2 - 2$
+			\item $\frac{1 + x}{x} = 1.001^x$
+			\item $\tan(x) = C$ כאשר $C \in \RR$ פרמטר כלשהו
+		\end{enumerate}
+
+	\item
+		תהי פונקציה $f : [0, \infty) \to \RR$ רציפה, ונניח כי,
+		\[
+			f(0)
+			= \lim_{x \to \infty} f(x)
+			= 1
+		\]
+		הראו שקיימת נקודה $c > 0$ כך ש־$f(c) = \frac{2}{\sqrt{c}}$.
+
+	\item
+		גזרו את הפונקציות הבאות:
+		\begin{enumerate}
+			\item $f(x) = x e^x$
+			\item $f(x) = {(1 + x)}^3$
+			\item $f(x) = {(x^2 + x)}^8$
+			\item $f(x) = \frac{1}{\sqrt{x}}$
+			\item $f(x) = e^{\frac{1}{x}}$
+		\end{enumerate}
+
+	\item
+		חשבו את ערך הנגזרת בנקודה $x_0$ על־ידי שימוש בהגדרה, לאחר מכן השתמשו בחוקי נגזרות כדי לבדוק שצדקתם:
+		\begin{enumerate}
+			\item $f(x) = x^3$ ב־$x_0 = 1$
+			\item $f(x) = \frac{1}{x}$ ב־$x_0 = 1$
+			\item $f(x) = |x|$ ב־$x_0 = -3$
+		\end{enumerate}
+
+	\item
+		עבור אילו ערכים של $a$ ו־$b$ הפונקציה $f$ גזירה בכל $\RR$ (גזירה בכל נקודה)? הוכיחו את תשובתכם.
+		\[
+			f(x)
+			= \begin{cases}
+				b x + 7 & x < 0 \\
+				a \sqrt{x + 3} & x \ge 0
+			\end{cases}
+		\]
+		\textbf{רמז}: אם פונקציה גזירה בנקודה אז בפרט היא רציפה באותה נקודה, בדקו איזה תנאי חייב להתקיים כדי ש־$\lim_{x \to 0} f(x) = f(0) = a \sqrt{3}$.
+\end{enumerate}
+
+\end{document}
