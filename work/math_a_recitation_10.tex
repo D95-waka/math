@@ -1,0 +1,347 @@
+\newcounter{stoppagebreaks}
+\input{../article_base.tex}
+\setcounter{secnumdepth}{2}
+% chktex-file 9
+% chktex-file 17
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\title{מתמטיקה א' --- תרגול 10}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{משפט ערך הביניים}
+ניזכר במשפט:
+\begin{theorem}[ערך הביניים]
+	אם $f$ פונקציה רציפה בקטע $[a, b]$ אז לכל $f(a) \le y \le f(b)$ (או $f(a) \ge y \ge f(a)$ אם $f(b) > f(a)$) קיימת נקודה $a \le c \le b$ כך ש־$f(c) = y$.
+\end{theorem}
+במילים אחרות אם $f$ רציפה בקטע אז היא מגיעה לכל נקודה בין ערכיה בקצוות הקטע.
+\begin{exercise}
+	הוכיחו שלפונקציה $f(x) = x^{11} - 3x \sin(x) + x^{\frac{3}{2}}$ יש $x_0$ כך ש־$f(x_0) = 0$.
+\end{exercise}
+\begin{solution}
+	על־ידי שימוש בגבולות נגלה שמתקיים,
+	\[
+		\lim_{x \to \infty} f(x)
+		= \infty,
+		\qquad
+		\lim_{x \to -\infty} f(x)
+		= -\infty
+	\]
+	נוכל להשתמש פה בהוצאת גורם דומיננטי כדי לראות זאת.
+	בפרט נקבל שהפונקציה היא חיובית עבור ערכי $x$ גדולים מספיק, ושלילית עבור ערכי $x$ קטנים מספיק, אם נסמן $a < 0$ בו הפונקציה שלילית, ו־$b > 0$ בו הפונקציה חיובית, נוכל להסיק ש־$f(c) = 0$ עבור $a < c < b$ כלשהו.
+\end{solution}
+\begin{exercise}
+	נתונות שתי הפונקציות הבאות:
+	\[
+		f(x)
+		= e^x,
+		\qquad
+		g(x)
+		= 3 + x^2
+	\]
+	הראו שקיימת נקודת חיתוך לגרפים של $f$ ו־$g$.
+\end{exercise}
+\begin{solution}
+	התרגיל הזה למעשה זהה לתרגיל הקודם, אם נגדיר את הפונקציה החדשה $h(x) = f(x) - g(x)$ אז נקבל ש־$f$ ו־$g$ נפגשות בדיוק כש־$h(x) = 0$, לכן שוב ננסה למצוא מקומות בהן פונקציה זו חיובית ושלילית.
+	נזכור ש־$e^x$ פונקציה שעולה מאוד מהר, אבל גם ש־$e^0 = 1$ ולכן נציב,
+	\[
+		h(0)
+		= f(0) - g(0)
+		= 1 - (3 + 0)
+		= -2
+	\]
+	ומהצד השני,
+	\[
+		\lim_{x \to \infty} h(x)
+		= \infty
+	\]
+	כי שתי הפונקציות בנפרד שואפות לאינסוף, ולכן שוב נקבל שקיימת נקודה בה $h$ מתאפסת, כלומר קיימת נקודה $c$ כך ש־$f(c) - g(c) = 0 \implies f(c) = g(c)$.
+\end{solution}
+נבחין כי שני התרגילים הם חלק משיטה כללית יותר, משפט ערך הביניים מאפשר לנו להשתמש בתכונות של פונקציות (ובפרט גבולות) כדי לגלות שלמשוואות מסובכות מאוד חייב להיות פתרון.
+החיסרון העיקרי בשיטה זו הוא שאנחנו יודעים שיש פתרון, אבל לא מה הערך שלו או אם בכלל הוא יחיד.
+\begin{exercise}[שאלה ממבחן]
+	ידוע שהפונקציה $f$ רציפה בקרן $[0, \infty)$, וכן שהיא מקיימת,
+	\[
+		f(0)
+		= \lim_{x \to \infty} f(x)
+		= 1
+	\]
+	הראו שקיים $c > 0$ כך שמתקיים $f(c) = \frac{2}{c + 1}$.
+\end{exercise}
+\begin{solution}
+	נרצה להשתמש באותה האסטרטגיה, אז נגדיר $g(x) = \frac{2}{x + 1}$, לכן עכשיו התרגיל שקול למציאת נקודת חיתוך של $f$ ושל $g$.
+	נגדיר שוב גם את $h(x) = f(x) - g(x)$, עכשיו התרגיל הוא על מציאת נקודה בה $h(c) = 0$.
+
+	נתון לנו ש־$f(0) = 1$, ועל־ידי חישוב $g(0) = \frac{2}{0 + 1} = 2$, לכן $h(0) = -1$.
+	מהצד השני $\lim_{x \to \infty} g(x) = \frac{2}{\infty + 1} = 0$ ולכן $\lim_{x \to \infty} h(x) = 1 - 0 = 1$, אז מצאנו שעבור $x$־ים מספיק גדולים $h$ חיובית, ו־$h(0) < 0$, ולכן מערך הביניים קיים $c > 0$ כך ש־$h(c) = 0$.
+\end{solution}
+
+\section{נגזרות}
+הרעיון הכללי הוא שאנחנו רוצים להכליל את הקונספט של שיפוע, כלומר מהו ''שיעור העלייה או הירידה'' של פונקציות.
+הדוגמה הפשוטה ביותר ושמנחה אותנו היא פונקציות קוויות, אם $f(x) = a x + b$ אז נאמר שהשיפוע של $f$ הוא $a$, ערך זה מעיד על ''המהירות'' שבה הפונקציה זזה.
+אם לעומת זאת נבחן פונקציות כלליות ולא רק קוויות ניתקל בבעיה, איך מתארים את השיפוע?
+
+אם $f : A \to \RR$ פונקציה כלשהי, ו־$x_0 \in A$ נקודה שבה אנחנו רוצים להבין את השיפוע, אז נוכל לצייר ישרים בין $x_0$ לנקודות שהולכות וקרבות אליה. \\
+לדוגמה ניקח $f(x) = \frac{x^2}{2}, x_0 = 1$:
+\begin{otherlanguage}{english}
+	\begin{center}
+		\begin{tikzpicture}
+			\begin{axis}[
+				width=10cm,
+				height=9cm,
+				axis lines=middle,
+				xlabel={$x$},
+				ylabel={$y$},
+				xmin=-0.3, xmax=3.5,
+				ymin=-0.3, ymax=5.0,
+				xtick={1, 2, 3},
+				ytick={1, 2, 3, 4},
+				grid=major,
+				domain=-0.2:3.3,
+				]
+
+				\addplot[blue!25, thick, dashed] {0.5 + 2.00*(x - 1)};
+				\addplot[blue!45, thick, dashed] {0.5 + 1.75*(x - 1)};
+				\addplot[blue!65, thick, dashed] {0.5 + 1.50*(x - 1)};
+				\addplot[blue!90, thick, dashed] {0.5 + 1.25*(x - 1)};
+
+				\addplot[red!85!black, very thick] {x - 0.5};
+
+				\addplot[black, very thick] {0.5*x^2};
+
+				\addplot[
+				only marks,
+				mark=*,
+				mark size=2pt,
+				blue!80!black,
+				forget plot
+				] coordinates {
+					(3.0, 4.500)
+					(2.5, 3.125)
+					(2.0, 2.000)
+					(1.5, 1.125)
+				};
+
+				% Point of tangency (1, 0.5)
+				\addplot[
+				only marks,
+				mark=*,
+				mark size=2.5pt,
+				red!85!black,
+				forget plot
+				] coordinates {(1, 0.5)};
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+\end{otherlanguage}
+זה מוביל אותנו להגדרה איתה נעבוד.
+\begin{definition}[נגזרת]
+	תהי $f : A \to \RR$ ותהי $x_0 \in A$.
+	נאמר ש־$f$ גזירה ב־$x_0$ ונסמן $f'(x_0) = L$ כאשר,
+	\[
+		\lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0}
+		= L
+	\]
+\end{definition}
+נוסחה נוספת שתעזור לנו מאוד ונותנת את אותה התוצאה היא,
+\[
+	f'(x_0)
+	= \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}
+\]
+
+\section{כללי גזירה}
+לכל הפונקציות האלמנטריות יש נוסחות גזירה מוכרות:
+\begin{itemize}
+	\item \textbf{פולינומים}:
+		אם $f(x) = x^n$ אז $f'(x) = n x^{n - 1}$ \\
+		\textbf{דוגמה}: $f(x) = x^7 \implies f'(x) = 7 x^6$, וכן $f(x) = C \implies f'(x) = 0$
+	\item \textbf{אקספוננט}:
+		אם $f(x) = a^x$ אז $f'(x) = a^x \cdot \ln(a)$ \\
+		\textbf{דוגמה}: $f(x) = 2^x \implies f'(x) = \ln(2) \cdot 2^x$
+	\item \textbf{חיבור פונקציות}:
+		אם $f$ ו־$g$ גזירות אז $(f + g)'(x) = f'(x) + g'(x)$ \\
+		\textbf{דוגמה}: $f(x) = x^3 + x^2 \implies f'(x) = 3 x^2 + 2 x$
+	\item \textbf{חיסור פונקציות}:
+		אם $f$ ו־$g$ גזירות אז $(f - g)'(x) = f'(x) - g'(x)$ \\
+		\textbf{דוגמה}: $f(x) = 3^x - 2^x \implies f'(x) = \ln(3) \cdot 3^x - \ln(2) \cdot 2^x$
+	\item \textbf{כפל פונקציות}:
+		אם $f$ ו־$g$ גזירות אז $(f \cdot g)'(x) = f'(x) g(x) + f(x) g'(x)$ (נהוג לכתוב זאת $(u v)' = u' v + u v'$) \\
+		\textbf{דוגמה}: $f(x) = x^2 \cdot \sin(x) \implies f'(x) = 2x \cdot \sin(x) + x^2 \cdot \cos(x)$
+	\item \textbf{חילוק פונקציות}:
+		אם $f$ ו־$g$ גזירות אבל בכל נקודה בה $g(x) \ne 0$, $(\frac{f}{g})'(x) = \frac{f'(x) g(x) - f(x) g'(x)}{{(g(x))}^2}$ \\
+		\textbf{דוגמה}: $f(x) = \frac{1}{x} \implies f'(x) = \frac{0 \cdot x - 1 \cdot 1}{x^2} = -\frac{1}{x^2}$
+	\item \textbf{הרכבת פונקציות}:
+		אם $f$ ו־$g$ גזירות ו־$g \circ f$ מוגדרת בנקודה אז, $(g \circ f)'(x) = (g' \circ f)(x) \cdot f'(x)$ \\
+		\textbf{דוגמה}: $f(x) = \sin(x^2) \implies f'(x) = \cos(x^2) \cdot 2x$
+\end{itemize}
+על־ידי שימוש בנוסחות אלה נוכל לגזור חלק גדול מאוד מהפונקציות שאנו מכירים.
+\begin{exercise}
+	חשבו את הנגזרת של הפונקציות הבאות:
+	\begin{enumerate}
+		\item $f(x) = \frac{x^2 - x^3}{x \sin(x)}$
+		\item $f(x) = e^{x^2}$
+		\item $f(x) = \frac{1}{x^n}$ כאשר $n \in \NN$ הוא פרמטר
+		\item $f(x) = \frac{\sin(x)}{x}$
+	\end{enumerate}
+\end{exercise}
+\begin{solution}
+	נשתמש בחוקי הגזירה ונקבל:
+	\begin{enumerate}
+		\item $f'(x) = \frac{(2x - 3x^2) x \sin(x) - (x^2 - x^3) (\sin(x) + x \cos(x))}{{(x \sin(x))}^2}$
+		\item $f(x) = \ln(e) \cdot e^{x^2} \cdot 2x$
+		\item $f'(x) = \frac{\cos(x) x - \sin(x)}{x^2}$
+	\end{enumerate}
+\end{solution}
+\begin{remark}
+	גזירה היא תהליך שנוכל לעשות יותר מפעם אחת (אם הפונקציה מאפשרת זאת), לדוגמה אם $f(x) = x^5$ אז $f'(x) = 5 x^4$, אבל זו בעצמה פונקציה גזירה ונוכל לגזור שוב, נקבל $f''(x) = 5 \cdot 4 x^3$.
+	במקרה כזה נאמר ש־$f$ גזירה פעמיים (בדוגמה שלנו היא גזירה גם שלוש וארבע פעמים).
+\end{remark}
+
+\section{שימוש בהגדרת הנגזרת}
+לעתים לא נוכל להשתמש בנוסחה ברורה וידועה מראש, ובמקום נצטרך להשתמש ישירות בהגדרת הנגזרת.
+כדי להבין איך לעבוד איתה נתחיל מהדוגמה הפשוטה הבאה.
+\begin{example}
+	נחשב את $f'(0)$ עבור $f(x) = x^2$:
+	\[
+		f'(0)
+		= \lim_{h \to 0} \frac{f(0 + h) - f(0)}{h}
+		= \lim_{h \to 0} \frac{h^2 - 0}{h}
+		= \lim_{h \to 0} h
+		= 0
+	\]
+	כאשר השתמשנו פה בהצבה ובעובדה ש־$g(x) = x$ היא פונקציה רציפה (ולכן גם $g(0) = \lim_{x \to 0} x$). \\
+	קיבלנו בדיוק את אותה התוצאה מהנוסחה $f'(x) = 2 x$.
+\end{example}
+נעבור למקרים יותר מורכבים.
+\begin{exercise}
+	האם $f(x) = |x|$ היא פונקציה גזירה? אם כן חשבו את הנגזרת, אם לא הסבירו למה.
+\end{exercise}
+\begin{solution}
+	נזכור כי,
+	\[
+		f(x)
+		= \begin{cases}
+			x & x \ge 0 \\
+			-x & x < 0
+		\end{cases}
+	\]
+	ולכן כאשר $x > 0$ נקבל $f(x) = x$, ומנוסחה (או אף שימוש בהגדרה) נקבל $f'(x) = 1$.
+	באופן דומה אם $x < 0$ אז $f(x) = -x$ ולכן $f'(x) = -1$.
+
+	אבל מה לגבי $0$?
+	ננסה לבדוק לפי ההגדרה,
+	\[
+		f'(0)
+		= \lim_{x \to 0} \frac{f(x) - f(0)}{x - 0}
+		= \lim_{x \to 0} \frac{|x|}{x}
+	\]
+	על־ידי שימוש בפירוק לגבולות חד־צדדיים:
+	\[
+		\lim_{x \to 0^+} \frac{|x|}{x}
+		= \lim_{x \to 0^+} \frac{x}{x}
+		= 1,
+		\qquad
+		\lim_{x \to 0^-} \frac{|x|}{x}
+		= \lim_{x \to 0^+} \frac{-x}{x}
+		= -1
+	\]
+	ולכן הגבול $\lim_{x \to 0} \frac{|x|}{x}$ לא קיים, כלומר $f$ בכלל לא גזירה ב־$0$.
+\end{solution}
+\begin{exercise}
+	נגדיר את הפונקציה הבאה,
+	\[
+		f(x)
+		= \begin{cases}
+			x + 1 & x < 0 \\
+			x = 1 & x = 0 \\
+			\frac{1}{2} {(x - 1)}^2 + \frac{1}{2} & x > 0
+		\end{cases}
+	\]
+	הראו ש־$f$ גזירה וכתבו ביטוי של הנגזרת.
+\end{exercise}
+\begin{solution}
+	גם הפעם נוכל לחלק למקרים.
+	אם $x > 0$ אז $f'(x) = \frac{1}{2} \cdot 2 (x - 1) = x - 1$ מנוסחות לנגזרות.
+	אם $f(x) < 0$ אז $f'(x) = 1$, ושוב נשאר לנו לבדוק את $x = 0$.
+	\[
+		f'(0)
+		= \lim_{x \to 0} \frac{f(x) - f(0)}{x - 0}
+		= \lim_{x \to 0} \frac{f(x) - 1}{x}
+	\]
+	ועל־ידי שימוש בגבולות חלקיים,
+	\[
+		\lim_{x \to 0^+} \frac{f(x) - 1}{x}
+		= \lim_{x \to 0^+} \frac{\frac{1}{2} {(x + 1)}^2 + \frac{1}{2} - 1}{x}
+		= \lim_{x \to 0^+} \frac{\frac{1}{2} x^2 + x + \frac{1}{2} + \frac{1}{2} - 1}{x}
+		= \lim_{x \to 0^+} (\frac{1}{2} x + 1)
+		= 1
+	\]
+	ומהצד השני,
+	\[
+		\lim_{x \to 0^-} \frac{f(x) - 1}{x}
+		= \lim_{x \to 0^-} \frac{x + 1 - 1}{x}
+		= \lim_{x \to 0^-} 1
+		= 1
+	\]
+	ומצאנו שהפונקציה אכן גזירה ב־$0$.
+	נרצה לכתוב ביטוי לנגזרת, ונשים לב שעל־ידי חלוקה למקרים אנו יכולים לכתוב אותה כך:
+	\[
+		f'(x)
+		= \begin{cases}
+			1 & x \le 0 \\
+			x - 1 & x > 0
+		\end{cases}
+	\]
+\end{solution}
+
+\section{סיכום חוקי גזירה}
+חוקים עבור פונקציות מוכרות (יש לשנן למבחן את כל הטבלה):
+\[
+	\begin{array}{| c | c |} % chktex 44
+		\hline % chktex 44
+		f(x) = & f'(x) = \\
+		\hline % chktex 44
+		x^n & n x^{n - 1} \\
+		\hline % chktex 44
+		\frac{1}{x} & -\frac{1}{x^2} \\
+		\hline % chktex 44
+		a^x & a^x \cdot \ln(a) \\
+		\hline % chktex 44
+		e^x & e^x \\
+		\hline % chktex 44
+		\ln(x) & \frac{1}{x} \\
+		\hline % chktex 44
+		\sin(x) & \cos(x) \\
+		\hline % chktex 44
+		\cos(x) & -\sin(x) \\
+		\hline % chktex 44
+		\tan(x) & \frac{1}{{(\cos(x))}^2} \\
+		\hline % chktex 44
+		\sqrt{x} & \frac{1}{2 \sqrt{x}} \\
+		\hline % chktex 44
+	\end{array}
+\]
+טבלת חוקי נגזרות (יש לשנן הכול כבר עכשיו):
+נניח ש־$f$ ו־$g$ גזירות בנקודה.
+\[
+	\begin{array}{| c | c |} % chktex 44
+		\hline % chktex 44
+		h(x) = & h'(x) = \\
+		\hline % chktex 44
+		f(x) + g(x) & f'(x) + g'(x) \\
+		\hline % chktex 44
+		f(x) - g(x) & f'(x) - g'(x) \\
+		\hline % chktex 44
+		f(x) \cdot g(x) & f'(x) g(x) + f(x) g'(x) \\
+		\hline % chktex 44
+		(f \circ g)(x) = f(g(x)) & f'(g(x)) \cdot g'(x) \\
+		\hline % chktex 44
+	\end{array}
+\]
+
+\end{document}
