@@ -1,0 +1,335 @@
+\input{../article_base.tex}
+\title{פתרון מטלה 09 --- יסודות באלגברה קומוטטיבית}
+
+\DeclareMathOperator{\Nil}{Nil}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Spec}{Spec}
+
+\begin{document}
+\maketitle
+\maketitleprint[red]
+
+\question{}
+נוכיח את קריטריון אייזנשטיין,
+כלומר נראה שאם $A$ תחום שלמות, $f = \sum_{i = 0}^n a_i x^i \in A[x]$ ושקיים אידאל ראשוני $P \triangleleft A$ המקיים,
+\begin{enumerate}
+	\item $a_n \notin P$
+	\item $a_i \in P$ לכל $0 \le i < n$
+	\item $a_0 \notin P^2$
+\end{enumerate}
+אז לא קיימים $g, h \in A[x] \setminus A$ כך ש־$f = g h$.
+\begin{proof}
+	נניח בשלילה שקיימים $g, h$ כאלה.
+	נסמן גם,
+	\[
+		g
+		= \sum_{i = 1}^r b_i x^i,
+		\qquad
+		h
+		= \sum_{i = 1}^k c_i x^i
+	\]
+	נקבל $\dim f = \dim g + \dim h$ שכן $A$ תחום.
+
+	נבחן עתה את $A / P$, זהו גם תחום שלמות שכן $P$ ראשוני, ונסמן את $\bar{f} = \bar{g} \bar{h}$ עבור ההטלות של הפולינומים.
+	נבחין כי הנחנו ש־$a_i \in P$, כלומר $\bar{a}_i = 0$ לכל $i < n$, ולכן $\bar{f} = \bar{a}_n x^n$.
+	נובע אם כך ש־$\bar{g} = \bar{b}_r x^r, \bar{h} = \bar{c}_s x^s$, אחרת נקבל סתירה להיות $\bar{f}$ מונום.
+	הנחנו ש־$r, s > 0$ וכן ש־$\bar{a}_n = \bar{b}_r \bar{c}_s$ ולכן שני מקדמים אלה לא שייכים ל־$P$ (אחרת נקבל סתירה לראשוניות שלו).
+	לבסוף נובע ש־$\bar{b}_0 = \bar{c}_0 = 0$, כלומר $b_0, c_0 \in P$ ולכן $a_0 = b_0 c_0 \in P^2$ בסתירה.
+\end{proof}
+
+\question{}
+\subquestion{}
+יהיו $n, m \in \NN$ כך ש־$m \ge 2$.
+נניח ש־$n$ חסר ריבועים, ונראה ש־$\sqrt[m]{n} \notin \QQ$.
+\begin{proof}
+	נגדיר את הפולינום $f = x^m - n$, אז $f \in \ZZ[x]$.
+	יהי $p \in \NN$ ראשוני כך ש־$p \mid n$, אז $p^2 \nmid n$ כמספר חסר ריבועים, וכן $p \nmid 1$, לכן קריטריון אייזנשטיין מתקיים נובע ש־$f$ אי־פריק.
+	מהתנאי הנוסף של הקריטריון $\gcd f = \gcd(1, n) = 1$ ולכן $f$ אי־פריק גם ב־$\Frac(\ZZ) \cong \QQ$.
+	נסיק ש־$\sqrt[m][n] \notin \QQ$, אחרת נקבל ש־$f$ פריק מעל $\QQ$.
+\end{proof}
+
+\subquestion{}
+נסיק ש־$\sqrt{2}$ אי־רציונלי.
+\begin{proof}
+	$2$ חסר ריבועים ולכן $\sqrt[2]{2} \notin \QQ$.
+\end{proof}
+
+\question{}
+חוג מדורג הוא חוג $R$ כך שמתקיים,
+\[
+	R
+	= \bigoplus_{n \in \NN} R_n
+\]
+כאשר $0 \ne R_0$ וכן $R_n \subset R$ תת־חבורות חיבוריות, כך שלכל $n, m \in \NN$ מתקיים $R_n R_m \subset R_{n + m}$.
+איבר $x \in R$ נקרא הומוגני ממעלה $n \in \NN$ אם $x \in R_n$.
+
+\subquestion{}
+נראה ש־$R_0$ תת־חוג של $R$ ונראה שהוא איזומורפי לחוג מנה של $R$.
+\begin{proof}
+	נגדיר את ההטלה $\pi : R \to R_0$, אז נתון כי זהו הומומורפיזם חיבורי.
+	בנוסף נתון $R_0 R_0 \subset R_{0 + 0}$ ולכן הכפל הוא פעולה סגורה ונסיק שזהו תת־חוג.
+
+	נבחין כי $\ker \pi = \{ 0 \} \oplus R_1 \oplus \cdots$, וכי זהו אידאל (שכן $\pi$ הומומורפיזם חוגים), ולכן ממשפט האיזומורפיזם הראשון $R / \ker \pi \cong R_0$.
+\end{proof}
+
+\subquestion{}
+יהי $I \triangleleft R$, נראה כי התנאים הבאים שקולים:
+\begin{enumerate}
+	\item $I$ נוצר על־ידי איברים הומוגניים
+	\item $I = \bigoplus_{n \in \NN} I \cap R_n$
+\end{enumerate}
+\begin{proof}
+	$1 \implies 2$:
+	נניח ש־$I = (a_i \mid i \in I)$, כך ש־$a_i$ הוא איבר $\sigma(i)$־הומוגני לכל $i$.
+	יהי $x \in I$, אז $x = \sum_{i \in I} \alpha_i a_i$ כך ש־$\alpha_i \in R$ כמעט תמיד אפס.
+	אז $\alpha_i a_i \in I \cap R_{\sigma(i)}$ לכל $i$, ונסיק שבהכרח $x \in \bigoplus I \cap R_n$.
+	הכיוון ההפוך זהה.
+
+	$2 \implies 1$:
+	ניקח את $\bigcup_{n \in \NN} I \cap R_n$ ונקבל קבוצה יוצרת של $I$ מהגדרת סכום ישר.
+\end{proof}
+
+\subquestion{}
+נראה שאם $I \triangleleft R$ אידאל הומוגני (מקיים את תנאי הסעיף הקודם) אז $R / I = \bigoplus_{n \in \NN} \{ x + I \mid x \in R_n \}$ הוא חוג מדורג.
+\begin{proof}
+	ברור כי $R_n$ תת־חבורה חיבורית לכל $n$.
+	מסעיף א' ברור גם כי $R_0 / I \ne 0$.
+
+	יהיו $x + I \in R_n / I, y + I \in R_m / I$, אז $(x + I)(y + I) = x y + I$, ונסיק את המבוקש.
+\end{proof}
+
+\question{}
+נראה שאם $A$ תחום שלמות ו־$I \triangleleft A[x_1, \ldots, x_n]$ הומוגני וראשוני,
+אז לכל $f, g \in A[x_1, \ldots, x_n]$ מתקיים,
+\[
+	\deg(f g + I)
+	= \deg(f + I) \deg(g + I)
+\]
+\begin{proof}
+	משאלה 3 והעובדה ש־$A[x_1, \ldots, x_n]$ תחום מדורג, $I$ הומוגני, נובע ש־$A[x_1, \ldots, x_n] / I$ מדורג ולכן,
+	\[
+		\deg(f g + I)
+		\ge \deg(f + I) \deg(g + I)
+	\]
+	ונותר לבדוק גם את הכיוון ההפוך, אבל הוא נובע מהעובדה ש־$f, g \in R_n / I$ וזהו תחום ראשוני.
+\end{proof}
+
+\question{}
+יהיו $I, J \triangleleft A[x_1, \ldots, x_n]$ אידאלים הומוגניים.
+
+\subquestion{}
+נראה כי $I \cap J$ הומוגני.
+\begin{proof}
+	תהי קבוצה יוצרת של $I \cap J$, $(f_i \mid i \in \Ii)$.
+	$f_i \in I$ ולכן פולינום הומוגני לכל $i \in \Ii$, ולכן $I \cap J$ הומוגני.
+\end{proof}
+
+\subquestion{}
+נראה כי $\sqrt{I}$ הומוגני.
+\begin{proof}
+	הטענה נובעת מיידית מהטענה שאם $f$ פולינום כך ש־$f^n$ הומוגני אז $f$ הומוגני.
+
+	נניח בשלילה ש־$f$ לא הומוגני, ונסמן $g = f(x_1, \ldots, x_1)$, כלומר $g \in A[x]$ פולינום לא הומוגני.
+	נסמן $g = a_0 x^0 + \cdots + a_k x^k$, אז המקדם ה־$m \le k n$ של $g^n$ הוא,
+	\[
+		\sum_{b_0 + \cdots + b_k = m} a_0^{b_0} \cdots a_k^{b_k}
+	\]
+	אבל $g^n$ גם הוא פולינום הומוגני שכן הצבת משתנים משמרת דרגה.
+	נקבל אם כך סתירה, על־ידי בחירת $m = 1$ ו־$m = 0$ נקבל ביטויים בגדלים שונים.
+\end{proof}
+
+\question{}
+יהי $d \in \ZZ$ חופשי מריבועים, ונגדיר את $N : \QQ[\sqrt{d}] \to \QQ$ על־ידי,
+\[
+	N(a + b \sqrt{d})
+	= |a^2 - d b^2|
+\]
+
+\subquestion{}
+נראה כי $\QQ[\sqrt{d}] = \Frac(\ZZ[\sqrt{d}])$.
+\begin{proof}
+	אם $\frac{a}{b} + \frac{p}{q} \sqrt{d} \in \QQ$ אז,
+	\[
+		\frac{a}{b} + \frac{p}{q} \sqrt{d}
+		= \frac{a q + b p \sqrt{d}}{b q}
+		= \frac{a q + b p \sqrt{d}}{b q + 0 \sqrt{d}}
+		\in \Frac(\ZZ[\sqrt{d}])
+	\]
+	ומהצד השני אם $\frac{a + b \sqrt{d}}{p + q \sqrt{d}} \in \Frac(\ZZ[\sqrt{d}])$ אז,
+	\[
+		\frac{a + b \sqrt{d}}{p + q \sqrt{d}}
+		= \frac{(a + b \sqrt{d}) (p - q \sqrt{d})}{p^2 - q^2 d}
+		= \frac{a p - b q d + (d p - a q) \sqrt{d}}{p^2 - q^2 d}
+		= \frac{a p - b q d}{p^2 - q^2 d} + \frac{(d p - a q)}{p^2 - q^2 d} \sqrt{d}
+		\in \QQ[\sqrt{d}]
+	\]
+	וקיבלנו שוויון.
+\end{proof}
+
+\subquestion{}
+נראה ש־$N$ כפלית, כלומר שאם $z, w \in \QQ[\sqrt{d}]$ אז,
+\[
+	N(z w)
+	= N(z) N(w)
+\]
+\begin{proof}
+	נסמן $z = a + b \sqrt{d}, w = a' + b' \sqrt{d}$ ונבדוק את ההגדרה,
+	\[
+		N(z w)
+		= N((a + b \sqrt{d})(a' + b' \sqrt{d}))
+		= N(a a' + b b' d + (a b' + a' b) \sqrt{d})
+		= | {(a a' + b b' d)}^2 - d {(a b' + a' b)}^2 |
+	\]
+	ומהצד השני,
+	\[
+		N(z) N(w)
+		= |a^2 - d b^2| \cdot |{(a')}^2 - d {(b')}^2|
+		= |(a^2 - d b^2) ({(a')}^2 - d {(b')}^2)|
+	\]
+	ומפתיחת שני הביטויים נקבל שוויון.
+\end{proof}
+
+\subquestion{}
+נראה ש־$\ZZ[\sqrt{3}]$ תחום אוקלידי.
+\begin{proof}
+	עלינו לבדוק אי־שליליות ושימור חלוקה עם שארית.
+	אם $a = 0$ אז ברור ש־$N(a) = 0$, ונבדוק את הכיוון השני.
+	יהי $a + b \sqrt{d} \in \ZZ[\sqrt{3}]$ כך ש־$N(a + b \sqrt{d}) = 0$, לכן,
+	\[
+		|a^2 - b^2 d| = 0
+		\implies a^2 = b^2 3
+	\]
+	אם $b = 0$ אז גם $a = 0$ ולכן נניח ש־$b \ne 0$ ונקבל ש־$\frac{a^2}{b^2} = 3$, כלומר $q \in \QQ$ כך ש־$q^2 = 3$, אך זו כמובן משוואה ללא פתרון, ולכן נקבל שאכן $a = b = 0$ בלבד.
+
+	נעבור לבדיקת חלוקה עם שארית.
+	נראה תחילה שאם $z \in \QQ[\sqrt{d}]$ אז קיים $q \in \ZZ[\sqrt{d}]$ כך ש־$N(z - q) < 1$.
+	נסמן $z = a + b \sqrt{d} \in \QQ[\sqrt{3}]$ ונבחין כי קיימים $n, m \in \NN$ כך שמתקיים,
+	\[
+		|a - n|, |b - m|
+		\le \frac{1}{2}
+	\]
+	ולכן אם $q = n + m \sqrt{d}$ אז נקבל,
+	\[
+		N(z - q)
+		= |{(a - n)}^2 - 3 {(b - m)}^2|
+		\le \max\{ \frac{1}{2}, 3 \cdot \frac{1}{2} \}
+		= \frac{3}{4}
+		< 1
+	\]
+	עתה אם יהי $z, e \in \ZZ[\sqrt{3}]$ אז ניקח $q \in \QQ[\sqrt{d}]$ כך ש־$N(\frac{z}{e} - q) < 1$ ולכן $z = q e + (z - q e)$ אבל מתקיים $N(z - q e) = N(e) N(\frac{z}{e} - q) < N(e)$ כרצוי.
+\end{proof}
+
+\subquestion{}
+נראה ש־$\ZZ[\sqrt{-3}]$ איננו תחום פריקות יחידה.
+\begin{proof}
+	נראה ש־$N(a) = 1$ אם ורק אם $a \in \ZZ[\sqrt{-3}]$ הפיך.
+	אם $a$ הפיך אז $N(a a^{-1}) = N(1) = 1$ ולכן $N(a) = \frac{1}{N(a^{-1})}$ אבל $N(a^{-1}) \in \NN_0$ ולכן $N(a^{-1}) = 1$ וכן $N(a) = 1$ בלבד.
+	מהצד השני נניח ש־$a = c + c \sqrt{-3}$ ו־$N(a) = 1$, לכן $b^2 + 3 c^2 = 1$.
+	אם $|b| > 1$ נקבל סתירה ולכן $a \in \{-1, 0, 1\}$, אם $|c| \ne 0$ נקבל $3 c^2 \ge 3$ ולכן $c = 0$ בלבד, ובהתאם $b \in \{ \pm 1 \}$ בלבד, כלומר $a$ הפיך.
+
+	ברור כי למשוואה $x^2 + 3 y^2 = 2$ אין פתרונות שלמים, ולכן נבחן את שני הפירוקים,
+	\[
+		4
+		= 2 \cdot 2
+		= (1 + \sqrt{-3})(1 - \sqrt{-3})
+	\]
+	ונראה שפירוקים אלה לא שקולים.
+	$N(2) = 4$ ולכן לא ניתן לפרק את $2$, וזהו אכן איבר אי־פריק, מאותה הסיבה גם $1 \pm \sqrt{-3}$ אי־פריקים, ונותר רק לבדוק ששני הפירוקים לא שקולים.
+	$2 \not\sim (1 \pm \sqrt{-3})$ שכן $\frac{1 \pm \sqrt{-3}}{2} \notin \ZZ[\sqrt{-3}]$ ולכן בפרט לא איבר הפיך, ולכן הפירוקים לא שקולים.
+\end{proof}
+
+\question{}
+יהי $A$ תחום פריקות יחידה, ויהיו $a, b \in A$.
+נסמן $d = \gcd(a, b), m = \lcm(a, b)$. \\
+נראה ש־$(a) \cap (b) = (m)$, ש־$(a) + (b) \subset (d)$ וכן שאם $A$ תחום ראשי אז $(a) + (b) = (d)$.
+\begin{proof}
+	$a \mid m$, כלומר $(m) \subset (a)$, וכן $(m) \subset (b)$ מאותה הסיבה, ולכן $(m) \subset (a) \cap (b)$, ונותר להראות את הכיוון ההפוך.
+	יהי $x \in (a) \cap (b)$, אז $a, b \mid x$, לכן $m \mid x$ ונובע ש־$x \in (m)$ ונובע ש־$(m) = (a) \cap (b)$.
+
+	מתקיים $d \mid a, b$ ולכן $(a), (b) \subset (d)$, ובפרט בתור חבורות נקבל שגם $(a) + (b) \subset (d)$. \\
+	נניח ש־$A$ תחום ראשי, נובע ש־$(a) + (b) = (c)$ עבור $c \in A$ כלשהו.
+	נובע מיידית $(c) \subset (d)$, נרצה להראות גם את הכיוון ההפוך.
+	קיימים $p, q \in A$ כך ש־$c = p a + q b$, זאת מהגדרת $c$, אבל $d \mid a, b$ ולכן בפרט $c \mid d$ כפי שרצינו.
+\end{proof}
+
+\question{}
+נראה ש־$A = \CC[x, y] / I$ תחום שלמות כאשר $I = (x^3 + y^3 - 1)$.
+\begin{proof}
+	$\CC[x, y]$ תחום פריקות יחידה ולכן כל אי־פריק הוא ראשוני, לכן מספיק שנראה ש־$x^3 + y^3 - 1$ איבר אי־פריק ונקבל ש־$A$ תחום שלמות כמנה של אידאל ראשוני.
+
+	נבחן את $f = x^3 + y^3 - 1$ כ־$f \in \CC[x][y]$, במקרה זה $y - 1 \mid y^3 - 1, y - 1 \nmid 1$ וכן ${(y - 1)}^2 \nmid y^3 - 1$ ולכן קריטריון אייזנשטיין חל עם $p = y - 1$ (אי־פריק ולכן ראשוני) ונובע ש־$f$ אי־פריק.
+\end{proof}
+
+\question{}
+יהי $F$ שדה, נסמן $f = x z - y^2$, ונראה ש־$F[x, y, z] / (f)$ אינו תחום פריקות יחידה.
+\begin{proof}
+	נראה תחילה ש־$f$ הומוגני וראשוני, ולכן מקיים את זהות המעלה.
+	הומוגניות ברורה, ונקבל שהוא ראשוני עם קריטריון אייזנשטיין עבור $f \in F[x, z][y]$ ובחירת $p = x$, ולכן $f$ אכן אי־פריק ולכן ראשוני.
+
+	עתה נראה ש־$x + I$ הוא פולינום אי־פריק, נקבל זאת ישירות מהעובדה שאם הוא אי־פריק ו־$x + I = g h$ אז $\deg g, \deg h < \deg(x + I) = 1$ ולכן נקבל שגם $\deg g h = 0$ בלבד.
+	נסיק ש־$x + I, y + I, z + I$ כולם איברים אי־פריקים, אבל גם,
+	\[
+		(x + I) (z + I)
+		= x z + I
+		= y^2 + I
+		= (y + I) (y + I)
+	\]
+	אבל $x - y, z - y \notin (f)$, ולכן אלו הם פירוקים שונים, וקיבלנו סתירה לפריקות יחידה.
+\end{proof}
+
+\question{}
+נראה בשאלה זו ש־$\ZZ[\frac{1 + \sqrt{-19}}{2}]$ הוא תחום ראשי.
+נסמן $N : \QQ[\sqrt{-19}] \to \QQ$ את הנורמה משאלה 5, וכן נסמן $\omega = \frac{1 + \sqrt{-19}}{2}$.
+
+\subquestion{}
+נראה שמתקיים,
+\[
+	\ZZ[\omega]
+	= \left\{ \frac{a + b \sqrt{-19}}{2} \mid a, b \in \ZZ, a \equiv b \mod 2 \right\}
+\]
+ונסיק ש־$N(\ZZ[\omega]) \subset \NN$.
+\begin{proof}
+	נבחין ש־$1 - \omega \in \ZZ[\omega]$, אבל זהו בדיוק $\bar{\omega} = \frac{1 - \sqrt{-19}}{2}$.
+	אם כך נקבל שגם $a \omega + b \bar{\omega} \in \ZZ[\omega]$, אבל,
+	\[
+		a \omega + b \bar{\omega}
+		= \frac{(a + b) + (a - b) \sqrt{-19}}{2}
+	\]
+	ולכן בהינתן $a', b'$ נוכל לקבוע $a = \frac{a' + b'}{2}, b = \frac{a' - b'}{2}$ נקבל בדיוק את הדרוש.
+
+	בפרט נובע שאם $\frac{a + b \sqrt{-19}}{2} \in \ZZ[\omega]$ אז,
+	\[
+		N(\frac{a + b \sqrt{-19}}{2})
+		= \frac{a^2 + 19 b^2}{4}
+	\]
+	אבל $a^2 + b^2 \equiv 0 \mod 4$ ונקבל שזהו ערך שלם.
+\end{proof}
+
+\subquestion{}
+יהי $0 \ne I \triangleleft \ZZ[\omega]$ ויהי $0 \ne \beta \in I$ כך ש־$N(\beta) = \min\{ N(\gamma) \mid 0 \ne \gamma \in I \}$.
+נראה ש־$I = (\beta)$.
+\begin{proof}
+	נניח בשלילה ש־$I \ne (\beta)$ ויהי $\alpha \in I \setminus (\beta)$, נראה שקיים $m \in \ZZ$ כך שמתקיים,
+	\[
+		-\frac{\sqrt{19}}{4}
+		< \im(\frac{\alpha}{\beta} + m \omega)
+		\le \frac{\sqrt{19}}{2}
+	\]
+	נסמן $\alpha = \frac{1}{2} (\alpha_r + \alpha_w \omega), \beta = \frac{1}{2} (\beta_r + \beta_w \omega)$ ולכן לכל $m \in \ZZ$,
+	\[
+		\frac{\alpha}{\beta} + m \omega
+		= \frac{\alpha_r + \alpha_w \omega}{\beta_r + \beta_w \omega} + m \omega
+		= \frac{(\alpha_r + \alpha_w \omega) (\beta_r + \beta_w - \beta_w \sqrt{-19})}{{(\beta_r + \beta_w)}^2 + 19 \beta_w^2} + m \omega
+	\]
+	ולכן,
+	\begin{multline*}
+		\im(\frac{\alpha}{\beta} + m \omega)
+		= \frac{-\alpha_r \beta_w \sqrt{19} - \alpha_w \beta_w \sqrt{19} + \frac{1}{2} \alpha_w \beta_r \sqrt{19} + \frac{1}{2} \alpha_w \beta_w \sqrt{19}}{{(\beta_r + \beta_w)}^2 + 19 \beta_w^2} + m \frac{\sqrt{19}}{2} \\
+		= \frac{\sqrt{19}}{2} (\frac{-2\alpha_r \beta_w  - \alpha_w \beta_w + \alpha_w \beta_r}{{(\beta_r + \beta_w)}^2 + 19 \beta_w^2} + m)
+		= \frac{\sqrt{19}}{2} (\delta + m)
+	\end{multline*}
+	כאשר $\delta \in \QQ$, ולכן נוכל לבחור $m$ כך ש־$|\delta + m| \le \frac{1}{2}$.
+\end{proof}
+
+\end{document}
