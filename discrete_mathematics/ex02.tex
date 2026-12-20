@@ -1,0 +1,168 @@
+\input{../article_base.tex}
+\title{פתרון מטלה 02 --- מתמטיקה בדידה, 20476}
+
+\begin{document}
+\maketitle
+\maketitleprint[green]
+
+\question{}
+\subquestion{}
+תהיינה $A, B, C, D$ קבוצות. נוכיח כי אם $A \triangle B \subseteq D$ וגם $B \triangle C \subseteq D$ אז $A \triangle C \subseteq D$.
+\begin{proof}
+    כדי להוכיח $A \triangle C \subseteq D$, תחילה נפרק אותו לשני התאים המרכיבים אותו לפי הגדרת ההפרש הסימטרי:
+    \[
+        A \triangle C = (A \setminus C) \cup (C \setminus A).
+    \]
+    בשלב הבא נפרק כל חיסור קבוצות לשני תאים: תא שמכיל את איברי $A$ אבל לא את אלה של $C$ ולא את אלה של $B$, איברי $A$ שאינם ב־$C$ אבל כן ב־$B$, איברי $C$ שלא ב־$A$ ולא ב־$B$, ואיברי $C$ שכן ב־$B$ ולא ב־$A$. ניתן לראות שתאים אלה שקולים באיחודם.
+    \begin{itemize}
+        \item קבוצת האיברים שנמצאים ב־$A$ אבל לא ב־$B$ ולא ב־$C$ נמצאת גם בקבוצה $A \triangle B$, שכן הם איברים ב־$A$ ולא ב־$B$.
+        \item קבוצת האיברים שב־$A$ וב־$B$ אבל לא ב־$C$ נמצאת גם בקבוצה $B \triangle C$, שכן הם איברים ב־$B$ ולא ב־$C$.
+        \item באופן דומה, איברי $C$ שלא ב־$A$ ולא ב־$B$ נמצאים בקבוצה $B \triangle C$.
+        \item איברי $C$ שב־$B$ ולא ב־$A$ נמצאים בקבוצה $A \triangle B$.
+    \end{itemize}
+    בסך הכול אנו רואים כי $A \triangle C \subseteq (A \triangle B) \cup (B \triangle C) \subseteq D$, ולכן $A \triangle C \subseteq D$.
+\end{proof}
+
+\subquestion{}
+נתחיל מהיחס $S$. יחס זה איננו יחס שקילות, שכן הוא איננו רפלקסיבי: $A \triangle \{1,2\} \subset A \triangle \{1,2\}$ הוא סתירה, שכן קבוצה לא יכולה להיות מוכלת ממש בעצמה.
+
+היחס $R$ הוא אכן יחס שקילות. נראה שהוא רפלקסיבי, סימטרי וטרנזיטיבי:
+\begin{itemize}
+    \item $R$ הוא רפלקסיבי, שכן $A \triangle A = \emptyset \subseteq \{1,2\}$.
+    \item $R$ הוא סימטרי, שכן ההפרש הסימטרי הוא חילופי: $A \triangle B = B \triangle A \subseteq \{1,2\}$.
+    \item $R$ הוא טרנזיטיבי, כמו שהוכח בסעיף א' של שאלה זאת.
+\end{itemize}
+מחלקות השקילות של $R$ הן:
+\[
+    \{\emptyset, \{1\}, \{2\}, \{1,2\}\}, \qquad \{\{3\}, \{1,3\}, \{2,3\}, \{1,2,3\}\}.
+\]
+
+\subquestion{}
+היחס $R$ הוא לא יחס סדר כלל, שכן הוא רפלקסיבי, כפי שראינו בסעיף ב'.
+
+היחס $S$ הוא אנטי־רפלקסיבי, שכן כאמור בסעיף ב' קבוצה לא יכולה לכלול ממש את עצמה. היחס הוא גם טרנזיטיבי, שכן היחס ``חלקי ממש'' הוא יחס טרנזיטיבי: $A \subset B \wedge B \subset C \Rightarrow A \subset C$. עם זאת, היחס $S$ הוא לא משווה, שכן עבור $A = \{1\}$ ו־$B = \{1,2,3\}$ מתקיים $\{1\} \triangle \{1,2\} \not\subset \{1,2,3\} \triangle \{1,2\}$ וגם $\{1,2,3\} \triangle \{1,2\} \not\subset \{1\} \triangle \{1,2\}$, ו־$A$ ו־$B$ לא שוות. לכן היחס $S$ הוא יחס סדר חלקי.
+
+\question{}
+\subquestion{}
+יהיו הקבוצה $A = \{\langle a, b \rangle \mid a, b \in \mathbb{N} \setminus \{0\}\}$ והיחסים $R$ ו־$T$ כך שלכל $\langle a_1, b_1 \rangle, \langle a_2, b_2 \rangle \in A$:
+\[
+    \langle a_1, b_1 \rangle R \langle a_2, b_2 \rangle \iff a_1 b_2 = a_2 b_1,
+    \qquad
+    \langle a_1, b_1 \rangle T \langle a_2, b_2 \rangle \iff a_1 b_2 < a_2 b_1.
+\]
+\begin{proof}
+    נוכיח כי היחס $R$ הוא יחס שקילות:
+    \begin{itemize}
+        \item $R$ הוא רפלקסיבי, שכן $a_1 b_1 = a_1 b_1$.
+        \item $R$ הוא סימטרי, שכן $a_1 b_2 = a_2 b_1 \Rightarrow a_2 b_1 = a_1 b_2$.
+        \item $R$ הוא טרנזיטיבי, שכן בהינתן $\langle a_3, b_3 \rangle \in A$ מתקיים:
+        \[
+            a_1 b_2 = a_2 b_1 \wedge a_2 b_3 = a_3 b_2 \Rightarrow a_1 b_3 = a_3 b_1.
+        \]
+    \end{itemize}
+    נוכיח כי היחס $T$ הוא יחס סדר:
+    \begin{itemize}
+        \item $T$ הוא אנטי־רפלקסיבי, שכן לא קיימים מספרים טבעיים עבורם מתקיים $a_1 b_1 < a_1 b_1$.
+        \item $T$ הוא טרנזיטיבי, שכן בהינתן $\langle a_3, b_3 \rangle \in A$ מתקיים:
+        \[
+            a_1 b_2 < a_2 b_1 \wedge a_2 b_3 < a_3 b_2 \Rightarrow a_1 b_3 < a_3 b_1. \qedhere
+        \]
+    \end{itemize}
+\end{proof}
+
+\subquestion{}
+לכל $n \in \mathbb{N} \setminus \{0\}$ נסמן $S_{\langle n, 1 \rangle}$ את מחלקת השקילות של $\langle n, 1 \rangle$ לפי $R$. עבור כל $m \neq n$ נראה כי לא מתקיים $S_{\langle n, 1 \rangle} = S_{\langle m, 1 \rangle}$, שכן $n \cdot 1 \neq m \cdot 1$. היחס $R$ הוא יחס שקילות, לכן אנו יודעים שעבור כל איבר של $A$, הוא יכול להיות ביחס $R$ ל־$\langle n, 1 \rangle$, או ביחס $R$ ל־$\langle m, 1 \rangle$, או לאף אחד מהם, אבל לא לשניהם. לכן מתקיים $S_{\langle n, 1 \rangle} \cap S_{\langle m, 1 \rangle} = \emptyset$.
+
+אוסף הקבוצות $\{S_{\langle n, 1 \rangle} \mid n \in \mathbb{N} \setminus \{0\}\}$ הוא לא חלוקה של $A$, שכן ישנם איברים ב־$A$ שלא נמצאים באף מחלקת שקילות $S_{\langle n, 1 \rangle}$. נסתכל על הזוג הסדור $\langle 1, 2 \rangle$ ונראה כי לא מתקיים $\langle 1, 2 \rangle R \langle n, 1 \rangle$ עבור אף $n$. כדי שיחס זה יתקיים עלינו למצוא ערך של $n$ כך ש־$1 \cdot 1 = 2n$, אך לא קיים מספר טבעי כזה. לכן אוסף הקבוצות לא מהווה חלוקה של $A$.
+
+\subquestion{}
+נראה כי היחס $T$ הוא יחס סדר חלקי. עבור כל $\langle a_1, a_2 \rangle$ לא מתקיימת תכונת ההשוואה עם איברי מחלקת השקילות שלו המושרים על־ידי $R$. כך לדוגמה, לא מתקיים $\langle 1, 2 \rangle T \langle 2, 4 \rangle$, לא מתקיים $\langle 2, 4 \rangle T \langle 1, 2 \rangle$, ולא מתקיים $\langle 1, 2 \rangle = \langle 2, 4 \rangle$. ראינו כי קיימים איברים עבורם היחס לא משווה ולכן הוא סדר חלקי.
+
+ליחס $T$ לא קיימים איברים מקסימליים, שכן עבור כל זוג סדור $\langle a, b \rangle$ קיים זוג סדור $\langle a+1, b \rangle$ שגדול ממנו. באופן דומה לא קיימים איברים מינימליים, כי עבור כל זוג סדור $\langle a, b \rangle$ קיים זוג סדור $\langle a, b+1 \rangle$ שקטן ממנו בסדר.
+
+\question{}
+\subquestion{}
+תהיינה פונקציות $f: A \to B$ ו־$g: \mathcal{P}(B) \to \mathcal{P}(A)$ כך שעבור כל $D \in \mathcal{P}(B)$ מתקיים $g(D) = f^{-1}[D]$. נוכיח כי $f$ היא על אם ורק אם $g$ היא חד־חד־ערכית.
+\begin{proof}
+    תחילה נניח ש־$f$ היא על ונוכיח ש־$g$ היא חד־חד־ערכית. מתקיים $D \subseteq B$, שכן $D$ הוא איבר בקבוצת החזקה של $B$ ולכן תת־קבוצה שלה. $f$ היא על, לכן עבור כל איבר ב־$B$ קיים איבר ב־$A$ המוביל אליו, לכן התמונה ההפוכה $f^{-1}[D] \subseteq A$ מוגדרת לכל תת־קבוצה של $B$, ומתקיים $g(D) \subseteq A$.
+
+    נסמן $g(D_1) = C_1$ ו־$g(D_2) = C_2$ עבור $D_1, D_2 \subseteq B$ ו־$C_1, C_2 \subseteq A$ כך ש־$D_1 \neq D_2$, ונוכיח ש־$C_1 \neq C_2$. מאחר ש־$D_1 \neq D_2$, נניח בה״כ שקיים איבר $y_1 \in D_1$ שלא קיים ב־$D_2$ (אחרת נוכל להחליף את תפקידי $D_1$ ו־$D_2$). מאחר ש־$f$ על, קיים איבר $x_1 \in C_1$ כך ש־$f(x_1) = y_1$. ידוע כי כל איבר בתחום הפונקציה מוביל לאיבר יחיד בטווח, לכן לא ייתכן ש־$x_1 \in C_2$, אחרת $y_1$ היה ב־$D_2$ וזו סתירה. לכן $C_1 \neq C_2$, ומכאן שהפונקציה $g$ היא חד־חד־ערכית.
+
+    כעת נוכיח גם כי בהנחה ש־$g$ היא חד־חד־ערכית אז $f$ היא על. עבור שתי קבוצות $D_1, D_2 \subseteq B$ שאינן שוות, $g$ היא חד־חד־ערכית ולכן $g(D_1) \neq g(D_2)$, כלומר $f^{-1}[D_1] \neq f^{-1}[D_2]$. נגדיר $D_1 = \{y\} \in \mathcal{P}(B)$ ו־$D_2 = \emptyset \in \mathcal{P}(B)$. מאחר ש־$D_1 \neq D_2$, נובע ש־$f^{-1}[\{y\}] \neq f^{-1}[\emptyset] = \emptyset$, ולכן לכל איבר $y \in B$ קיים לפחות איבר אחד $x \in A$ כך ש־$f(x) = y$. מכאן שהפונקציה $f$ היא על.
+\end{proof}
+
+\subquestion{}
+תהיה הפונקציה $f: \mathbb{N} \to \mathbb{N}$ המוגדרת על־ידי
+\[
+    f(x) = \begin{cases}
+        0 & x = 0, \\
+        x - 1 & x > 0.
+    \end{cases}
+\]
+נוכיח כי הפונקציה $g$ המתאימה ל־$f$ היא חד־חד־ערכית.
+\begin{proof}
+    בהתבסס על ההוכחה מהסעיף הקודם, עלינו רק להוכיח כי הפונקציה $f$ היא על. נראה כי עבור כל $y \in \mathbb{N}$ קיים $x \in \mathbb{N}$ כך ש־$f(x) = y$. נסתכל תחילה על התחום $x > 0$: בתחום זה $y = f(x) = x - 1$, לכן $x = y + 1$. מצאנו ערך עבורו $f(x) = y$ לכל מספר טבעי מלבד $0$. עתה נראה כי גם עבור $y = 0$ קיים $x$ שמוביל אליו: מהגדרת הפונקציה ניתן לראות שכאשר $x = 0$ או $x = 1$ מתקיים $f(x) = 0$. הראינו כי כל מספר טבעי נמצא בתמונה של $f$, לכן $f$ היא פונקציה על, ומכאן ש־$g$ היא חד־חד־ערכית.
+\end{proof}
+מתקיים:
+\begin{align*}
+    g(\{0, 1, 2, \dots, n\}) &= \{0, 1, 2, \dots, n, n+1\}, \\
+    g(\mathbb{N}) &= \mathbb{N}, \\
+    g(\mathbb{N} \setminus \{0\}) &= \mathbb{N} \setminus \{0, 1\}.
+\end{align*}
+
+\subquestion{}
+נוכיח כי הפונקציה $g$ מסעיף ב' איננה על.
+\begin{proof}
+    אם הפונקציה על, צריך להיות איבר $D \in \mathcal{P}(\mathbb{N})$ עבורו $g(D) = \{0\}$ (שכן $\{0\} \in \mathcal{P}(\mathbb{N})$). אבל כמו שראינו בסעיף ב', הפונקציה תחזיר קבוצה המכילה את האיברים $0$ ו־$1$ עבור כל קבוצה $D$ המכילה את האיבר $0$, ולא תחזיר קבוצה המכילה לא $0$ ולא $1$ בכל מקרה אחר. כך שאין קבוצה $D$ עבורה $g(D) = \{0\}$.
+\end{proof}
+
+\question{}
+\subquestion{}
+תהיה הפונקציה $f: \mathbb{N} \times \mathbb{Z} \to \mathbb{N} \times \mathbb{Z}$ המוגדרת על־ידי $f\langle m, n \rangle = \langle m, 2m - n \rangle$ לכל $m \in \mathbb{N}, n \in \mathbb{Z}$. נוכיח כי הפונקציה הפיכה.
+\begin{proof}
+    על־פי הגדרת פונקציה הפיכה, כדי שפונקציה תהיה הפיכה עליה להיות על וחד־חד־ערכית.
+
+    \textbf{חד־חד־ערכיות:} יהיו שני זוגות סדורים $\langle m_1, n_1 \rangle, \langle m_2, n_2 \rangle$, ונניח $f\langle m_1, n_1 \rangle = f\langle m_2, n_2 \rangle$. ניתן לראות כי $\langle m_1, 2m_1 - n_1 \rangle = \langle m_2, 2m_2 - n_2 \rangle$. על־פי הגדרת שוויון זוגות סדורים נקבל:
+    \[
+        \begin{cases}
+            m_1 = m_2, \\
+            2m_1 - n_1 = 2m_2 - n_2.
+        \end{cases}
+    \]
+    נציב $m_1 = m_2$ בשוויון השני: $2m_1 - n_1 = 2m_1 - n_2$, וממנו נובע $n_1 = n_2$. לכן $\langle m_1, n_1 \rangle = \langle m_2, n_2 \rangle$, ומכאן ש־$f$ חד־חד־ערכית.
+
+    \textbf{על:} נראה כי עבור כל $\langle m, n \rangle \in \mathbb{N} \times \mathbb{Z}$ קיים זוג סדור $\langle m_1, n_1 \rangle$ כך ש־$f\langle m_1, n_1 \rangle = \langle m, n \rangle$. זה שקול לשוויון $\langle m_1, 2m_1 - n_1 \rangle = \langle m, n \rangle$. נבצע השוואה לפי מקום:
+    \[
+        \begin{cases}
+            m_1 = m, \\
+            2m_1 - n_1 = n.
+        \end{cases}
+    \]
+    לכן $2m - n_1 = n \Rightarrow n_1 = 2m - n$, ומכאן $\langle m, n \rangle = f\langle m, 2m - n \rangle$. הראינו כי עבור כל זוג סדור בטווח קיים זוג סדור שמוביל אליו בהצבה ב־$f$, לכן $f$ על.
+
+    הראינו כי $f$ היא על וחד־חד־ערכית, ולכן היא הפיכה. בנוסף, מהשוויון $\langle m, n \rangle = f\langle m, 2m - n \rangle$ נובע באופן ישיר כי הפונקציה ההופכית של $f$ היא:
+    \[
+        f^{-1}\langle m, n \rangle = \langle m, 2m - n \rangle. \qedhere
+    \]
+\end{proof}
+
+\subquestion{}
+תהיה הפונקציה $g: \mathbb{N} \times \mathbb{Z} \to \mathbb{N} \times \mathbb{Z}$ המוגדרת על־ידי $g\langle m, n \rangle = \langle m, m - 2n \rangle$. נוכיח כי $g$ איננה הפיכה.
+\begin{proof}
+    כאמור בסעיף א', פונקציה הפיכה אם ורק אם היא חד־חד־ערכית ועל, לכן די להראות ש־$g$ איננה על. ננסה למצוא $\langle m, n \rangle \in \mathbb{N} \times \mathbb{Z}$ כך ש־$g\langle m, n \rangle = \langle 1, 0 \rangle$:
+    \[
+        g\langle m, n \rangle = \langle m, m - 2n \rangle = \langle 1, 0 \rangle \Rightarrow m = 1, \; m - 2n = 0 \Rightarrow n = \frac{1}{2}.
+    \]
+    אך $\frac{1}{2} \notin \mathbb{Z}$, לכן הפונקציה $g$ איננה על, וכמו כן איננה הפיכה.
+\end{proof}
+
+\subquestion{}
+\begin{align*}
+    g[\mathbb{N} \times \{0\}] &= \{\langle n, n \rangle \mid n \in \mathbb{N}\}.
+\end{align*}
+ניתן לראות כי האיבר השני בזוג הסדור המתקבל מהפונקציה מתאפס רק כאשר $n = \frac{m}{2}$, ויכול להתחלק ב־$2$ רק כאשר $m$ זוגי, לכן:
+\[
+    g^{-1}[\mathbb{N} \times \{0\}] = \{\langle 2n, n \rangle \mid n \in \mathbb{N}\}.
+\]
+
+\end{document}

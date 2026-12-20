@@ -1,0 +1,148 @@
+\input{../article_base.tex}
+\title{פתרון מטלה 01 --- מתמטיקה בדידה, 20476}
+
+\begin{document}
+\maketitle
+\maketitleprint[green]
+
+\question{}
+\begin{enumerate}
+    \item לא נכון
+    \item נכון
+    \item לא נכון
+    \item נכון
+    \item לא נכון
+    \item לא נכון
+    \item נכון
+    \item נכון
+\end{enumerate}
+
+\question{}
+\subquestion{}
+תהיינה $A, B, C$ קבוצות. נראה כי מתקיים
+\[
+    (A \setminus B) \cup (B \setminus C) = (A \cup B) \setminus (B \cap C).
+\]
+\begin{proof}
+    לצורך כך נפשט את האגף הימני. ניתן לכתוב את הקבוצה באגף זה גם כך:
+    \[
+        \{x \mid (x \in A \vee x \in B) \wedge \neg(x \in B \wedge x \in C)\}.
+    \]
+    נשתמש בחוק דה מורגן:
+    \[
+        \{x \mid (x \in A \vee x \in B) \wedge (x \notin B \vee x \notin C)\}.
+    \]
+    בעזרת חוק הפילוג לקשרים לוגיים נפרק את הביטוי בסוגריים האחרונים:
+    \[
+        \{x \mid ((x \in A \vee x \in B) \wedge x \notin B) \vee ((x \in A \vee x \in B) \wedge x \notin C)\}.
+    \]
+    נשתמש בחוק הפילוג על הפסוק $(x \in A \vee x \in B) \wedge x \notin B$, ונקבל $(x \in A \wedge x \notin B)$. לכן ניתן לכתוב קבוצה זו גם כך:
+    \[
+        (A \setminus B) \cup ((A \cup B) \setminus C).
+    \]
+    נראה כי הקבוצה $(A \cup B) \setminus C$ מתארת את כל האיברים שנמצאים ב־$A$ או ב־$B$ אבל לא ב־$C$; קבוצה זו היא גם קבוצת האיברים שב־$A$ ולא ב־$C$, מאוחדת עם קבוצת האיברים שב־$B$ אבל לא ב־$C$. לכן:
+    \[
+        (A \setminus B) \cup ((A \cup B) \setminus C) = (A \setminus B) \cup (A \setminus C) \cup (B \setminus C).
+    \]
+    כדי להוכיח את השוויון המקורי, ניתן להוכיח רק ש־
+    \[
+        (A \setminus B) \cup (B \setminus C) = (A \setminus B) \cup (A \setminus C) \cup (B \setminus C).
+    \]
+    כדי להוכיח זאת, נראה שכל קבוצה בשוויון מכילה את רעותה. נסמן $D = (A \setminus B) \cup (B \setminus C)$, אז אנחנו מנסים להוכיח
+    \[
+        D \subseteq D \cup (A \setminus C) \quad \wedge \quad D \cup (A \setminus C) \subseteq D.
+    \]
+    קל לראות ש־$D \subseteq D \cup (A \setminus C)$, שכן כל איבר ב־$D$ יהיה ב־$D$ ובאיחוד שלה עם קבוצה נוספת.
+
+    כדי להראות שמתקיים $D \cup (A \setminus C) \subseteq D$, נשים לב שכל האיברים ב־$D$ נמצאים ב־$D$, לכן עלינו רק להראות כי גם $(A \setminus C) \subseteq D$. נחלק קבוצה זו לשני חלקים: איברים שנמצאים ב־$A$ וב־$B$ אבל לא ב־$C$, ואיברים שנמצאים ב־$A$ אבל לא ב־$B$ ולא ב־$C$. שני חלקים אלה מרכיבים ביחד את כל איברי $A$ פחות $C$.
+    \begin{itemize}
+        \item איברים במקרה הראשון מוכלים בקבוצה $B \setminus C$, ולכן הם מוכלים ב־$D$.
+        \item איברים במקרה השני מוכלים בקבוצה $A \setminus B$, ולכן מוכלים ב־$D$.
+    \end{itemize}
+    בסך הכול הראינו כי $D \cup (A \setminus C) \subseteq D$, לכן $D \cup (A \setminus C) = D$ ומכאן גם
+    \[
+        (A \setminus B) \cup (B \setminus C) = (A \cup B) \setminus (B \cap C). \qedhere
+    \]
+\end{proof}
+
+\subquestion{}
+תהיינה קבוצות $A, B, C$. נראה כי אם $\Pp(C) = \Pp(A) \cup \Pp(B)$ אז $C = A$ או $C = B$.
+\begin{proof}
+    אם $A$ ו־$B$ זרות (ולא ריקות), בהכרח קיים איבר $a \in A$ ואיבר $b \in B$ כך שלא קיימת קבוצה בקבוצת החזקה של $C$ ששווה ל־$\{a, b\}$, לכן הקבוצות לא יכולות להיות זרות. כמו כן, אם הקבוצות לא זרות, אך עדיין קיים איבר $a \in A$ ואיבר $b \in B$ כך ש־$a \notin B$ ו־$b \notin A$, התנאי שהוגדר עבור קבוצות זרות עדיין מתקיים, ולכן לפחות אחת הקבוצות $A$ או $B$ חייבת להיות מוכלת בקבוצה השנייה כדי שהתנאי הראשוני $\Pp(C) = \Pp(A) \cup \Pp(B)$ יתקיים.
+
+    נפרק את התנאי המקורי לשני מקרים: מקרה בו $B \subseteq A$, ומקרה בו $A \subseteq B$.
+    נניח $A \subseteq B \wedge \Pp(C) = \Pp(A) \cup \Pp(B)$ ונראה כי מתקיים $C = B$.
+    קבוצת החזקה של $A$ מוכלת בקבוצת החזקה של $B$, הרי כל תת־קבוצה של $A$ היא גם תת־קבוצה של $B$, לכן $\Pp(C) = \Pp(B)$. אם קבוצת החזקה של $B$ ושל $C$ שוות, אז ניתן לומר כי כל תת־קבוצה של $B$ נמצאת ב־$C$ וכל תת־קבוצה של $C$ נמצאת ב־$B$, ולכן $C = B$.
+
+    נוכל להוכיח באופן דומה גם כי במקרה שבו $B \subseteq A$ מתקיים $C = A$. ולכן אם מתקיים $\Pp(C) = \Pp(A) \cup \Pp(B)$ אז $C = B$ או $C = A$.
+\end{proof}
+
+\subquestion{}
+נראה כי אם $A$ ו־$B$ קבוצות סופיות כך ש־$|\Pp(A)| = 2 \cdot |\Pp(A \setminus B)|$, אז $|A \cap B| = 1$.
+\begin{proof}
+    על־פי משפט 1.6 מהספר \emph{תורת הקבוצות}, אם העוצמה של קבוצה היא $n$ אז העוצמה של קבוצת החזקה שלה היא $2^n$. נסמן את עוצמות הקבוצות $A$ ו־$A \cap B$ כ־$n$ ו־$m$ בהתאמה. כך חיסור $B$ מ־$A$ מוביל לקבוצה בעלת עוצמה $n - m$. נקבל:
+    \[
+        2^n = 2 \cdot 2^{n - m} = 2^{n - m + 1}.
+    \]
+    מאחר ש־$n$ ו־$m$ מספרים טבעיים, ניתן להשוות את המעריכים:
+    \[
+        n = n - m + 1.
+    \]
+    העברת אגפים תוביל אותנו ל־$m = 1$, זאת אומרת הקבוצה $A \cap B$ עוצמתה $1$.
+\end{proof}
+
+\question{}
+\subquestion{}
+נראה כי אם $A \subset B$ אז $A \cup B^c \neq U$.
+\begin{proof}
+    $A$ חלקית ממש ל־$B$, לכן קיים איבר $a$ שנמצא ב־$B$ ולא ב־$A$. ניתן לראות כי $a \in B$ ולכן $a \notin B^c$ (אינו מוכל במשלים ל־$B$ ב־$U$). איחוד $A$ והמשלים ל־$B$ לא מכיל את $a$, ולכן לא יתכן שתוצאת האיחוד שווה ל־$U$.
+\end{proof}
+
+\subquestion{}
+נראה כי אם $A^c \triangle B = B^c \triangle C$ אז $A = C$.
+\begin{proof}
+    תחילה נראה כי עבור כל שתי קבוצות $A$ ו־$B$ מתקיים $A^c \triangle B = A \triangle B^c$. נזכור שפעולת ההפרש הסימטרי בהגדרתה היא איחוד הקבוצה $A \setminus B$ והקבוצה $B \setminus A$. נסתכל על שני חלקים אלה בקבוצה $A^c \triangle B$:
+    \begin{itemize}
+        \item החלק הראשון הוא $A^c \setminus B$, קבוצת כל האיברים שלא ב־$A$ ולא ב־$B$; ניתן לראות אפוא שקבוצה זו זהה לקבוצה $A^c \cap B^c$.
+        \item החלק השני הוא $B \setminus A^c$, קבוצת כל האיברים שב־$B$ אך לא במשלים ל־$A$. האיברים שלא במשלים ל־$A$ הם איברי $A$, לכן הקבוצה שווה לקבוצת האיברים שב־$B$ וב־$A$, כלומר $A \cap B$.
+    \end{itemize}
+    בין שני החלקים מתבצע איחוד להגעה להפרש סימטרי:
+    \[
+        A^c \triangle B = (A \cap B) \cup (A^c \cap B^c).
+    \]
+    אפשר לראות שאם נמיר את הקבוצה $A \triangle B^c$ באותה צורה, נגיע לבדיוק אותה קבוצה, לכן $A^c \triangle B = A \triangle B^c$.
+
+    למען ההוכחה, נראה שעבור כל קבוצה $A$ מתקיים $A \triangle A = \emptyset$. פעולת ההפרש הסימטרי היא בהגדרתה איחוד חיסור הקבוצה הראשונה מהשנייה וחיסור הקבוצה השנייה מהראשונה, לכן $A \triangle A = (A \setminus A) \cup (A \setminus A)$. איחוד קבוצה עם עצמה מוביל לקבוצה המקורית, לכן $A \triangle A = A \setminus A = \emptyset$. חיסור כל איברי קבוצה מעצמה מוביל לקבוצה היחידה ללא איברים, היא הקבוצה הריקה.
+
+    כדי להוכיח כי אם $A^c \triangle B = B^c \triangle C$ אז $A = C$, נוכל להוכיח כי אם $A \triangle B^c = C \triangle B^c$ אז $A = C$. נניח ששתי הקבוצות שוות, ונבצע בכל אחת מהן הפרש סימטרי עם הקבוצה $B^c$, כך שנגיע לשוויון הבא:
+    \[
+        (A \triangle B^c) \triangle B^c = (C \triangle B^c) \triangle B^c.
+    \]
+    הפרש סימטרי הוא קיבוצי, לכן שוויון זה יכול להיכתב גם כך:
+    \[
+        A \triangle (B^c \triangle B^c) = C \triangle (B^c \triangle B^c),
+    \]
+    ולכן $A \triangle \emptyset = C \triangle \emptyset$. נשתמש שוב בהגדרת הפרש סימטרי עבור מקרה של הפרש סימטרי עם הקבוצה הריקה: הפרש סימטרי זה יוביל לאיחוד קבוצה ללא איברי הקבוצה הריקה והקבוצה הריקה ללא איברי קבוצה זו, דהיינו יוביל לקבוצה המקורית. לכן $A = C$.
+\end{proof}
+
+\subquestion{}
+נוכיח כי אם $A \cap B \subseteq A \triangle B \triangle C$ אז $A \cap B \subseteq C$.
+\begin{proof}
+    תחילה נראה שהקבוצה $A \cap B \cap C$ היא תת־קבוצה של $A \triangle B \triangle C$. נציג מחדש את $A \triangle B \triangle C$ כחיתוכים והפרשים בין קבוצות:
+    \[
+        ((A \setminus B) \cup (B \setminus A)) \setminus C \;\cup\; C \setminus ((A \setminus B) \cup (B \setminus A)).
+    \]
+    נבחר איבר $a$ שנמצא ב־$A \cap B \cap C$. איבר זה לא מוכל ב־$A \setminus B$ ולא מוכל ב־$B \setminus A$, לכן הוא גם לא מוכל ב־$(A \setminus B) \cup (B \setminus A)$. האיבר $a$ כן מוכל ב־$C$, ולכן הוא מוכל גם ב־$C \setminus ((A \setminus B) \cup (B \setminus A))$, ולכן גם ב־$((A \setminus B) \cup (B \setminus A)) \setminus C \cup C \setminus ((A \setminus B) \cup (B \setminus A))$. הראינו שכל איבר $a \in (A \cap B \cap C)$ מקיים גם $a \in (A \triangle B \triangle C)$, לכן $A \cap B \cap C \subseteq A \triangle B \triangle C$.
+
+    כעת, עלינו רק להוכיח כי אם $A \cap B \subseteq A \cap B \cap C$ אז $A \cap B \subseteq C$. כל איבר $a$ שנמצא ב־$A$ וב־$B$ נמצא גם ב־$C$, לכן קבוצת כל האיברים שבחיתוך של $A$ ו־$B$ חייבת להיות מוכלת גם ב־$C$, כלומר $A \cap B \subseteq C$.
+\end{proof}
+
+\question{}
+\begin{enumerate}[label=\alph*.]
+    \item באיחוד זה יופיעו כל המספרים הזוגיים, כמו $A_2$, לכן $k = 2$.
+    \item בחיתוך זה יופיעו כל המספרים שהם כפולה של $3, 4, 5$, כמו $A_{60}$, לכן $k = 60$.
+    \item בחיתוך זה יופיעו כל המספרים שהם כפולה של כל מספר. אין מספר כזה חוץ מ־$0$, לכן $k = 0$.
+    \item קבוצה זו היא כל הכפולות של $2 \cdot 3$ וכל הכפולות של $2 \cdot 3$ ועוד שלוש, לכן יופיעו בה כל הכפולות של $3$. לכן היא שווה ל־$A_3$, ומכאן $k = 3$.
+\end{enumerate}
+
+\end{document}
