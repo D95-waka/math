@@ -18,6 +18,7 @@
 \DeclareMathOperator\lc{lc}
 \DeclareMathOperator\cont{cont}
 \DeclareMathOperator\Spec{Spec}
+\DeclareMathOperator\adj{adj}
 
 \begin{document}
 \maketitle
@@ -4272,13 +4273,171 @@ $\gcd(a_1, \ldots, a_k)$ תלוי בבחירת $\Pp$, אבל רק עד כדי כ
 	ולכן או $\tilde{f}_p, \tilde{g}_p = {(\tilde{f} \tilde{g})}_p = 0$ ולכן מכיוון ש־$(A / P)[x]$ תחום אז $\tilde{f}_p \ge 0$ ואז $p \mid \gcd(\tilde{f}) \sim 1$ וזו סתירה.
 	או לחילופין $\tilde{g}_p = 0$ וזו גם סתירה.
 \end{proof}
+
+\section{שיעור 17 --- 20.12.2026}
+\subsection{מסקנות מהלמה של גאוס}
+נראה מסקנות שנובעות מהלמה של גאוס עבור תחומי פריקות יחידה.
+\begin{remark}
+	אם $A$ תחום פריקות יחידה, $K = \Frac(A)$ ו־$0 \ne f \in K[x]$ אז קיים $\tilde{f} \in A[x]$ כך ש־$\gcd(\tilde{f}) = 1$ וגם $f = \gcd(f) \cdot \tilde{f}$.
+\end{remark}
 \begin{corollary}
 	יהי $A$ תחום פריקות יחידה ויהי $f \in A[x] \setminus A$, נסמן $K = \Frac(A)$.
-	אז $f \in A[x]$ אי־פריק אם ורק אם $f \in K[x]$ אי־פריק ב־$K[x]$ ובנוסף $\gcd(f) \sim 1$.
+	אז $f \in A[x]$ אי־פריק אם ורק אם $f$ אי־פריק ב־$K[x]$ ובנוסף $\gcd(f) \sim 1$.
 \end{corollary}
 \begin{proof}
+	בכיוון הראשון נניח ש־$f$ אי־פריק ב־$A[x]$ ולכן בפרט $\gcd(f) = 1$, אחרת $f = \tilde{f} \cdot \gcd(f)$ פירוק.
+	נניח בשלילה ש־$f$ פריק ב־$K[x]$ ונסמן $f = g h$ כך ש־$\deg f, \deg h > 0$.
+	נובע,
+	\[
+		f
+		\sim \gcd(g) \gcd(h) \tilde{g} \tilde{h}
+	\]
+	כאשר $\tilde{g}, \tilde{h} \in A[x]$ וכן $\gcd(\tilde{g}) = \gcd(\tilde{h}) = 1$.
+	נכתוב $\deg(g) \gcd(h) = \frac{c}{d}$ עבור $c, d \in A$ ו־$\gcd(c, d) = 1$.
+	אז $d f \sim c \tilde{g} \tilde{h}$, על־ידי לקיחת $\gcd$ ושימוש בלמה של גאוס נובע ש־$c \sim d$ ולכן $d, c$ יחידות (שהרי הם זרים), נובע ש־$f \sim \tilde{g} \tilde{h}$, וזהו פירוק וסתירה.
+
 	בכיוון השני אם $f = g h$ עבור $g, h \in A[x]$ אז או $g$ או $h$ קבועים כי $f$ אי־פריק ב־$K[x]$.
 	נניח ש־$g$ קבוע, אז $g \mid \gcd(f) \sim 1$ ולכן $g \in A^\times$ וכל פירוק הוא טריוויאלי.
+\end{proof}
+\begin{corollary}
+	יהי $A$ תחום פריקות יחידה, אז $A[x]$ תחום פריקות יחידה אף הוא.
+\end{corollary}
+\begin{proof}
+	יהי $0 \ne f \in A[x]$ ונכתוב $f = \gcd(f) \tilde{f}$ עבור $\gcd(\tilde{f}) = 1$.
+	לפי ההנחה ל־$\gcd(f)$ יש פירוק לקבועים אי־פריקים (ב־$A$ ולכן גם ב־$A[x]$).
+	$\tilde{f}$ לא מתחלק באף קבוע שאינו יחידה, לכן ניתן לפרקו לפולינומים אי־פריקים (באינדוקציה על המעלה).
+
+	צריך להראות שהפירוק הוא יחיד, ולשם כך מספיק לבדוק שכל $f \in A[x]$ אי־פריק הוא ראשוני.
+	תחילה נניח ש־$f$ קבוע, אם $f \mid g h$ אז $f \mid \gcd(g h) = \gcd(g) \gcd(h)$, ומכיוון ש־$f$ אי־פריק הוא ראשוני ב־$A$ אז $f \mid \gcd(g) \mid g$ או $f \mid \gcd(h) \mid h$ ונובע ש־$h$ ראשוני.
+
+	נעבור למקרה ש־$f$ ממעלה חיובית ולא פריק ב־$K[x]$ לפי המסקנה הקודמת ולכן ראשוני ב־$K[x]$.
+	נניח ש־$f \mid g h$ ב־$A[x]$, אז $f \mid g$ או $f \mid h$ ב־$K[x]$.
+	נכתוב $g = \gcd(g) \cdot \tilde{g}$ (נניח בלי הגבלת הכלליות ש־$g \ne 0$), ונבחין כי $f \mid \tilde{g}$ ב־$K[x]$.
+	אז $\tilde{g} = f \cdot q$ עבור $q \in K[x]$ כלשהו, אז גם $\tilde{g} = f \gcd(q) \cdot \tilde{q}$ עבור $\tilde{q} \in A[x], \gcd(\tilde{q}) \sim 1$.
+	נכתוב $\gcd(q) = \frac{c}{d}$ עבור $c, d \in A$ כך ש־$\gcd(c, d) \sim 1$, נובע,
+	\[
+		d \tilde{g}
+		= c f \tilde{q}
+	\]
+	ונפעיל את הלמה של גאוס על ה־$\gcd$,
+	\[
+		d \sim c
+	\]
+	ולכן $d, c$ יחידות, $\tilde{q} \in A[x]$ וכן $f \mid \tilde{g} \mid g$ ב־$A[x]$.
+\end{proof}
+\begin{remark}
+	ברקורסיה מתקבל ש־$A[x_1, \ldots, x_n]$ תחום פריקות יחידה לכל $n \in \NN$, כאשר $A$ תחום פריקות יחידה.
+\end{remark}
+
+\subsection{שלמות}
+באנגלית Integrality.
+מעתה ועד סוף הסיכום כל חוג הוא חוג חילופי.
+\begin{notation}
+	אם $B$ חוג ו־$A \subset B$ תת־חוג שלו, אז נאמר ש־$B$ הוא הרחבה של $A$.
+\end{notation}
+\begin{definition}[איבר שלם]
+	תהי $A \subset B$ הרחבת חוגים.
+	איבר $x \in B$ נקרא \textbf{שלם} (integral) מעל $A$ אם הוא מקיים משוואה מהצורה,
+	\[
+		x^n + a_{n - 1} x^{n - 1} + \cdots + a_1 x + a_0
+		= 0
+	\]
+	כאשר $a_i \in A$ לכל $i \le n$, ו־$n \in \NN$.
+\end{definition}
+החלק הקריטי פה הוא שהמקדם של המונום המוביל הוא $1$.
+למה אנחנו קוראים לאיבר שלם במקרה זה? הטענה הבאה תענה לנו על שאלה זו.
+\begin{proposition}
+	יהי $x \in \QQ$, אז $x \in \ZZ$ אם ורק אם $x$ שלם מעל $\ZZ$.
+\end{proposition}
+\begin{proof}
+	אם $x \in \ZZ$ אז הוא מקיים את המשוואה $x - x = 0$ ולכן שלם מעל $\ZZ$.
+
+	להיפך, נניח ש־$x$ שלם מעל $\ZZ$, ונכתוב $x = \frac{r}{s}$ עבור $r, s \in \ZZ, \gcd(r, s) = 1$.
+	מהשלמות הוא מקיים משוואה,
+	\[
+		x^n + a_{n - 1} x^{n - 1} + \cdots + a_1 x + a_0
+		= 0
+	\]
+	נציב $x = \frac{r}{s}$ ונכפול ב־$s^n$,
+	\[
+		r^ + a_{n - 1} r^{n - 1} s + \cdots + a_0 s^n
+		= 0
+	\]
+	נניח תחילה שקיים $p \mid s$ ראשוני, אז $p \mid a_{n - 1} r^{n - 1} s + \cdots + a_0 s^n = -r^n$ ולכן $p \mid r^n$ ומראשוניות נובע ש־$p \mid r$ בסתירה לזרות $r, s$.
+	כלומר קיבלנו ש־$s = \pm 1$ ו־$x$ שלם.
+\end{proof}
+\begin{exercise}
+	הראו שאם $A$ תחום פריקות יחידה ו־$K = \Frac(A)$ אז $x \in K$ שלם מעל $A$ אם ורק אם הוא נמצא ב־$A$.
+\end{exercise}
+\begin{example}
+	$\sqrt{2}, \sqrt[3]{17}$ שלמים מעל $\ZZ$ שכן הם מקיימים משוואות $x^2 - 2, x^3 - 17$.
+\end{example}
+\begin{proposition}
+	תהי $A \subset B$ הרחבת חוגים, ויהי $x \in B$, אז התנאים הבאים שקולים:
+	\begin{enumerate}
+		\item $x$ שלם מעל $A$
+		\item $A[x]$ (החוג הנוצר על־ידי $x$ מעל $A$, כלומר מודול מינימלי הנוצר על־ידי איברי $A$ ו־$x$) הוא מודול נוצר סופית מעל $A$
+		\item קיים תת־חוג $A \subset C \subset B$ כך ש־$x \in C$ ו־$C$ נוצר סופית כמודול מעל $A$
+	\end{enumerate}
+\end{proposition}
+\begin{notation}
+	אם $A \subset B$ הרחבת חוגים ו־$B$ נוצר סופית כמודול מעל $A$ נאמר ש־$A \subset B$ הרחבה \textbf{סופית}.
+\end{notation}
+\begin{proof}
+	$1 \implies 2$:
+	נניח ש־$x$ שלם, כלומר,
+	\[
+		x^n
+		= -a_{n - 1} x^{n - 1} - \cdots - a_1 x - a_0
+	\]
+	עבור $n \in \NN$ ו־$a_i \in A[x]$.
+	נראה כי $A[x] = \langle 1, x, \ldots, x^{n - 1} \rangle_A = : M$.
+	לשם כך מספיק להראות ש־$M$ חוג, זאת שכן $A \cup \{ x \} \subset M \subset A[x]$.
+
+	$M$ סגור ביחס לחיבור וחיסור וכן $1 \in M$, ולכן נותר רק לבדוק ש־$M M \subset M$.
+	$A M \subset M$ מהגדרתו, וכן כל איבר ב־$M$ הוא מהצורה $\sum_{i = 0}^{n - 1} a_i x^i$ מספיק לבדוק ש־$x M \subset M$.
+	$1, \ldots, x^{n - 1}$ יוצרים של $M$ כ־$A$־מודול ולכן מספיק לבדוק ש־$x x^j \in M$ לכל $j = 0, \ldots, n - 1$.
+	עבור $j = 0, \ldots, n - 2$ אנו כבר יודעים זאת. \\
+	$x \cdot x^{n - 1} = x^n = -a_{n - 1} x^{n - 1} - \cdots - a_0 \in M$, ולכן קיבלנו שוויון.
+
+	$2 \implies 3$:
+	ניקח $C = A[x]$ והוא מקיים את הדרוש.
+
+	$3 \implies 1$:
+	נשתמש בטכניקה שנקראת \textbf{טריק הדטרמיננטה}.
+	נניח ש־$A \subset C \subset B$ תת־חוג, $x \in C$ ו־$C$ נוצר־סופית כ־$A$־מודול,
+	\[
+		C
+		= \langle e_1, \ldots, e_n \rangle_A
+	\]
+	כלומר לכל $1 \le i \le n$,
+	\[
+		x e_i
+		= \sum_{j = 1}^n a_{i, j} e_j
+		\in C
+	\]
+	נגדיר את המטריצה $M = ( a_{i, j} ) \in M_n(A)$ ונבחין כי מתקיים,
+	\[
+		M {(e_1, \ldots, e_n)}^t
+		= x {(e_1, \ldots, e_n)}^t
+		\iff
+		(x I_n - M) {(e_1, \ldots, e_n)}^t
+		= {(0, \ldots, 0)}^t
+	\]
+
+	ניזכר שאם $E = (c_{i, j})$ מטריצה ריבועית, ואם $M_{i, j}$ המינור ה־$(i, j)$ שלה, כלומר המטריצה לאחר מחיקת השורה והעמודה ה־$i, j$ בהתאמה.
+	אז נגדיר $\adj(E) = {(\det M_{i, j})}_{1 \le i, j \le n} \in M_n(A)$ נקראת המטריצה הצמודה והיא מקיימת $\adj(E) \cdot E = E \cdot \adj(E) = \det(E) \cdot I_n$.
+	זהות זו נכונה מעל כל שדה, ובפרט מעל $\QQ(x_{i, j} \mid 1 \le i, j \le n)$, ולכן היא נכונה גם מעל $\ZZ[x_{i, j}]$ עבור המטריצה $( x_{i, j} )$, ומאוניברסליות חוג הפולינומים היא מתקיימת בכל חוג.
+
+	נקבל,
+	\[
+		P_M(x)
+		= \det(x I_n - M)
+		= \adj(x I_n - M) \cdot (x I_n - M) \cdot {(e_1, \ldots, e_n)}^t
+		= \bar{0}
+	\]
+	כאשר $P_M$ הפולינום האופייני של $M$, $P_M \in A[x]$ מתוקן.
+	קיבלנו ש־$P_M(x) e_j = 0$ לכל $j \le n$, ונבחין כי $1 \in C = \langle e_1, \ldots, e_n \rangle_A$ אז $1 = \sum a_i e_i$ עבור $a_i \in A$ ונובע ש־$P_M(x) = 0$ ולכן $x$ שלם מעל $A$ כנדרש.
 \end{proof}
 
 \pagebreak
