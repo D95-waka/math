@@ -11,6 +11,7 @@
 \DeclareMathOperator{\triv}{triv}
 \DeclareMathOperator{\std}{std}
 \DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Ind}{Ind}
 
 \begin{document}
 \maketitle
@@ -2833,6 +2834,248 @@ $\CC[G]$ פשוטה למחצה לפי משקה, ונזכור כי מודולים
 	ולכן $\chi = \chi_2 \oplus \chi_5$.
 \end{example}
 בהמשך נראה כי ניתן גם לבצע הליך הפוך לצמצום, כלומר בנייה של הצגה של $G$ מהצגה של $H$.
+
+\section{שיעור 18 --- 21.12.2026}
+\subsection{אינדוקציה של הצגות --- המשך}
+ניזכר כי לכל $\CC G$־מודולים $U$ ו־$V$ מתקיים,
+\[
+	\langle \chi_U, \chi_V \rangle_G
+	= \dim_\CC \Hom_{\CC G}(U, V)
+\]
+נשתמש בהמשך בנוסחה זו לאפיון צמצומים.
+אבל לפני זה נראה דוגמה נוספת.
+\begin{example}
+	$S_2 = \{ e, (1\ 2) \} \le S_3$.
+	הקרקטרים האי־פריקים של $S_2$ הם $\triv, \sgn$ בלבד.
+	הקרקטרים האי־פריקים של $S_3$ הם $\triv, \sgn, \std$ בלבד.
+
+	אם נצמצם נקבל ש־$\triv$ הולך ל־$\triv$, וכן $\sgn$ הולך ל־$\sgn$, ונותר להבין מה הצמצום של $\std$ מקיים.
+	נוכל לבחון את טבלת הקרקטרים של $S_2$ ולראות איזה סכום שורות מוביל אותנו לצמצום של $\std$, נקבל שבמקרה זה $\std = \triv + \sgn$, כלומר היא מתפרקת לשתיהן.
+\end{example}
+\begin{definition}[אינדוקציה של הצגות]
+	תהי $G$ חבורה סופית, $H \le G$ תת־חבורה מאינדקס $n$, ותהי $T = \{ t_1 = 1, \ldots, t_n \}$ קבוצת נציגים למחלקות השמאליות של $H$ ב־$G$ ($G = H \cupdot t_2 H \cupdot \cdots \cupdot t_n H$).
+	עבור הצגה $V$ של $H$ נגדיר את \textbf{האינדוקציה} של $V$ ב־$G$ להיות $\Ind_H^G V$ באופן הבא: \\
+	המרחב הווקטורי הוא $\bigoplus_{t \in T} V$, כלומר $n$ עותקים של $V$. \\
+	נסמן $(t, v) = (0, \ldots, 0, v, 0, \ldots, 0)$ כאשר $v$ מופיע במקום ה־$t$, לכל $t \in T$ ולכל $v \in V$.
+	הפעולה של $G$ על $\bigoplus_{t \in T} V$ מוגדרת על־ידי $g . (t, v) = (t', h . v)$ כאשר $t' \in T, h \in H$ מקיימים $g t = t' h$.
+\end{definition}
+\begin{proposition}
+	זו אכן הצגה של $G$.
+\end{proposition}
+\begin{proof}
+	נראה שקיבלנו הומומורפיזם של חבורות $G \to \GL(\bigoplus V)$ ומספיק להראות ש־$e \in G$ פועלת כמו הזהות וכן ש־$g_1 . (g_2 . x) = (g_1 g_2) . x$.
+
+	החלק הראשון ברור,
+	\[
+		e . (t, v)
+		= (t, e . v)
+		= (t, v)
+	\]
+	נעבור לחלק השני,
+	\[
+		g_1 . (g_2 . (t, v))
+		= g_1 . ((t', h_2 . v))
+		= (t'', h_1 . h_2 . v)
+	\]
+	כאשר $g_2 t = t' h_2$ ו־$g_1 t' = t'' h_1$.
+	מהצד השני,
+	\[
+		(g_1 g_2) . (t, v)
+		= (t'', (h_1 h_2) . v)
+	\]
+	כאשר $g_1 g_2 t = g_1 (t' h_2) = t'' h_1 h_2$.
+\end{proof}
+\begin{remark}
+	$\dim(\Ind_H^G V) = [G : H] \cdot \dim V$.
+\end{remark}
+\begin{remark}
+	ההצגה $\Ind_H^G V$ אינה תלויה בנציגים (בבחירת $T$).
+	נראה זאת בתרגיל הבית, אך מעל $\CC$ נקבל מטענה אחרת.
+\end{remark}
+\begin{example}
+	הבאים הם אינדוקציות:
+	\begin{enumerate}
+		\item אם $H = \{ e \}$ ו־$V$ ההצגה הטריוויאלית של $H$, $T = G$.
+			אז המרחב הוא $\bigoplus_{x \in G} V$ ונוכל לקחת את הבסיס $(x, 1)$ לכל $x \in G$ וכאשר $1 \in V$.
+			במקרה זה $g . (x, 1) = (g x, e . 1) = (g x, 1)$, כאשר $g x = g x e$.
+			זו למעשה ההצגה הרגולרית של $G$
+		\item תהי $H \le G$ כלשהי ו־$V$ ההצגה הטריוויאלית של $H$.
+			$T$ קבוצת נציגים של המחלקות השמאליות של $H$. \\
+			ניקח את הבסיס ${\{ (t, 1) \}}_{t \in T}$ של $\bigoplus_{t \in T} V$.
+			במקרה זה,
+			\[
+				g . (t, 1)
+				= (t', h . 1)
+				= (t', 1)
+			\]
+			זו למעשה ההצגה שמתקבלת מפעולת $G$ על המחלקות השמאליות של $H$.
+		\item $S_2$ ל־$S_3$ על שתי ההצגות האי־פריקות של $S_2$.
+			נבחר את $T = \{e, (1\ 3), (2\ 3)\}$, זאת כדי שיתקיים,
+			\[
+				S_3
+				= e S_2 \cupdot (1\ 3) S_2 \cupdot (2\ 3) S_2
+			\]
+			נתחיל ב־$\Ind_{S_2}^{S_3} \triv$.
+			נבחר את הבסיס $\{ x = (e, 1), y = ((1\ 3), 1), z = ((2\ 3), 1) \}$.
+			\[
+				(1\ 2) . x
+				= (1\ 2) . (e\ 1)
+				= (e, 1)
+				= x
+			\]
+			מתקבל מ־$(1\ 2) e = e (1\ 2)$.
+			\[
+				(1\ 2) . y
+				= (1\ 2) . ((1\ 3), 1)
+				= ((2\ 3), 1)
+				= z
+			\]
+			כאשר $(1\ 2)(1\ 3) = (2\ 3)(1\ 2)$.
+			\[
+				(1\ 2) . z
+				= (1\ 2) . ((2\ 3), 1)
+				= y
+			\]
+			מתקבל מ־$(1\ 2)(2\ 3) = (1\ 3)(1\ 2)$.
+			נסיק שההצגה פועלת על־ידי $(1\ 2)$ עם $x \mapsto x, y \mapsto z, z \mapsto y$.
+			נבדוק עבור $(1\ 2\ 3)$ ונקבל שההצגה פועלת על־ידי $x \mapsto y \mapsto z \mapsto x$.
+			נקבל את הטבלה,
+			\[
+				\begin{array}{c | c c c} % chktex 44
+					& e & (1\ 2\ 3) & (1\ 2) \\
+					\hline % chktex 44
+					\triv & 1 & 1 & 1 \\
+					\sgn & 1 & 1 & -1 \\
+					\std 2 & -1 & 0 \\
+					\hline % chktex 44
+					\Ind_{S_2}^{S_3} \triv & 3 & 0 & 1 \\
+					\Ind_{S_2}^{S_3} \sgn & 3 & 0 & -1
+				\end{array}
+			\]
+			וקיבלנו את $\triv + \std$.
+
+			נעבור ל־$\Ind_{S_2}^{S_3} \sgn$, הפעם נקבל,
+			\[
+				(1\ 2) . x
+				= (1\ 2) . (e\ 1)
+				= (e, (1\ 2) . 1)
+				= (e, -1)
+				= -x
+			\]
+			וכן,
+			\[
+				(1\ 2) . y
+				= (1\ 2) ((1\ 3), 1)
+				= ((2\ 3), (1\ 2) 1)
+				= -z
+			\]
+			וגם
+			\[
+				(1\ 2) . z
+				= ((1\ 3), 1)
+				= -y
+			\]
+			ונשלים את הנתונים הללו בטבלה.
+	\end{enumerate}
+\end{example}
+\begin{example}
+	בהמשך לצמצום של $S_3$ ל־$S_2$ נרצה לראות מה ההרחבות של $S_2$ ל־$S_3$.
+	קיבלנו מהדוגמה האחרונה ש־$\triv = \triv + \std$ ו־$\std = \triv + \sgn$, כלומר יש הדדיות בין הצמצום לבין ההרחבה.
+\end{example}
+\begin{theorem}[ההדדיות של פרובניוס]
+	תהי $G$ חבורה סופית ותהי $H \le G$ תת־חבורה.
+	תהי $U$ הצגה של $G$ ותהי $V$ הצגה של $H$.
+	אז קיים איזומורפיזם של מרחבים וקטוריים,
+	\[
+		\Hom_{\CC[H]}(V, \Res_H^G U)
+		\cong \Hom_{\CC[G]}(\Ind_H^G V, U)
+	\]
+\end{theorem}
+\begin{proof}
+	נגדיר,
+	\[
+		\Gamma : \Hom_{\CC[H]}(V, \Res_H^G U) \to \Hom_{G[\CC]}(\Ind_H^G V, U)
+	\]
+	כך שאם $\varphi \in \Hom_{\CC[H]}(V, \Res_H^G U)$ אז,
+	\[
+		\Gamma(\varphi)
+		= f_\varphi : \Ind_H^G V \to U,
+		\quad
+		f_\varphi(t, v) = t . \varphi(v)
+	\]
+	נראה ש־$f_\varphi$ איבר ב־$\Hom_{G[\CC]}(\Ind_H^G V, U)$ וכן שהוא פועל לינארית ומכבד את פעולת $G$.
+	\[
+		f_\varphi(g . (t, v))
+		= f_\varphi((t', h . v))
+		= t' . \varphi(h, v)
+		= t' . h . \varphi(v)
+		= g t . \varphi(v)
+		= g . f_\varphi(t, v)
+	\]
+	כאשר $g t = t' h$.
+	ברור כי $\Gamma$ לינארית.
+
+	$\Gamma$ חד־חד ערכי שכן אם $f_\varphi = 0$ אז,
+	\[
+		0
+		= f_\varphi(t, v)
+		= t . \varphi(v)
+	\]
+	אז $\varphi = 0$.
+
+	נראה ש־$\Gamma$ על.
+	אם $\theta \in \Hom_{\CC[G]}(\Ind_H^G V, U)$ אז נגדיר $\varphi \in \Hom_{_\CC[H]}(\ldots)$ על־ידי,
+	\[
+		\varphi(u)
+		= \theta(1, v)
+	\]
+	ולכן,
+	\[
+		\varphi(h, v)
+		= \theta(1, h . v)
+		= \theta(h. (e, v))
+		= h . \theta((e, v))
+		= h . \varphi(v)
+	\]
+	ולכן $\varphi \in \Hom_{\CC[H]}(\ldots)$, ומתקיים,
+	\[
+		\Gamma(\varphi) = f_\varphi
+		\implies
+		f_\varphi((t, v))
+		= t . \varphi(u)
+		= t . \theta(e, v)
+		= \theta(t, v)
+	\]
+	כלומר $\Gamma(\varphi) = \theta$, וקיבלנו איזומורפיזם.
+\end{proof}
+\begin{remark}
+	משפט זה נכון מעל כל שדה.
+\end{remark}
+\begin{corollary}
+	מעל $\CC$, אם $\chi$ הקרקטר של $U$, נסמן $\chi |_H$ הקרקטר של $\Res^G U$.
+	אם $\xi$ הקרקטר של $V$ נסמן $\xi^G$ הקרקטר של $\Ind_H^G V$.
+	אז,
+	\[
+		\langle \xi, \chi |_H \rangle_H
+		= \langle \xi^G, \chi \rangle_G
+	\]
+	בפרט אם $U, V$ אי־פריקות אז נקבל הריבוי של $U$ ב־$\Ind_H^G V$ שווה לריבוי של $V$ ב־$\Res_H^G U$.
+\end{corollary}
+\begin{theorem}[קרקטר האינדוקציה]
+	היינה $H \le G$ חבורות סופיות, $V$ הצגה של $H$ עם קרקטר $\chi$ ו־$T$ קבוצת נציגים למחלקות השמאליות של $H$ ב־$G$.
+	אז לכל $g \in G$,
+	\[
+		\chi^G(g)
+		= \sum_{\substack{t \in T \\ t^{-1} g t \in H}} \chi(t^{-1} g t)
+	\]
+	כאשר $\chi^G$ הקרקטר של האינדוקציה.
+\end{theorem}
+\begin{proof}
+	נבחר בסיס ${\{ v_i \}}_{i \in I}$ ל־$V$ ואז ${\{ (t, v_i) \}}_{t \in T, i \in I}$ הוא בסיס ל־$\bigoplus_{t \in T} V$.
+	פעולת $g$ בבסיס זה מתקבלת על־ידי
+
+	להשלים.
+\end{proof}
 
 \listoftheorems[title=הגדרות ומשפטים,ignoreall,show={theorem,definition},swapnumber,onlynamed={proposition}]
 \end{document}
