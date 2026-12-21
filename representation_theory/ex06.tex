@@ -1,0 +1,350 @@
+\input{../article_base.tex}
+\title{פתרון מטלה 06 --- יסודות בתורת ההצגות}
+
+\DeclareMathOperator{\triv}{triv}
+\DeclareMathOperator{\std}{std}
+
+\begin{document}
+\maketitle
+\maketitleprint[red]
+
+\question{}
+נניח לאורך התרגיל ש־$G$ חבורה סופית, $\rho_1 = \triv, \rho_2, \ldots, \rho_r$ כלל ההצגות האי־פריקות שלה (עד כדי איזומורפיזם) מעל המרוכבים, \\
+וש־$\chi_1, \ldots, \chi_r$ הקרקטרים המתאימים.
+
+\subquestion{}
+נחשב את טבלת הקרקטרים של $G = C_2 \times C_2 \times C_2$.
+\begin{solution}
+	נבחין תחילה כי $|G| = 8$ וכן שהחבורה אבלית ולכן כל איבר הוא גם רכיב קשירות יחיד ולכן נכתוב את הטבלה עם שמונה קרקטרים ושמונה איברים.
+	נבין כי יש שמונה קרקטרים אי־פריקים וכן $\sum_{i = 1}^8 {(\dim \chi_i)}^2 = 8$ ולכן כולם ממימד $1$ בדיוק.
+	מתקיים גם $\chi_i = \tr \rho_i = \rho_i : G \to \CC^\times$ במקרה זה, וכן אנו יודעים שכל איבר הוא מסדר $2$ ולכן $\rho_i(g) \in \{ \pm 1 \}$ לכל $i \le 8$.
+	לכן מספיק להגדיר את $\rho_{a, b, c} : G \to \CC^\times$ על־ידי $\rho((1, 0, 0)) = a, \rho((0, 1, 0)) = b, \rho((0, 0, 1)) = c$ כאשר $a, b, c \in \{ \pm 1\}$, אלו הם בדיוק שמונה הומומורפיזמים, נחשב אותם ונכתוב ישירות בטבלה.
+	\[
+		\begin{array}{c | c c c c c c c c} % chktex 44
+			& (0, 0, 0) & (1, 0, 0) & (0, 1, 0) & (1, 1, 0) & (0, 0, 1) & (1, 0, 1) & (0, 1, 1) & (1, 1, 1) \\
+			\hline % chktex 44
+			\chi_1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+			\chi_2 & 1 & -1 & 1 & 1 & -1 & -1 & 1 & -1 \\ 
+			\chi_3 & 1 & 1 & -1 & 1 & -1 & 1 & -1 & -1 \\ 
+			\chi_4 & 1 & 1 & 1 & -1 & 1 & -1 & -1 & -1 \\ 
+			\chi_5 & 1 & -1 & -1 & 1 & 1 & -1 & -1 & 1 \\ 
+			\chi_6 & 1 & -1 & 1 & -1 & -1 & 1 & -1 & 1 \\ 
+			\chi_7 & 1 & 1 & -1 & -1 & -1 & -1 & 1 & 1 \\ 
+			\chi_8 & 1 & -1 & -1 & -1 & 1 & 1 & 1 & -1
+		\end{array}
+	\]
+	ועל־ידי שימוש באורתוגונליות נוכל לבדוק שאלו הן אכן כל הקרקטרים.
+\end{solution}
+
+\subquestion{}
+נחשב את טבלת הקרקטרים של $A_4$.
+\begin{solution}
+	נזכור כי $|A_4| = \frac{|S_4|}{2} = 12$, על־ידי שימוש בטיעון שקול לטיעון בכיתה נקבל שיש ארבע מחלקות שקילות (אורכי מחזור ופירוק לפי סימן), נבחר נציגים ונכתוב בטבלה את הנציגים ומספר האיברים במחלקות שלהם.
+	יש ארבע מחלקות צמידות ולכן בדיוק ארבעה קרקטרים אי־פריקים המקיימים,
+	\[
+		\sum_{i = 1}^4 {(\dim \chi_i)}^2
+		= |A_4|
+		= 12
+	\]
+	ולמשוואה זו יש פתרון שלם יחיד $1^2 + 1^2 + 1^2 + 3^2 = 12$, ולכן נוכל להניח ש־$\dim \chi_i = 1$ עבור $i \le 3$ וכן ש־$\dim \chi_4 = 3$.
+	אם $\dim \chi = 1$ אז $\chi(1\ 2\ 3)$ איבר מסדר $3$, נסמן $\omega = e^{\frac{2 \pi i}{3}}$ ונסיק ש־$\chi(1\ 2\ 3) \in \{1, \omega, \omega^2\}$.
+	בנוסף מתקיים ${(1\ 2\ 3)}^{-1} = (1\ 3\ 2)$ ולכן הוא נקבע ביחידות על־ידי $(1\ 2\ 3)$.
+	מתקיים גם $(1\ 2\ 3)(1\ 2)(3\ 4) = (1\ 3\ 4)$, ואיבר זה נמצא במחלקת הצמידות של $(1\ 2\ 3)$ ולכן נובע ש־$\chi((1\ 2)(3\ 4)) = 1$ בלבד, ונוכל להוסיף את הקרקטר של שתי ההעתקות $(1\ 2\ 3) \mapsto \omega, \omega^2$.
+
+	נזכור כי $\chi_4(e) = \tr I_3 = 3$.
+	נעבור לחישוב השורה האחרונה על־ידי שימוש באורתוגונליות.
+	מאורתוגונליות העמודות מתקיים,
+	\[
+		\sum_{i = 1}^4 \chi_i(e) \overline{\chi_i((1\ 2)(3\ 4))}
+		= 1 + 1 + 1 + 3 \overline{\chi_4((1\ 2)(3\ 4))}
+		\implies 3 \overline{\chi_4((1\ 2)(3\ 4))} = -3
+		\implies \chi_4((1\ 2)(3\ 4)) = -1
+	\]
+	וכן,
+	\[
+		\sum_{i = 1}^4 \chi_i(e) \overline{\chi_i((1\ 2\ 3))}
+		= 1 + \omega + \omega^2 + 3 \overline{\chi_i(1\ 2\ 3)}
+		\implies 3 \overline{\chi_i(1\ 2\ 3)} = 0
+		\implies \chi_4(1\ 2\ 3) = 0
+	\]
+	וכמובן מאותו שיקול נקבל שגם $\chi_4(1\ 3\ 2) = 0$.
+
+	נקבל את הטבלה,
+	\[
+		\begin{array}{c | c c c c} % chktex 44
+			\# & 1 & 3 & 4 & 4 \\
+			& e & (1\ 2)(3\ 4) & (1\ 2\ 3) & (1\ 3\ 2) \\
+			\hline % chktex 44
+			\chi_1 & 1 & 1 & 1 & 1 \\
+			\chi_2 & 1 & 1 & \omega & \omega^2 \\
+			\chi_3 & 1 & 1 & \omega^2 & \omega \\
+			\chi_4 & 3 & -1 & 0 & 0
+		\end{array}
+	\]
+\end{solution}
+
+\subquestion{}
+נחשב את טבלת הקרקטרים של $D_6$.
+\begin{solution}
+	נגדיר $D_6 = \langle \sigma, \tau \rangle$ עבור סיבוב ושיקוף, נחשב ישירות את מחלקות השקילות וגודלן ונכתוב בטבלה.
+	נזכור כי $|D_6| = 12$ ולכן מתקיים,
+	\[
+		\sum_{i = 1}^6 {(\dim \chi_i)}^2
+		= 12
+	\]
+	והפתרון היחיד הוא במקרה שבו המימדים הם $1, 1, 1, 1, 2, 2$.
+
+	אם $\rho : G \to \CC^\times$ אז $1 = \rho(\sigma^2) = {(\rho(\sigma))}^2$ ונסיק ש־$\rho(\sigma) \in \{ \pm 1 \}$.
+	בנוסף,
+	\[
+		= \rho(\sigma)
+		= \rho(\tau \sigma \tau^{-1})
+		= \rho(\sigma^{-1})
+		= {(\rho(\sigma))}^{-1}
+	\]
+	ולכן נסיק שגם $\chi(\sigma) \in \{ \pm 1 \}$, ונקבל שאנו יכולים לבנות בדיוק $4$ קרקטרים כאלו, נוסיף אותם לטבלה.
+
+	לבסוף עבור שתי ההצגות הדו־מימדיות נוכל להשתמש בטריק דומה לזה שנעשה בכיתה על־ידי שימוש בנקודות, במקרה זה נבנה הצגות שמתאימות לסיבוב של משושה במישור.
+	נגדיר את,
+	\[
+		\rho_i(\sigma)
+		= \begin{pmatrix}
+			\cos(2 \pi \theta_i) & -\sin(2 \pi \theta_i) \\
+			\sin(2 \pi \theta_i) & \cos(2 \pi \theta_i)
+		\end{pmatrix},
+		\qquad
+		\rho_i(\tau)
+		= \begin{pmatrix}
+			1 & 0 \\
+			0 & -1
+		\end{pmatrix}
+	\]
+	ועבור בחירת $\theta_5 = 1, \theta_6 = 2$ נקבל שני קרקטרים, נוסיף אותם לטבלה.
+	נבדוק שאלו אכן קרקטרים אי־פריקים על־ידי אורתוגונליות השורות והעמודות.
+
+	נקבל את הטבלה,
+	\[
+		\begin{array}{c | c c c c c c} % chktex 44
+			\# & 1 & 1 & 2 & 2 & 3 & 3 \\
+			& e & \sigma^3 & \sigma & \sigma^2 & \tau & \tau \sigma \\
+			\hline % chktex 44
+			\chi_1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+			\chi_2 & 1 & 1 & 1 & 1 & -1 & -1 \\
+			\chi_3 & 1 & -1 & -1 & 1 & 1 & 1 \\
+			\chi_4 & 1 & -1 & -1 & 1 & -1 & 1 \\
+			\chi_5 & 2 & -2 & 1 & -1 & 0 & 0 \\
+			\chi_6 & 2 & 2 & -1 & -1 & 0 & 0
+		\end{array}
+	\]
+\end{solution}
+
+\subquestion{}
+נחשב את טבלת הקרקטרים של $S_5$.
+\begin{solution}
+	נתחיל שוב בחישוב מחלקות הצמידות, גודלן, מציאת נציג.
+	הכול מופיע בראש הטבלה.
+	נכתוב לטבלה את הקרקטרים האי־פריקים הידועים $\triv, \sgn, \std$ ונקבל שלושה קרקטרים במימדים $1, 1, 4$.
+	נזכור שגם,
+	\[
+		\sum_{i = 1}^7 {(\dim \chi_i)}^2
+		= 120
+	\]
+	על־ידי שימוש בנתונים הידועים לנו ועל־ידי מעבר על כל פתרונות המשוואה נקבל שהמימדים הם,
+	\[
+		1, 1, 4, 4, 5, 5, 6
+	\]
+
+	כדי לקבל את הקרקטר השני ממימד $4$ נבדוק את המכפלה הטנזורית $\rho_3 \otimes \rho_2 = \std \otimes \sgn$, נוסיף את ההצגה הזו לטבלה.
+	נבדוק אורתוגונליות השורה,
+	\[
+		\frac{1}{120} \sum_{g \in S_5} \langle \chi_4(g), \chi_4(g) \rangle
+		= 120 (1 \cdot 1^2 + 10 \cdot {(-2)}^2 + 15 \cdot 0 + 20 \cdot 1^2 + 20 \cdot 1^2 + 24 \cdot {(-1)}^2)
+		= 1
+	\]
+	ולכן זו אכן הצגה אי־פריקה.
+
+	ננסה להשתמש בשיטה מההרצאה ונבנה את ההצגה ה־$10$־מימדית של הפעולה של $S_5$ על $\binom{[5]}{2}$, כלומר $\sigma . \{i, j\} = \{ \sigma(i), \sigma(j) \}$.
+	על־ידי חישוב עם הנוסחה של אורתוגונליות השורות נובע שזוהי לא הצגה אי־פריקה, אך נקבל ש־$\rho - \rho_1 - \rho_3$ כן אי־פריקה (חישוב שקול לזה שנעשה בכיתה), ונסמן את הקרקטר המתאים ב־$\chi_5$.
+	נחשב את ערכיו על־ידי שימוש בהצגה שהגדרנו וחיסור ונוסיף מידע זה לטבלה.
+	נבחין שזוהי הצגה אי־פריקה ממימד $5$ ויש בדיוק שתיים כאלה, לכן שוב ננסה לבחון את $\rho_5 \otimes \sgn$, נקבל שוב על־ידי חישוב (במחשבון) שזהו קרקטר אי־פריק ולכן נוסיף גם אותו.
+
+	לבסוף את הקרקטר ממימד $6$ נחשב על־ידי שימוש באורתוגונליות העמודות, גם הפעם נבצע את החישובים ונציב את התוצאה הסופית בטבלה.
+
+	נקבל את הטבלה,
+	\[
+		\begin{array}{c | c c c c c c c} % chktex 44
+			\# & 1 & 10 & 15 & 20 & 20 & 30 & 24 \\
+			& e & (1\ 2) & (1\ 2)(3\ 4) & (1\ 2\ 3) & (1\ 2\ 3)(4\ 5) & (1\ 2\ 3\ 4) & (1\ 2\ 3\ 4\ 5) \\
+			\hline % chktex 44
+			\chi_1 = \triv & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+			\chi_2 = \sgn & 1 & -1 & 1 & 1 & -1 & -1 & 1 \\
+			\chi_3 = \std & 4 & 2 & 0 & 1 & -1 & 0 & -1 \\
+			\chi_4 = \std \otimes \sgn & 4 & -2 & 0 & 1 & 1 & 0 & -1 \\
+			\chi_5 & 5 & 1 & 1 & -1 & 1 & -1 & 0 \\
+			\chi_6 = \chi_5 \otimes \sgn & 5 & -1 & 1 & -1 & -1 & 1 & 0 \\
+			\chi_7 & 6 & 0 & -2 & 0 & 0 & 0 & 1
+		\end{array}
+	\]
+\end{solution}
+
+\question{}
+תהיינה $G$ ו־$H$ חבורות סופיות עם הקרקטרים האי־פריקים $\chi_1, \ldots, \chi_r$ ו־$\xi_1, \ldots, \xi_s$ בהתאמה. \\
+נראה שהקרקטרים האי־פריקים של $G \times H$ הם בדיוק ${\{ (g, h) \mapsto \chi_i(g) \xi_j(h) \}}_{i \in [r], j \in [s]}$.
+\begin{proof}
+	\textbf{כל פונקציה כזו היא אכן קרקטר}:
+	תהי $\rho_G : G \to \GL(V)$ ותהי $\rho_H : H \to \GL(W)$, נראה ש־$\rho : G \times H \to \GL(V \otimes W)$ המוגדרת על־ידי $\rho(g, h)(v \otimes w) = \rho_G(g)(v) \otimes \rho_H(h)(w)$ היא הצגה.
+	ראינו במטלות קודמות כי במצב זה $\chi(g, h) = \chi_G(g) \chi_H(h)$, ולכן קיבלנו שקבוצת הפונקציות המוגדרות היא אכן קבוצת קרקטרים.
+
+	\textbf{קרקטר זה הוא אי־פריק}:
+	נניח ש־$\chi_G, \chi_H$ אי־פריקים ונבדוק את $\chi$,
+	\begin{align*}
+		\langle \chi, \chi \rangle_{G \times H}
+		& = \frac{1}{|G| \cdot |H|} \sum_{(g, h) \in G \times H} \chi(g, h) \overline{\chi(g, h)} \\
+		& = \frac{1}{|G| \cdot |H|} \sum_{g \in G} \sum_{h \in H} \chi_G(g) \chi_H(h) \overline{\chi_G(g)} \overline{\chi_H(h)} \\
+		& = \frac{1}{|G|} \sum_{g \in G} \left(\chi_G(g) \overline{\chi_G(g)} \frac{1}{|H|} \sum_{h \in H} \chi_H(h) \overline{\chi_H(h)}\right) \\
+		& = \frac{1}{|G|} \sum_{g \in G} \left(\chi_G(g) \overline{\chi_G(g)} \langle \chi_H, \chi_H \rangle_H \right) \\
+		& = \frac{1}{|G|} \sum_{g \in G} \chi_G(g) \overline{\chi_G(g)} \\
+		& = \langle \chi_G, \chi_G \rangle_G
+		= 1
+	\end{align*}
+	כאשר השתמשנו באורתוגונליות השורות ובפרט בטענה ש־$\langle \chi, \chi \rangle_G = 1$ אם ורק אם הקרקטר אי־פריק, וקיבלנו שאכן $\chi$ אי־פריק.
+
+	\textbf{כל קרקטר בקבוצה הוא ייחודי}:
+	נניח שמתקיים $\chi_{i, j} = \chi_{i', j'}$ כאשר אנחנו מגדירים $\chi_{i, j} = \chi_i \xi_j$, אז על־ידי מהלך דומה למהלך הקודם,
+	\[
+		1
+		= \frac{1}{|G| \cdot |H|} \sum_{(g, h) \in G \times H} \chi_i(g) \overline{\chi_{i'}(g)} \xi_j(h) \overline{\xi_{j'}(h)}
+		= \frac{1}{|G|} \sum_{g \in G} \chi_i(g) \overline{\chi_{i'}(g)} \langle \xi_j, \xi_{j'} \rangle_H
+		= \langle \chi_i, \chi_{i'} \rangle_G \cdot \langle \xi_j, \xi_{j'} \rangle_H
+	\]
+	אבל כאמור $\langle \chi_i, \chi_{i'} \rangle_G = 1$ אם ורק אם $i = i'$, ואחרת ביטוי זה הוא בדיוק $0$, לכן $i = i', j = j'$ בלבד, וקיבלנו ייחודיות.
+
+	\textbf{כל קרקטר של $G \times H$ שייך לקבוצה זו}:
+	נרצה להראות ששוויון המימדים מתקיים,
+	\[
+		\sum_{i \in [r], j \in [s]} {(\dim \chi_{i, j})}^2
+		= |G \times H|
+	\]
+	אבל,
+	\[
+		\dim \chi_{i, j}
+		= \chi_{i, j}(e, e)
+		= \chi_i(e) \cdot \xi_j(e)
+		= \dim \chi_i \cdot \dim \xi_j
+	\]
+	ולכן,
+	\[
+		\sum_{i \in [r], j \in [s]} {(\dim \chi_{i, j})}^2
+		= \sum_{i = 1}^r \sum_{j = 1}^s {(\dim \chi_i)}^2 \cdot {(\dim \xi_j)}^2
+		= \left(\sum_{i = 1}^r {(\dim \chi_i)}^2\right) \cdot \left(\sum_{j = 1}^s {(\dim \xi_j)}^2\right)
+		= |G| \cdot |H|
+		= |G \times H|
+	\]
+	כלומר קיבלנו שלא יתכן שיש עוד קרקטרים אי־פריקים.
+\end{proof}
+
+\question{}
+בכיתה ראינו שאיזומורפיזם $\CC$־אלגברות $\varphi : \CC[G] \to M_{n_1}(\CC) \oplus \cdots \oplus M_{n_r}(\CC)$ מתקבל על־ידי $g \mapsto (\rho_1(g), \ldots, \rho_r(g))$. \\
+בתרגיל זה נראה שההעתקה ההפוכה ניתנת על־ידי $\psi : M_{n_1}(\CC) \oplus \cdots \oplus M_{n_r}(\CC) \to \CC[G]$ המוגדרת על־ידי,
+\[
+	(A_1, \ldots, A_r)
+	\mapsto \sum_{g \in G} \alpha_g g
+\]
+כאשר,
+\[
+	\alpha_g
+	= \frac{1}{|G|} \sum_{i = 1}^r \dim(\rho_i) \cdot \tr(A_i \rho_i(g^{-1}))
+\]
+
+\subquestion{}
+נראה שלכל $h \in G$ מתקיים $\psi(\varphi(1 \cdot h)) = 1 \cdot h$.
+\begin{proof}
+	נציב,
+	\[
+		\psi(\varphi(1 \cdot h))
+		= \psi(\rho_1(h), \ldots, \rho_r(h))
+		= \sum_{g \in G} \alpha_g g
+	\]
+	כאשר,
+	\[
+		\alpha_g
+		= \frac{1}{|G|} \sum_{i = 1}^r \dim(\rho_i) \cdot \tr(\rho_i(h) \rho_i(g^{-1}))
+		= \frac{1}{|G|} \sum_{i = 1}^r \dim(\rho_i) \cdot \tr(\rho_i(h g^{-1}))
+	\]
+	אם $g = h$,
+	\[
+		\alpha_h
+		= \frac{1}{|G|} \sum_{i = 1}^r \dim(\rho_i) \cdot \tr(\rho_i(e))
+		= \frac{1}{|G|} \sum_{i = 1}^r \dim{(\rho_i)}^2
+		= 1
+	\]
+	ואם $g \ne h$ אז $h g^{-1} \ne e$ ונקבל מאורתוגונליות העמודות שביטוי זה מתאפס, ובסך־הכול $\psi(\varphi(1 \cdot h)) = h$.
+\end{proof}
+
+\subquestion{}
+נסיק ש־$\psi \circ \varphi = \id$ וכן ש־$\varphi \circ \psi = \id$.
+\begin{proof}
+	החלק הראשון של הטענה נובע אם $\psi$ הומומורפיזם, נבדוק זאת.
+
+	יהיו $A = (A_1, \ldots, A_r)$ ו־$B = (B_1, \ldots, B_r)$ ב־$M_{n_1}(\CC) \oplus \cdots \oplus M_{n_r}(\CC)$.
+	אזי $A + B = (A_1 + B_1, \ldots, A_r + B_r)$, ולכן לפי מלינאריות העקבה,
+	\begin{align*}
+		\psi(A + B)
+		&= \sum_{g \in G} \left( \frac{1}{|G|} \sum_{i = 1}^r \dim(\rho_i) \cdot \tr\big((A_i + B_i) \rho_i(g^{-1})\big) \right) g \\
+		&= \sum_{g \in G} \left( \frac{1}{|G|} \sum_{i = 1}^r \dim(\rho_i) \cdot \big(\tr(A_i \rho_i(g^{-1})) + \tr(B_i \rho_i(g^{-1}))\big) \right) g \\
+		&= \sum_{g \in G} \left( \frac{1}{|G|} \sum_{i = 1}^r \dim(\rho_i) \cdot \tr(A_i \rho_i(g^{-1})) \right) g
+		 + \sum_{g \in G} \left( \frac{1}{|G|} \sum_{i = 1}^r \dim(\rho_i) \cdot \tr(B_i \rho_i(g^{-1})) \right) g \\
+		&= \psi(A) + \psi(B)
+	\end{align*}
+
+	יהיו $c \in \CC$ ו־$A = (A_1, \ldots, A_r)$. אזי $cA = (cA_1, \ldots, cA_r)$, ושוב מלינאריות העקבה,
+	\begin{align*}
+		\psi(c A)
+		&= \sum_{g \in G} \left( \frac{1}{|G|} \sum_{i = 1}^r \dim(\rho_i) \cdot \tr((c A_i) \rho_i(g^{-1})) \right) g \\
+		&= c \sum_{g \in G} \left( \frac{1}{|G|} \sum_{i = 1}^r \dim(\rho_i) \cdot \tr(A_i \rho_i(g^{-1})) \right) g \\
+		&= c \psi(A)
+	\end{align*}
+
+	איבר היחידה ב־$M_{n_1}(\CC) \oplus \cdots \oplus M_{n_r}(\CC)$ הוא $(I_{n_1}, \ldots, I_{n_r}) = (\rho_1(e), \ldots, \rho_r(e)) = \varphi(1 \cdot e)$.
+	על־ידי שימוש בסעיף הקודם עם $h = e$ נקבל,
+	\[
+		\psi(I_{n_1}, \ldots, I_{n_r})
+		= \psi(\varphi(1 \cdot e))
+		= 1 \cdot e
+	\]
+
+	מצאנו שאכן $\psi$ הומומורפיזם של $\CC$־אלגברות, ולכן בשילוב הסעיף הקודם נובע ש־$\psi(\varphi(v)) = v$ לכל $v \in \CC[G]$.
+
+	בכיוון ההפוך נבחין כי אנו כבר יודעים ש־$\varphi$ איזומורפיזם, וכן נבחין כי המימדים של התחום והטווח שווים, ואנו יודעים כי $\psi$ מזדהה עם ההופכי של $\varphi$, ולכן נוכל להסיק ש־$\varphi \circ \psi = \id$ בדיוק.
+\end{proof}
+
+\subquestion{}
+נראה שהאיבר ב־$\CC[G]$ המתאים ל־$(0, \ldots, 0, I_{n_i}, 0, \ldots, 0)$ איבר היחידה של האלגברה ה־$i$ הוא $\frac{\chi_i(e)}{|G|} \sum_g \overline{\chi_i(g)} g$.
+\begin{proof}
+	נחשב את $\alpha_g$ המתאים לאיבר,
+	\begin{multline*}
+		\alpha_g
+		= \frac{1}{|G|} \sum_{j = 1}^r \dim(\rho_j) \cdot \tr(A_j \rho_j(g^{-1}))
+		= \frac{1}{|G|} (0 + \cdots + 0 + \dim(\rho_i) \cdot \tr(I_{n_i} \rho_i(g^{-1})) + 0 + \cdots + 0) \\
+		= \frac{\chi_i(e)}{|G|} \tr(\rho_i(g^{-1}))
+		= \frac{\chi_i(e)}{|G|} \overline{\chi_i(g)}
+	\end{multline*}
+	ולכן,
+	\[
+		\psi(0, \ldots, 0, I_{n_i}, 0, \ldots, 0)
+		= \sum_{g \in G} \frac{\chi_i(e)}{|G|} \overline{\chi_i(g)} g
+		= \frac{\chi_i(e)}{|G|} \sum_{g \in G} \overline{\chi_i(g)} g
+	\]
+	וקיבלנו בדיוק את הערך הרצוי.
+
+	נבחין כי גם בשאלה 6 במטלה 4 וגם בתרגיל 3 במטלה 5 חישבנו את המרחבים הפנימיים על־ידי מציאת איבר יחידה, ולמעשה כל איברי היחידה שמצאנו קיבלו צורה ספציפית של האיבר שמצאנו בתרגיל זה, ובהתאם יכולנו להשתמש בתרגיל זה ולקבל תוצאה זהה.
+\end{proof}
+
+\question{}
+נגדיר את הצגת התמורות המתקבלת על־ידי הפעלת $G$ על עצמה על־ידי הצמדה.
+נמצא את הפירוק של הצגה זו להצגות פריקות.
+\begin{solution}
+	TODO
+\end{solution}
+
+\end{document}
