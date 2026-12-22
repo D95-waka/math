@@ -12,6 +12,7 @@
 \DeclareMathOperator{\std}{std}
 \DeclareMathOperator{\Res}{Res}
 \DeclareMathOperator{\Ind}{Ind}
+\newcommand{\cell}[1]{\fbox{\makebox[1.5em][c]{\strut{#1}}}}
 
 \begin{document}
 \maketitle
@@ -3076,6 +3077,78 @@ $\CC[G]$ פשוטה למחצה לפי משקה, ונזכור כי מודולים
 
 	להשלים.
 \end{proof}
+
+\section{שיעור 19 --- 22.12.2026}
+\subsection{ההצגות של חבורות התמורות}
+עד כה כבר יצא לנו לחקור את ההצגות של $S_N$, מצאנו שתמיד ניתן להגדיר את ההצגות $\triv, \sgn, \std, \std \otimes \sgn$.
+מספר ההצגות האי־פריקות של $S_N$ הוא בדיוק מספר מחלקות הצמידות, אבל זהו בדיוק מספר החלוקות של $N$, ונסמן מספר זה ב־$p(N)$.
+\begin{definition}[דיאגרמת יאנג]
+	היא דרך גרפית לייצג חלוקה של $N$, נשתמש בווריאציה האנגלית.
+	אם $\lambda = (\lambda_1, \ldots, \lambda_n) \vdash N$ אם $\lambda_1 \le \lambda_2 \le \cdots \le \lambda_n$ טבעיים חיוביים ועולים כך ש־$\sum \lambda_i = N$ ונסמן $|\lambda| = n$.
+
+	לדוגמה הדיאגרמה הבאה היא דיאגרמת יאנג של $(4, 4, 2, 1) \vdash 11$:
+	\[
+		\begin{array}{c @{} c @{} c @{} c}
+			\cell{} & \cell{} & \cell{} & \cell{} \\
+			\cell{} & \cell{} & \cell{} & \cell{} \\
+			\cell{} & \cell{} \\
+			\cell{}
+		\end{array}
+	\]
+\end{definition}
+נראה מספר טענות שנוכיח במהלך השיעורים הקרובים.
+\begin{theorem}[תכונות של הצגות חבורות התמורות]
+	הבאים נכונים עבור הצגות של $S_N$:
+	\begin{enumerate}
+		\item יש התאמה חד־חד ערכית ועל בין ההצגות האי־פריקות של $S_N$ לבין דיאגרמת יאנג עם $N$ משבצות (תופעה חריגה בין החבורות הסופיות, לרוב אין התאמה כזו)
+		\item המימד של הצגה שמתאימה לדיאגרמה $\lambda$ הוא בדיוק מספר הדרכים למלא את הדיאגרמה במספרים $1, \ldots, N$ כך שכל שורה וכל טור עולים (מילוי זה נקרא טבלת יאנג, standard Young table)
+		\item הצמצום (הסתעפות) מ־$S_N$ ל־$S_{N - 1} = \{ \sigma \in S_N \mid \sigma(N) = N \} \le S_N$ מקיים:
+			\begin{enumerate}
+				\item פשטות:
+					בפירוק $\Res_{S_{N - 1}}^{S_N} \rho$ של כל הצגה אי־פריקה של $\rho$ של $S_N$, כל הצגה אי־פריקה של $S_{N - 1}$ מופיעה בריבוי $1$
+				\item אם $\rho$ מתאימה לדיאגרמה $\lambda$, אז $\Res_{S_{N - 1}}^{S_N} \rho$ היא סכום של כל הדיאגרמות שמתקבלות מ־$\lambda$ על־ידי הסרת פינה (פינה ימנית תחתונה).
+					מהצד השני $\Ind_{S_N}^{S_{N + 1}} \rho$ מתקבלת על־ידי הוספת פינות.
+			\end{enumerate}
+		\item יש בסיס טבעי לכל הצגה אי־פריקה אשר מתאים לטבלות יאנג המתאימות
+	\end{enumerate}
+\end{theorem}
+\begin{theorem}[תכונות נוספות של הצגות של חבורות תמורות]
+	עוד תכונות של הצגות $S_N$ שלא נראה במהלך הקורס,
+	\begin{enumerate}
+		\item הנוסחה,
+			\[
+				\sum_{\rho \text{ irreducible}} \dim^2 \rho
+				= |G|
+			\]
+			נכונה תמיד, אך ב־$S_N$ יש התאמה קנונית בין תמורות לבין זוגות סדורים של טבלות יאנג עם אותה דיאגרמה
+		\item נוסחת Muraghan-Nakayama לקרקטרים
+	\end{enumerate}
+\end{theorem}
+\begin{example}
+	עבור $S_3$,
+	\[
+		\triv
+		= \begin{array}{c @{} c @{} c}
+			\cell{1} & \cell{2} & \cell{3}
+		\end{array}
+		\std
+		= \begin{array}{c @{} c}
+			\cell{1} & \cell{2} \\
+			\cell{3}
+		\end{array},
+		\begin{array}{c @{} c}
+			\cell{1} & \cell{3} \\
+			\cell{2}
+		\end{array},
+		\sgn
+		= \begin{array}{c}
+			\cell{1} \\
+			\cell{2} \\
+			\cell{3}
+		\end{array}
+	\]
+\end{example}
+אנו נפתח את התורה לפי גישת ורשיק־אוקונקוב.
 
 \listoftheorems[title=הגדרות ומשפטים,ignoreall,show={theorem,definition},swapnumber,onlynamed={proposition}]
 \end{document}
