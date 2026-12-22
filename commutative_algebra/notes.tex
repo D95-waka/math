@@ -4440,6 +4440,313 @@ $\gcd(a_1, \ldots, a_k)$ תלוי בבחירת $\Pp$, אבל רק עד כדי כ
 	קיבלנו ש־$P_M(x) e_j = 0$ לכל $j \le n$, ונבחין כי $1 \in C = \langle e_1, \ldots, e_n \rangle_A$ אז $1 = \sum a_i e_i$ עבור $a_i \in A$ ונובע ש־$P_M(x) = 0$ ולכן $x$ שלם מעל $A$ כנדרש.
 \end{proof}
 
+\section{שיעור 18 --- 22.12.2026}
+\subsection{שלמות --- תכונות בסיסיות}
+\begin{lemma}
+	אם $A \subset B$ ו־$B \subset C$ הרחבות סופיות של חוגים, אז גם $A \subset C$ הרחבה סופית, כלומר הרחבה סופית היא טרנזיטיבית.
+\end{lemma}
+\begin{proof}
+	נניח ש־$B = \langle e_1, \ldots, e_n \rangle_A$ ו־$C = \langle f_1, \ldots, f_m \rangle_B$ אז קל לראות ש־$C = \langle e_i f_j \mid i \le n, j \le m \rangle_A$.
+\end{proof}
+\begin{corollary}
+	תהי $A \subset B$ הרחבת חוגים.
+	\begin{enumerate}
+		\item אם $x, y \in B$ שלמים מעל $A$ אז גם $x \pm y, x y$ שלמים מעל $A$
+		\item אם $x, b_0, \ldots, b_{n - 1} \in B$ כך ש־$b_0, \ldots, b_{n - 1}$ שלמי מעל $A$ ומתקיים,
+			\[
+				x^n + b_{n - 1} x^{n - 1} + \cdots + b_0
+				= 0	
+			\]
+			אז $x$ שלם מעל $A$
+	\end{enumerate}
+\end{corollary}
+\begin{proof}
+	\textbf{1.}
+	לפי הטענה $A[x]$ סופי מעל $A$.
+	$x$ שלם מעל $A$ ולכן גם מעל $A[x]$, לכן $A[x, y] = A[x][y]$ סופי מעל $A[x]$.
+	לפי הלמה נובע ש־$A[x, y]$ סופי מעל $A$ וכן $x \pm y, x y \in A[x, y]$ ולפי התנאי השלישי לשקילות של שלמות נקבל ש־$x \pm y, x y$ שלמים.
+
+	\textbf{2.}
+	כמו בחלק הראשון נראה באינדוקציה ש־$A[b_0, \ldots, b_{n - 1}]$ סופי מעל $A$.
+	$x$ שלם מעל $A[b_0, \ldots, b_{n - 1}]$ ולכן גם $A[b_0, \ldots, b_{n - 1}, x]$ סופי מעל $A$, לפי הטענה $x$ שלם מעל $A$.
+\end{proof}
+\begin{example}
+	$\sqrt{3} + \sqrt[5]{17}$ שלם מעל $\ZZ$.
+	כל שורש של הפולינום $x^3 - \sqrt{7} x + 17$ הוא שלם מעל $\ZZ$.
+\end{example}
+תהי $A \subset B$ הרחבת חוגים.
+\begin{definition}[סגור שלם]
+	\textbf{הסגור השלם} (integral closure) של $A$ בתוך $B$ מוגדר על־ידי,
+	\[
+		O
+		= \{ x \in B \mid \text{$x$ שלם מעל $A$} \}
+	\]
+\end{definition}
+מהמסקנה נובע ש־$O$ תת־חוג של $B$.
+\begin{definition}[חוג סגור בשלמות]
+	$A$ נקרא \textbf{סגור בשלמות} (integrally closed) בתוך $B$ אם הסגור השלם של $A$ הוא $A$.
+\end{definition}
+מהמסקנה מקבלים שהסגור השלם של $A$ ב־$B$ תמיד סגור בשלמות ב־$B$.
+\begin{definition}[הרחבה שלמה]
+	הרחבה $A \subset B$ נקראת \textbf{שלמה} אם כל $x \in B$ שלם מעל $A$.
+\end{definition}
+מהמסקנה נובע שאם $A \subset B, B \subset C$ הרחבות שלמות אז גם $A \subset C$ הרחבה שלמה.
+\begin{definition}[סגור שלם אבסולוטי]
+	אם $A$ תחום ו־$K = \Frac(A)$ אז הסגור השלם (האבסולוטי) של $A$ מוגדר להיות,
+	\[
+		\{ x \in K \mid \text{$x$ שלם מעל $A$} \}
+	\]
+\end{definition}
+\begin{notation}
+	אם $A$ תחום אז נאמר שהוא סגור בשלמות אם הוא סגור בשלמות ב־$\Frac(A)$.
+\end{notation}
+\begin{example}
+	אם $A$ תחום פריקות יחידה אז הוא סור בשלמות, זאת שכן ראינו שכל $x \in \Frac(A)$ שלם מעל $A$ נמצא ב־$A$.
+\end{example}
+\begin{example}
+	$\ZZ[\sqrt{-5}]$ הוא סגור בשלמות אבל אינו תחום פריקות יחידה.
+\end{example}
+\begin{example}
+	מספר $\alpha \in \CC$ נקרא \textbf{אלגברי} אם קיים פולינום $0 \ne f \in \QQ[x]$ כך ש־$f(\alpha) = 0$, ניתן להניח בלי הגבלת הכלליות שהמקדם המוביל של $f$ הוא $1$, כלומר $\alpha$ אלגברי אם ורק אם $\alpha$ שלם מעל $\QQ$.
+	לכן $\overline{\QQ} = \{ \alpha \in \CC \mid \alpha \text{ algebraic} \} \subset \CC$ תת־חוג (הסגור השלם של $\QQ$ ב־$\CC$).
+	למעשה זהו אף שדה, יהי $\alpha \in \overline{\QQ} \setminus \{ 0 \}$, ויהי הפולינום שמאפס אותו $c_n \alpha^n + \cdots + c_0 = 0$ אז נקבל שגם,
+	\[
+		c_0 \alpha^{-n} + \cdots + c_n
+		= 0
+	\]
+	ולכן גם $\alpha^{-1} \in \overline{\QQ}$.
+\end{example}
+\begin{definition}[שלם אלגברי]
+	$\alpha \in \CC$ נקרא \textbf{שלם אלגברי} אם הוא שלם מעל $\ZZ$, כלומר מקיים משוואה $\alpha^n + c_{n - 1} \alpha^{n - 1} + \cdots + c_0 = 0$ עבור $c_i \in \ZZ$.
+\end{definition}
+$O_{\overline{\QQ}} = \{ \alpha \in \CC \mid \text{שלם אלגברי} \} \subset \overline{\QQ}$ הוא תת־חוג (הסגור השלם של $\ZZ$ ב־$\overline{\QQ}$) ומתקיים $O_{\overline{\QQ}} \cap \QQ = \ZZ$.
+
+\subsection{מימד של חוג}
+כבר הגדרנו את הרעיון של חוג ממימד 0, עתה נרחיב את ההגדרה.
+\begin{definition}[מימד של חוג]
+	יהי $A$ חוג, \textbf{המימד} של $A$ מוגדר על־ידי,
+	\[
+		\dim A
+		= \sup\{ k \in \NN \mid \exists P_0 \subsetneq P_1 \subsetneq \cdots \subsetneq P_k, \forall i, P_i \triangleleft A \text{ prime} \}
+	\]
+	אז $\dim A \in \{ -1 \} \cup \NN_0 \cup \{ \infty \}$.
+\end{definition}
+\begin{example}
+	$A$ הוא טריוויאלי אם ורק אם $\dim A = -1$.
+\end{example}
+\begin{example}
+	אם $A$ הוא שדה אז האידאל הראשוני היחיד הוא $(0)$ ולכן $\dim A = 0$.
+	באופן כללי יותר אם $A$ ארטיני אז $\dim A = 0$.
+\end{example}
+בכלל, $\dim A \ne 0$ אם ורק אם $A \ne 0$ וכל אידאל ראשוני הוא מקסימלי.
+\begin{example}
+	$\dim \ZZ = 1$, לכל ראשוני $p$ נקבל ש־$(0) \subsetneq (p)$, אין שרשרת באורך $3$.
+
+	באופן כללי יותר אם תחום ראשי שאינו שדה אז הוא הוא ממימד $1$, למשל $F[x]$ כאשר $F$ שדה, ו־$\ZZ[\sqrt{-1}]$.
+\end{example}
+בהמשך נראה שגם $\dim F[x_1, \ldots, x_n] = n$ כאשר $F$ שדה.
+המטרה שלנו כעת היא להראות שאם $A \subset B$ הרחבה שלמה אז $\dim A = \dim B$.
+\begin{remark}
+	אם $A \subset B$ הרחבת חוגים, ו־$Q \triangleleft B$ ראשוני, אז $Q \cap A = P$ הוא אידאל ראשוני ב־$A$.
+\end{remark}
+\begin{notation}
+	במקרה זה נאמר ש־$Q$ \textbf{נמצא מעל} (lies over) $P$.
+\end{notation}
+\begin{proposition}
+	תהי $A \subset B$ הרחבה שלמה, $Q_0 \subsetneq \cdots \subsetneq Q_n$ שרשרת ראשוניים ב־$B$, ונגדיר לכל $i$ את $P_i = A \cap Q_i$, אז $P_0 \subsetneq \cdots \subsetneq P_n$ שרשרת ראשוניים \textbf{שונים} ב־$A$.
+	בפרט $\dim A \ge \dim B$.
+\end{proposition}
+\begin{lemma}
+	תהי $A \subset B$ הרחבה שלמה, $J \triangleleft B$ ו־$I = J \cap A \triangleleft A$.
+	על־ידי שימוש במשפט האיזומורפיזם השני נזהה את,
+	\[
+		A / I
+		= A / (A \cap J)
+		= (A + J) / J
+		\subset B / J
+	\]
+	אז $A / I \subset B / I$ הרחבה שלמה. \\
+	באופן שקול, שלמות של הרחבה נשמרת תחת מנה.
+\end{lemma}
+\begin{proof}
+	לכל $x \in B$ נסמן $\bar{x} = x \mod J$, אם $x^n + a_{n - 1} x^{n - 1} + \cdots + a_0 = 0$ אז נקבל,
+	\[
+		\bar{x}^n + \overline{a_{n - 1} x^{n - 1}} + \cdots + \bar{a}_0
+		= \bar{x}^n + \bar{a}_{n - 1} \bar{x}^{n - 1} + \cdots + \bar{a}_0
+		= 0
+	\]
+	ולכן $\bar{x}$ שלם מעל $A / I$.
+\end{proof}
+\begin{lemma}
+	שלמות הרחבה נשמרת תחת מיקום:
+	אם $A \subset B$ הרחבה שלמה ו־$S \subset A$ כפלית, אז $S^{-1} A \subset S^{-1} B$ היא הרחבה שלמה.
+\end{lemma}
+\begin{proof}
+	יהי $\frac{x}{s} \in S^{-1} B$ עבור $x \in B, s \in S$.
+	$x^n + \cdots + a_0 = 0$ עבור $a_i \in A$ ונחלק ב־$s^n$,
+	\[
+		{(\frac{x}{s})}^n + \frac{a_{n - 1}}{s} {(\frac{x}{s})}^{n - 1} + \cdots + \frac{a_0}{s^n}
+		= 0
+	\]
+	והמקדמים הם כולם ב־$S^{-1} A$, לכן $\frac{x}{s}$ שלם מעל $S^{-1} A$.
+\end{proof}
+\begin{lemma}
+	תהי $A \subset B$ הרחבה שלמה של תחומים, אז $A$ שדה אם ורק אם $B$ שדה.
+\end{lemma}
+\begin{proof}
+	נניח ש־$A$ הוא שדה, יהי $0 \ne x \in B$ ועלינו להראות כי הוא הפיך.
+	יהי $n \in \NN$ מינימלי כך שקיימת משוואה,
+	\[
+		x^n + a_{n - 1} x^{n - 1} + \cdots + a_0
+		= 0
+	\]
+	עבור $a_i \in A$, קיימת כזאת משלמות ההרחבה.
+	אם $a_0 = 0$ נוכל לצמצם את $x$ (שהרי $B$ תחום) ולקבל משוואה קצרה יותר בסתירה, לכן $a_0 \ne 0$.
+	אז,
+	\[
+		x \cdot (a_{n - 1} x^{n - 2} + \cdots + a_2 x + a_1) \cdot (-a_0^{-1})
+		= 1
+	\]
+	וקיבלנו ש־$x$ הפיך.
+
+	בכיוון ההפוך נניח ש־$B$ שדה, ויהי $0 \ne a \in A$.
+	נסמן $x = a^{-1} \in B$ ונרצה להראות ש־$x \in A$ ולכן $a$ הפיך גם ב־$A$.
+	\[
+		x^n + a_{n - 1} x^{n - 1} + \cdots + a_0
+		= 0
+	\]
+	עבור $a_i \in A$ ונכפול ב־$x^{1 - n}$,
+	\[
+		x
+		= -(a_{n - 1} + \frac{a_{n - 2}}{x} + \cdots + \frac{a_0}{x^{n - 1}})
+		= -(a_{n - 1} + \cdots + a_0 a^{n - 1})
+		\in A
+	\]
+	וקיבלנו שאכן $a^{-1} \in A$.
+\end{proof}
+\begin{corollary}
+	אם $A \subset B$ הרחבה שלמה ו־$Q \triangleleft B$ מעל $P \triangleleft A$ אז $Q$ מקסימלי אם ורק אם $P$ מקסימלי.
+\end{corollary}
+\begin{proof}
+	$A \subset B$ הרחבה שלמה גורר ש־$B / Q$ שלם מעל $A / P$ (למה ראשונה) ואז לפי הלמה השלישית $Q$ מקסימלי אם ורק אם $B / Q$ שדה אם ורק אם $A / P$ שדה אם ורק אם $A$ מקסימלי.
+\end{proof}
+\begin{corollary}
+	אם $A \subset B$ הרחבה שלמה ו־$Q \subset Q'$ שני ראשוניים מעל $P$ אז $Q = Q'$.
+\end{corollary}
+\begin{proof}
+	נסמן $S = A \setminus P$ ו־$A_P = S^{-1} A \subset S^{-1} B$ החרבה שלמה (למה שנייה).
+	\[
+		S^{-1} Q \cap A_P
+		= S^{-1} Q \cap S^{-1} A
+		= S^{-1} (Q \cap A)
+		= P A_P
+		= S^{-1} P
+		= m_P
+	\]
+	באופן דומה $S^{-1} Q' \cap A_P = m_P$, ו־$m_P$ מקסימלי אז נקבל $S^{-1} Q \subset S^{-1} Q'$ שניהם מונחים מעל $m_P$, לפי המסקנה הראשונה.
+	לכן $S^{-1} Q = S^{-1} Q'$ כאידאלים מקסימליים, לכן $Q = Q'$, לפי ההתאמה בין אידאלים ראשוניים ב־$B$ ו־$S^{-1} B$.
+\end{proof}
+נעבור להוכיח את הטענה.
+\begin{proof}
+	אם $A \subset B$ הרחבה שלמה ו־$Q_0 \subsetneq \cdots \subsetneq Q_n$ נמצאים מעל $A_0 \subset \cdots \subset A_n$.
+	אבל לפי המסקנה האחרונה לא יתכן ש־$P_i = P_{i + 1}$.
+\end{proof}
+המטרה שלנו עתה היא להרים שרשרת ראשוניים ב־$A$ לשרשרת ראשוניים ב־$B$ בהרחבות שלמות.
+אם נראה זאת נקבל שוויון מימדים תחת הרחבות שלמות.
+\begin{theorem}[העלייה, Going Up]
+	תהי $A \subset B$ הרחבה שלמה ותהי שרשרת $Q_0 \subsetneq \cdots Q_k$, וכן תהי $P_0 \subsetneq \cdots \subsetneq P_n$ שרשרת כך ש־$Q_i$ מעל $P_i$ לכל $i \le k$, וכאשר $k \le n$.
+	אז ניתן להמשיך את השרשרת של $Q_i$ לשרשרת הנמצאת מעל $P_i$, כלומר קיימים $Q_{k + 1}, \ldots, Q_n$.
+\end{theorem}
+\begin{proof}
+	נתחיל במקרה $n = 0, k = -1$, כלומר נראה שכל ראשני $P$ של $A$ ניתן להרמה ל־$Q$ של $B$.
+	נסמן $S = A \setminus P$ וכן $A_P = S^{-1} A \subset S^{-1} B$ הרחבה שלמה (הלמה השנייה מהטענה הקודמת). \\
+	יהי $m \triangleleft S^{-1} B$ האידאל המקסימלי היחיד.
+	לפי המסקנה הראשונה מהטענה הקודמת, $m \cap A_P \triangleleft A_P$ מקסימלי, כלומר $m \cap A_P = m_P = P A_P$.
+	ניקח את $Q = \loc^{-1}(m) \triangleleft B$, וברור כי הוא ראשוני. נותר להראות ש־$Q$ נמצא מעל $P$. \\
+	$Q \cap S = \varnothing$ ולכן $P \subset Q$, אבל $S = A \setminus P$ ולכן $Q \cap A = P$ בלבד.
+
+	כעת נעבור למקרה $n = 1, k = 0$, כלומר $P \subsetneq P'$ שרשרת ב־$A$ ו־$Q$ מעל $P$, ואנו רוצים למצוא הרמה $Q'$ ל־$P'$.
+	נבחין כי אם נראה שלב זה אז נקבל באינדוקציה את הטענה הכללית. \\
+	נסמן $S = A \setminus P'$, $Q \cap S = P \cap S = \varnothing$ ולכן $(1) \ne S^{-1} Q \triangleleft S^{-1} B$ ראשוני.
+	ניקח $S^{-1} Q \subset m \triangleleft S^{-1} B$ מקסימלי וכמו קודם נגדיר את $Q' = \loc^{-1}(m) \triangleleft B$.
+	נראה כמו קודם ש־$Q'$ נמצא מעל $P'$, וכן $Q \subset Q'$ כי $S^{-1} Q \subset S^{-1} Q' = m$.
+\end{proof}
+\begin{corollary}
+	אם $A \subset B$ הרחבה שלמה אז $\dim A = \dim B$.
+\end{corollary}
+\begin{example}
+	$\dim \ZZ[\sqrt{d}] = \dim \ZZ = 1$, כאשר $d \in \ZZ$.
+\end{example}
+\begin{example}
+	$\dim O_{\overline{\QQ}} = \dim \ZZ = 1$.
+\end{example}
+\begin{theorem}[מימד חוג פולינומים מעל שדה]
+	יהי $F$ שדה, אז $\dim F[x_1, \ldots, x_n] = n$.
+\end{theorem}
+\begin{lemma}
+	אם $f \in F[x_1, \ldots, x_n] \setminus F$, אז $\dim F[x_1, \ldots, x_n] / (f) = \dim F[x_1, \ldots, x_{n - 1}]$.
+\end{lemma}
+\begin{proof}
+	תחילה נטפל במקרה,
+	\[
+		f
+		= x_n^m + f_{m - 1}(x_1, \ldots, x_{n - 1}) x_n^{m - 1} + \cdots + f_0(x_1, \ldots, x_{n - 1})
+	\]
+	$f$ מתוקן במשתנה $x_n$.
+	עבור $g \in F[x_1, \ldots, x_n]$ נסמן $\bar{g} = g \mod (f)$. \\
+	$(f) \cap F[x_1, \ldots, x_{n - 1}] = \{ 0 \}$ ולכן נוכל לזהות,
+	\[
+		A
+		: = F[x_1, \ldots, x_{n - 1}]
+		\subset F[x_1, \ldots, x_n] / (f)
+		= : B
+	\]
+	על־ידי $g \mapsto \bar{g}$.
+	$B = A[\bar{x}_n]$ ו־$\bar{x}_n$ שלם מעל $A$ ולכן $A \subset B$ הרחבה שלמה, ונקבל ש־$\dim A = \dim B$ כנדרש.
+
+	כעת עבור $f$ כללי, נבצע החלפת משתנים שתהפוך אותו למתוקן באחד המשתנים,
+	\[
+		x_1 = y_1,
+		\quad
+		x_2 = y_2 + y_1^N,
+		\quad
+		x_3 = y_3 + y_1^{N^2},
+		\quad
+		\ldots,
+		\quad
+		x_n = y_n + y_1^{N^{n - 1}}
+	\]
+	זו החלפת משתנים הפיכה ולכן זהו אוטומורפיזם של אלגברת הפולינומים.
+	נבחר $N > \deg f$ ונראה שאחרי ההחלפה $f$ הוא פולינום מתוקן ב־$y_1$.
+	אם $m = x_1^{a_1} \cdots x_n^{a_n}$ מונום שמופיע ב־$f$ אז,
+	\[
+		m
+		= y_1^{a_1} \cdots {(y_n + y_1^{N^{n - 1}})}^{a_n}
+		= y_1^{a_1 + a_2 N + \cdots + a_n N^{n - 1}} + \dots
+	\]
+	כאשר זהו המונום המוביל.
+	עבור מונומים שונים הביטויים $a_1 + \cdots + a_n N^{n - 1}$ שונים כי $0 \le a_i < N$, לכן אחד מה־$y_1^{a_1 + \cdots + a_n N^{n - 1}}$ הוא המונום המוביל במשתנה $y_1$ ולא מצומצם.
+	בהתאם זוהי רדוקציה למקרה הראשון ולכן נקבל את התוצאה הרצויה.
+\end{proof}
+נעבור להוכחת המשפט.
+\begin{proof}
+	\[
+		0
+		\subsetneq (x_1)
+		\subsetneq (x_1, x_2)
+		\subsetneq \cdots
+		\subsetneq (x_1, \ldots, x_n)
+	\]
+	שרשרת אידאלים ראשוניים באורך $n$ ולכן $\dim F[x_1, \ldots, x_n] \ge n$. \\
+	נראה ש־$\dim F[x_1, \ldots, x_n] \le n$ באינדוקציה. \\
+	בסיס האינדוקציה הוא ש־$\dim F = 0$, ולכן נעבור למהלך האינדוקציה ונניח ש־$n \ge 1$ ושהטענה מתקיימת עבור $n - 1$, ונראה את הטענה עבור $n$.
+
+	תהי $P_0 \subsetneq \cdots \subsetneq P_k$ שרשרת ראשוניים ב־$F[x_1, \ldots, x_n]$ ונניח בלי הגבלת הכלליות ש־$P_0 = (0)$.
+	יש להראות ש־$k \le n$.
+	יהי $0 \ne f \in P_i$, כעת $P_1 / (f) \subsetneq \cdots \subsetneq P_k / (f)$ שרשרת ראשוניים ב־$F[x_1, \ldots, x_n] / (f)$ באורך $k - 1$.
+	לפי הלמה, $k - 1 \le \dim F[x_1, \ldots, x_n] / (f) = \dim F[x_1, \ldots, x_{n - 1}] \le n - 1$ ולכן $k \le n$ כנדרש.
+\end{proof}
+
 \pagebreak
 \begin{multicols}{2}
 	\listoftheorems[title=הגדרות ומשפטים,ignoreall,show={theorem,definition},swapnumber,onlynamed={proposition}]
