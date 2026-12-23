@@ -3,6 +3,7 @@
 
 \DeclareMathOperator{\triv}{triv}
 \DeclareMathOperator{\std}{std}
+\DeclareMathOperator{\fix}{Fix}
 
 \begin{document}
 \maketitle
@@ -342,9 +343,65 @@
 
 \question{}
 נגדיר את הצגת התמורות המתקבלת על־ידי הפעלת $G$ על עצמה על־ידי הצמדה.
-נמצא את הפירוק של הצגה זו להצגות פריקות.
+נמצא את הפירוק של הצגה זו להצגות אי־פריקות.
 \begin{solution}
-	TODO
+	נסמן את $\rho : G \to \CC[G]$ המוגדרת על־ידי $g . h = g h g^{-1}$ ולכן אם $\chi$ הקרקטר המתאים לה אז,
+	\[
+		\chi(g)
+		= |\{ h \in G \mid g h g^{-1} = h \}|
+		= |C_G(g)|
+	\]
+	כלומר הקרקטר הוא גודל המרכז של כל איבר.
+
+	נסמן $\chi_1, \ldots, \chi_n$ ההצגות האי־פריקות של $G$, אז נקבל,
+	\[
+		m_i
+		= \langle \chi, \chi_i \rangle_G
+		= \frac{1}{|G|} \sum_{g \in G} \chi(g) \overline{\chi_i(g)}
+		= \frac{1}{|G|} \sum_{g \in G} |C_G(g)| \overline{\chi_i(g)}
+	\]
+	בפרט אם $g_1, \ldots, g_m$ איברים לא טריוויאליים מכל מחלקות הצמידות אז נקבל,
+	\[
+		m_i
+		= \frac{1}{|G|} \sum_{j = 1}^m |C_G(g_j)| \cdot |C_j| \cdot \overline{\chi_i(g_j)}
+		= \sum_{j = 1}^m \overline{\chi_i(g_j)}
+	\]
+	כאשר $g_i \in C_i$ מחלקת הצמידות המתאימה, וכאשר השתמשנו במשפט מסלול מייצב.
+	אבל מובטח לנו כי זהו מספר טבעי ולכן בפרט גם, זאת שכן זהו הריבוי של $\rho_i$ בפירוק של $\rho$,
+	\[
+		m_i
+		= \sum_{j = 1}^r \chi_i(g_j)
+	\]
+	לכן נסיק $\rho = m_1 \rho_1 \oplus \cdots \oplus \rho_m$.
 \end{solution}
+
+\question{}
+נראה שסכום כל שורה בטבלת הקרקטרים הוא ערך שלם אי־שלילי.
+\begin{proof}
+	בשאלה הקודמת מצאנו שהריבוי של $\chi_i$ בהצגת ההצמדה $\chi$ הוא,
+	\[
+		m_i
+		= \sum_{j = 1}^m \chi_i(g_j)
+	\]
+	כאשר $g_1, \ldots, g_m$ נציגים של מחלקות הצמידות, כלומר זהו בדיוק סכום השורה של $\chi_i$, וזהו מספר שלם ואי־שלילי כריבוי של $\chi$.
+\end{proof}
+
+\question{}
+יהי $n \in \NN$, ולכל $k \in \{ 0, \ldots, \lfloor \frac{n}{2} \rfloor \}$ נגדיר את ההעתקה הטבעית של $S_n$ על $\binom{[n]}{k}$ ונסמן ב־$\rho_k$ את הצגת התמורה ה־$\binom{n}{k}$־מימדית המתקבלת.
+
+\subquestion{}
+נראה ש־$\langle \chi_{\rho_k}, \chi_{\rho_j} \rangle_{S_n} = \min(j, k) + 1$.
+\begin{proof}
+	$\chi_{\rho_i}(\sigma)$ היא בדיוק מספר נקודות השבת של $\rho_i(\sigma)$, בפרט זהו מספר שלם ואי־שלילי.
+	בנוסף, נקודת שבת במקרה של $\rho_i$ הוא שאם $X \subseteq \binom{[n]}{i}$ אז $\sigma . X = \sigma(X) = \{ \sigma(x) \mid x \in X \}$,
+	% כלומר $X = \sigma . X \iff \forall x \in X,\ \sigma(x) \in X$ (כאשר השתמשנו פה בחד־חד ערכיות של תמורות)
+	באופן שקול $\chi_{\rho_i}(\sigma) = \fix_X(\sigma)$.
+
+	נבחין כי מהגדרה,
+	\[
+		\langle \chi_{\rho_k}, \chi_{\rho_j} \rangle_{S_n}
+		= \frac{1}{|S_n|} \sum_{\sigma \in S_n} \chi_{\rho_k}(\sigma) \cdot \chi_{\rho_j}(\sigma)
+	\]
+\end{proof}
 
 \end{document}
