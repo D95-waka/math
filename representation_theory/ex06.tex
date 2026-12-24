@@ -25,13 +25,13 @@
 			& (0, 0, 0) & (1, 0, 0) & (0, 1, 0) & (1, 1, 0) & (0, 0, 1) & (1, 0, 1) & (0, 1, 1) & (1, 1, 1) \\
 			\hline % chktex 44
 			\chi_1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
-			\chi_2 & 1 & -1 & 1 & 1 & -1 & -1 & 1 & -1 \\ 
-			\chi_3 & 1 & 1 & -1 & 1 & -1 & 1 & -1 & -1 \\ 
-			\chi_4 & 1 & 1 & 1 & -1 & 1 & -1 & -1 & -1 \\ 
-			\chi_5 & 1 & -1 & -1 & 1 & 1 & -1 & -1 & 1 \\ 
-			\chi_6 & 1 & -1 & 1 & -1 & -1 & 1 & -1 & 1 \\ 
-			\chi_7 & 1 & 1 & -1 & -1 & -1 & -1 & 1 & 1 \\ 
-			\chi_8 & 1 & -1 & -1 & -1 & 1 & 1 & 1 & -1
+			\chi_2 & 1 & -1 & 1 & -1 & 1 & -1 & 1 & -1 \\
+			\chi_3 & 1 & 1 & -1 & -1 & 1 & 1 & -1 & -1 \\
+			\chi_4 & 1 & 1 & 1 & 1 & -1 & -1 & -1 & -1 \\
+			\chi_5 & 1 & -1 & -1 & 1 & 1 & -1 & -1 & 1 \\
+			\chi_6 & 1 & -1 & 1 & -1 & -1 & 1 & -1 & 1 \\
+			\chi_7 & 1 & 1 & -1 & -1 & -1 & -1 & 1 & 1 \\
+			\chi_8 & 1 & -1 & -1 & 1 & -1 & 1 & 1 & -1
 		\end{array}
 	\]
 	ועל־ידי שימוש באורתוגונליות נוכל לבדוק שאלו הן אכן כל הקרקטרים.
@@ -64,8 +64,8 @@
 	וכן,
 	\[
 		\sum_{i = 1}^4 \chi_i(e) \overline{\chi_i((1\ 2\ 3))}
-		= 1 + \omega + \omega^2 + 3 \overline{\chi_i(1\ 2\ 3)}
-		\implies 3 \overline{\chi_i(1\ 2\ 3)} = 0
+		= 1 + \omega + \omega^2 + 3 \overline{\chi_4(1\ 2\ 3)}
+		\implies 3 \overline{\chi_4(1\ 2\ 3)} = 0
 		\implies \chi_4(1\ 2\ 3) = 0
 	\]
 	וכמובן מאותו שיקול נקבל שגם $\chi_4(1\ 3\ 2) = 0$.
@@ -95,7 +95,7 @@
 	\]
 	והפתרון היחיד הוא במקרה שבו המימדים הם $1, 1, 1, 1, 2, 2$.
 
-	אם $\rho : G \to \CC^\times$ אז $1 = \rho(\sigma^2) = {(\rho(\sigma))}^2$ ונסיק ש־$\rho(\sigma) \in \{ \pm 1 \}$.
+	אם $\rho : G \to \CC^\times$ אז $1 = \rho(\tau^2) = {(\rho(\tau))}^2$ ונסיק ש־$\rho(\tau) \in \{ \pm 1 \}$.
 	בנוסף,
 	\[
 		= \rho(\sigma)
@@ -110,8 +110,8 @@
 	\[
 		\rho_i(\sigma)
 		= \begin{pmatrix}
-			\cos(2 \pi \theta_i) & -\sin(2 \pi \theta_i) \\
-			\sin(2 \pi \theta_i) & \cos(2 \pi \theta_i)
+			\cos(\frac{2 \pi}{6} \theta_i) & -\sin(\frac{2 \pi}{6} \theta_i) \\
+			\sin(\frac{2 \pi}{6} \theta_i) & \cos(\frac{2 \pi}{6} \theta_i)
 		\end{pmatrix},
 		\qquad
 		\rho_i(\tau)
@@ -131,7 +131,7 @@
 			\hline % chktex 44
 			\chi_1 & 1 & 1 & 1 & 1 & 1 & 1 \\
 			\chi_2 & 1 & 1 & 1 & 1 & -1 & -1 \\
-			\chi_3 & 1 & -1 & -1 & 1 & 1 & 1 \\
+			\chi_3 & 1 & -1 & -1 & 1 & 1 & -1 \\
 			\chi_4 & 1 & -1 & -1 & 1 & -1 & 1 \\
 			\chi_5 & 2 & -2 & 1 & -1 & 0 & 0 \\
 			\chi_6 & 2 & 2 & -1 & -1 & 0 & 0
@@ -159,7 +159,7 @@
 	נבדוק אורתוגונליות השורה,
 	\[
 		\frac{1}{120} \sum_{g \in S_5} \langle \chi_4(g), \chi_4(g) \rangle
-		= 120 (1 \cdot 1^2 + 10 \cdot {(-2)}^2 + 15 \cdot 0 + 20 \cdot 1^2 + 20 \cdot 1^2 + 24 \cdot {(-1)}^2)
+		= \frac{1}{120} (1 \cdot 1^2 + 10 \cdot {(-2)}^2 + 15 \cdot 0 + 20 \cdot 1^2 + 20 \cdot 1^2 + 24 \cdot {(-1)}^2)
 		= 1
 	\]
 	ולכן זו אכן הצגה אי־פריקה.
@@ -394,14 +394,66 @@
 \begin{proof}
 	$\chi_{\rho_i}(\sigma)$ היא בדיוק מספר נקודות השבת של $\rho_i(\sigma)$, בפרט זהו מספר שלם ואי־שלילי.
 	בנוסף, נקודת שבת במקרה של $\rho_i$ הוא שאם $X \subseteq \binom{[n]}{i}$ אז $\sigma . X = \sigma(X) = \{ \sigma(x) \mid x \in X \}$,
-	% כלומר $X = \sigma . X \iff \forall x \in X,\ \sigma(x) \in X$ (כאשר השתמשנו פה בחד־חד ערכיות של תמורות)
 	באופן שקול $\chi_{\rho_i}(\sigma) = \fix_X(\sigma)$.
-
 	נבחין כי מהגדרה,
 	\[
 		\langle \chi_{\rho_k}, \chi_{\rho_j} \rangle_{S_n}
 		= \frac{1}{|S_n|} \sum_{\sigma \in S_n} \chi_{\rho_k}(\sigma) \cdot \chi_{\rho_j}(\sigma)
 	\]
+	וכן מתקיים $\chi_{\rho_k}(\sigma) \cdot \chi_{\rho_j}(\sigma) = \chi_{\rho_k \times \rho_j}(\sigma)$, כאשר $(\rho_k \times \rho_j)(\sigma)$ הוא מספר נקודות השבת של האיברים במכפלה הקרטזית.
+	אז נסיק שמספיק לבחון את מספר נקודות השבת, אבל מהלמה של ברנסייד נובע שזהו מספר המסלולים של הפעולה שמושרית על המכפלה הקרטזית.
+
+	כלומר אנו שואלים מה מספר המסלולים על $X \times Y$ עבור $X \subseteq \binom{[n]}{k}, Y \subseteq \binom{[n]}{j}$ על־ידי $S_n$.
+	נראה ש־$(X, Y), (A, B)$ באותו מסלול אם ורק אם $|X \cap Y| = |A \cap B|$.
+	מצד אחד אם $\sigma$ שולחת את $(X, Y)$ ל־$(A, B)$ אז $\sigma(X \cap Y) = \sigma(X) \cap \sigma(Y) = A \cap B$.
+	מהצד השני אם $|X \cap Y| = |A \cap B|$ אז נוכל להגדיר את $\sigma$ כך שהיא שולחת את $X \cap Y$ ל־$A \cap B$, את $X \setminus Y$ ל־$A \setminus B$, $Y \setminus X$ ל־$B \setminus A$ וכן הלאה.
+	כל קבוצה היא בגודל קבוע ולכן ניתן לבנות $\sigma$ כזו, ולכן גם נוכל להסיק שמספר המסלולים הוא בדיוק כמספר האוספים כך ש־$|X \cap Y|$ קבוע, אבל זהו בדיוק $\min(j, k) + 1$.
+\end{proof}
+
+\subquestion{}
+נסיק שלכל $k = 1, \ldots, \lfloor \frac{n}{2} \rfloor$, $\chi_{\rho_k} - \chi_{\rho_{k - 1}}$ הוא קרקטר אי־פריק של $S_n$, וכן שהם $\lfloor \frac{n}{2} \rfloor$ קרקטרים אי־פריקים.
+\begin{proof}
+	נסמן $\xi_i = \chi_i - \chi_{i - 1}$.
+	נתחיל בבדיקת המכפלה הפנימית ונשתמש בעובדה שהקרקטרים $\chi_{\rho_i}$ אי־שליליים,
+	\[
+		\langle \xi_i, \xi_i \rangle_{S_n}
+		= \langle \chi_i - \chi_{i - 1}, \chi_i - \chi_{i - 1} \rangle_{S_n}
+		= \langle \chi_i, \chi_i \rangle - 2 \langle \chi_i, \chi_{i - 1} \rangle + \langle \chi_{i - 1}, \chi_{i - 1} \rangle
+		= i + 1 - 2 (i - 1 + 1) + (i - 1) + 1
+		= 1
+	\]
+	ולכן אילו היה $\xi_i$ קרקטר אז הוא היה אי־פריק.
+
+	נסמן $\chi_1, \ldots, \chi_r$ הקרקטרים האי־פריקים של $S_n$, אז $\chi_{\rho_i} = \sum_{j = 1}^r \beta_j \chi_j, \chi_{\rho_{i - 1}} = \sum_{j = 1}^r \alpha_j \chi_j$ אז נקבל גם,
+	\[
+		\xi_i
+		= \sum_{j = 1}^r (\beta_j - \alpha_j) \chi_j
+	\]
+	ולכן נקבל שגם,
+	\[
+		1
+		= \langle \xi_i, \xi_i \rangle
+		= \sum_{j = 1}^r {(\beta_j - \alpha_j)}^2
+	\]
+	מאורתוגונליות.
+	אבל $\beta_j - \alpha_j \in \ZZ$ ולכן נסיק ש־$\alpha_j = \beta_j$ לכל $j$ מלבד איבר בודד, שם $|\beta_m - \alpha_m| = 1$, כלומר $\xi_j = \pm \chi_m$.
+	נבחין כי $\chi_m(e) = \dim \chi_m > 0$ מצד אחד, ומהצד השני $\chi_j(e) = \chi_{\rho_i}(e) - \chi_{\rho_{i - 1}}(e) = \binom{n}{i} - \binom{n}{i - 1} > 0$, ולכן נסיק ש־$\xi_j = \chi_m$.
+	קיבלנו ש־$\xi_i$ קרקטר אי־פריק לכל $i$.
+
+	מצאנו כי לכל $\xi_j$ יש התאמה לקרקטר אי־פריק, נרצה להראות שזוהי התאמה חד־חד ערכית, כלומר ש־$\xi_i \ne \xi_j$ לכל $i \ne j$, נבדוק את מכפלתם הפנימית,
+	\begin{align*}
+		\langle \xi_i, \xi_j \rangle
+		& = \langle \chi_{\rho_i} - \chi_{\rho_{i - 1}}, \chi_{\rho_j} - \chi_{\rho_{j - 1}} \rangle \\
+		& = \langle \chi_{\rho_i}, \chi_{\rho_j} \rangle - \langle \chi_{\rho_{i - 1}}, \chi_{\rho_j} \rangle
+		- \langle \chi_{\rho_i}, \chi_{\rho_{j - 1}} \rangle + \langle \chi_{\rho_{i - 1}}, \chi_{\rho_{j - 1}} \rangle \\
+		& = \min(i, j) + 1 - \min(i - 1, j) - 1 - \min(i, j - 1) - 1 + \min(i - 1, j - 1) + 1
+	\end{align*}
+	נניח בלי הגבלת הכלליות ש־$i < j$ ולכן,
+	\[
+		= i - (i - 1) - i + i - 1
+		= 0
+	\]
+	וקיבלנו אורתוגונליות, כלומר $\xi_i \ne \xi_j$ כפי שרצינו, וקיבלנו $\lfloor \frac{n}{2} \rfloor$ קרקטרים אי־פריקים שונים.
 \end{proof}
 
 \end{document}
