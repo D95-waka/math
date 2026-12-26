@@ -1,0 +1,257 @@
+\input{../article_base.tex}
+\title{פתרון מטלה 10 --- יסודות באלגברה קומוטטיבית}
+
+\DeclareMathOperator{\Nil}{Nil}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Spec}{Spec}
+
+\begin{document}
+\maketitle
+\maketitleprint[red]
+
+\question{}
+נראה כי $\ZZ[\sqrt{d}]$ אינו תחום פריקות יחידה לכל $d \equiv 1 \mod 4$ שלם שאינו ריבוע.
+\begin{proof}
+	נתחיל ונבחין כי ניתן להניח ש־$d$ הוא חסר ריבועים, זאת שכן אם $d = m^2 e$ אז $m^2 \equiv 1 \mod 4$ ולכן $e \equiv 1 \mod 4$.
+
+	בתרגול ראינו כי במקרה זה הסגור השלם של $\ZZ[\sqrt{d}]$ (ב־$\Frac(\ZZ[\sqrt{d}]) = \QQ(\sqrt{d})$) הוא $\ZZ[\frac{1 + \sqrt{d}}{2}]$. 
+	נסמן $a = \frac{1 + \sqrt{d}}{2}$ ונבחין כי $a \notin \ZZ[\sqrt{d}]$, אבל מהצד השני $a$ שלם מעל $\ZZ$ ובפרט שלם מעל $\ZZ[\sqrt{d}]$, ונסיק ש־$\ZZ[\sqrt{d}]$ לא סגור בשלמות.
+	נסיק ש־$\ZZ[\sqrt{d}]$ לא תחום פריקות יחידה כחוג לא סגור בשלמות.
+\end{proof}
+
+\question{}
+תהי $E / F$ הרחבת שדות, ולכל $S \subset E$ נגדיר,
+\[
+	F(S)
+	= \left\{ \frac{f(a_1, \ldots, a_n)}{g(a_1, \ldots, a_n)} \mid n \in \NN, a_1, \ldots, a_n \in S, f, g \in F[x_1, \ldots, x_n], g(a_1, \ldots, a_n) \ne 0 \right\}
+\]
+זהו תת־השדה המינימלי של $E$ המכיל את $F$ ואת $S$.
+אם $S = \{a_1, \ldots, a_n\}$ סופית אז נסמן $F(a_1, \ldots, a_n) = F(\{a_1, \ldots, a_n\})$.
+
+\subquestion{}
+יהי $a \in E$, נראה כי $F(a) = F[a]$ אם ורק אם $a$ אלגברי מעל $F$.
+\begin{proof}
+	אם $a = 0$ אז הטענה טריוויאלית ולכן נניח ש־$a \ne 0$.
+	ידוע כי $F[a] \subset F(a)$ ולכן למעשה אנו רוצים להראות ש־$F(a) \subset F[a]$ אם ורק אם $a$ אלגברי מעל $F$.
+
+	נניח כי $F(a) \subset F[a]$.
+	נבחין כי $\frac{1}{a} \in F(a) \subset F[a]$ ולכן $\frac{1}{a} = f(a)$ עבור $f \in F[x]$. לכן גם $1 = a f(a)$, ולכן קיבלנו ש־$a$ אלגברי עם הפולינום $x f(x) - 1$ (עד כדי חילוק באיבר המוביל).
+
+	מהצד השני אם $a$ אלגברי אז נסמן $m_a \in F[x]$ את הפולינום המינימלי של $a$, לכן $m_a$ אי־פריק ב־$F$ וכן $m_a(a) = 0$.
+	יהי $g \in F[x]$ כך ש־$g(a) \ne 0$, מספיק להראות ש־$\frac{1}{g(a)} \in F[a]$.
+	נבחין כי $g(a) \ne 0$ וכן $m_a$ אי־פריק אז $\gcd(m_a, g) = 1$ בלבד.
+	$F[x]$ תחום פריקות יחידה ולכן קיימים $p, q \in F[x]$ יחידים כך ש־$p m_a + q g = 1$, ולכן בפרט $p(a) m_a(a) + q(a) g(a) = q(a) g(a) = 1$, כלומר $\frac{1}{g(a)} = q(a) \in F[a]$ כנדרש.
+\end{proof}
+
+\subquestion{}
+יהי $a \in E$ אלגברי מעל $F$.
+נראה ש־$\dim_F F[a] = \deg m_a$.
+\begin{proof}
+	נבחין כי אם $f \in F[x]$ פולינום המעיד על אלגבריות $a$ וכן $f = x^n + \cdots + a_0$ אז $x^n = -a_{n - 1} x^{n - 1} - \cdots - a_0$ ולכן $\dim_F F[a] \le n$.
+	בפרט נקבל $\dim_F F[a] \le \deg m_a$.
+	תהי קבוצה $\{1, a, a^2, \ldots, a^n\}$ כך שהיא בלתי תלויה־לינארית, אז לא יתכן ש־$\deg m_a = n$, אחרת היינו מקבלים ש־$a^n$ מתקבל כהצבה בפולינום מינימלי, ולכן גם $\dim_F F[a] \ge \deg m_a$ בלבד.
+\end{proof}
+
+\subquestion{}
+נניח ש־$\dim_F E < \infty$ ונראה כי $E / F$ היא הרחבה אלגברית.
+\begin{proof}
+	יהי בסיס $\{e_1, \ldots, e_n\}$ של $E$ מעל $F$.
+	נבחין כי $e_i$ אלגברי לכל $i$, זאת שכן $\{e_i, e_i^2, \ldots\}$ סופית ותלויה לינארית, ולכן נוכל לקחת פולינום המאפס את $e_i$ מעל $F[x]$.
+	ראינו כי צירופים לינאריים של איברים אלגבריים הם אלגבריים, וקיבלנו שכל איבר ב־$E$ הוא צירוף של האיברים האלגבריים $e_1, \ldots, e_n$.
+\end{proof}
+
+\question{}
+יהי $F$ שדה ויהי $f \in F[x]$ אי־פריק.
+יהי $a \in \overline{F}$ שורש של $f$, כאשר $\overline{F}$ הסגור האלגברי של $F$.
+נוכיח ש־$F[a] \cong F[x] / (f)$.
+נסיק ש־$\dim F[x] = 1$.
+\begin{proof}
+	נגדיר את $\varphi : F[x] \to F[a]$ העתקת ההצבה $\varphi(g) = g(a)$, אז זהו הומומורפיזם חוגים.
+	נבחין כי $\varphi(f) = 0$ ולכן $\ker \varphi \supset (f)$.
+	נרצה להראות גם את הכיוון ההפוך, ולכן יהי $g \in \ker \varphi$, כלומר $g \in F[x]$ וגם $g(a) = 0$.
+	נוכל להניח בלי הגבלת הכלליות גם ש־$g$ אי־פריק, אחרת בהכרח אחד הפירוקים שלו מתאפס על $a$.
+	אם $f \sim g$ אז סיימנו, ולכן נניח שהם זרים (וניתן להניח שהם מתוקנים) ולכן $\gcd(f, g) = 1$, וקיימים $p, q \in F[x]$ כך ש־$f p + g q = 1$.
+	נציב $a$ ונקבל $f(a) p(a) + g(a) q(a) = 0 = 1$ בסתירה, ולכן $f \sim g$ ו־$g \in (f)$, ונובע ש־$\ker \varphi = (f)$, ממשפט האיזומורפיזם הראשון,
+	\[
+		\im \varphi
+		\cong F[x] / (f)
+	\]
+	ונשאר לבדוק ש־$F[a] = \im \varphi$, אבל זה כמובן נובע ישירות מהגדרת $F[a]$.
+
+	לבסוף נובע אם כך ש־$\dim F[x] = 1$, שכן $(0) \subset F[x]$ ראשוני, וכן $F \cong F[x] / (x)$ שדה ולכן בפרט $(0) \subset (x) \subset F[x]$ מקסימלי וראשוני, וממקסימליות אין עוד הרחבות.
+\end{proof}
+
+\question{}
+יהיו $A \subset B$ חוגים, ויהי $f : B \to B'$ הומומורפיזם חוגים.
+נראה שאם $a \in B$ שלם מעל $A$ אז $f(a)$ שלם מעל $f(A)$.
+\begin{proof}
+	נניח ש־$g \in A[x]$ מעיד על שלמות $a$.
+	מיחידות ההרחבה קיים $\tilde{f} : A[x] \to f(A)[x]$ יחיד המהווה הומומורפיזם והרחבה יחידה של $f$, ונסמן $\tilde{g} = \tilde{f}(g)$.
+	לכן $0 = g(a) = \tilde{f}(g(a)) = \tilde{g}(a)$.
+\end{proof}
+
+\question{}
+תהי $A \subset B$ הרחבת חוגים, ונניח ש־$B \setminus A$ סגורה לכפל, נראה ש־$A$ סגור בשלמות ב־$B$.
+\begin{proof}
+	עלינו להראות שהסגור השלם של $A$ ב־$B$ הוא $A$, כלומר שלכל $x \in B$, אם $x$ שלם אז $x \in A$.
+	באופן שקול עלינו להראות ש־$B \setminus A$ קבוצה בה אף איבר אינו שלם מעל $A$.
+
+	נניח בשלילה ש־$x \in B \setminus A$ שלם ונסמן,
+	\[
+		x^n + a_{n - 1} x^{n - 1} + \cdots + a_0
+		= 0
+	\]
+	מסגירות לכפל של $B \setminus A$ נסיק ש־$a_i x^i \in B \setminus A$ לכל $i$, בפרט $a_0 = -x^n - \cdots - a_1 x^1 \in B \setminus A$, זאת למרות ש־$a_0 \in A$ בסתירה.
+\end{proof}
+
+\question{}
+תהי $A \subset B$ הרחבת תחומים, ויהי $C$ הסגור השלם של $A$ ב־$B$.
+
+\subquestion{}
+יהיו $f, g \in B[x]$ פולינומים מתוקנים כך ש־$f g \in C[x]$.
+נראה ש־$f, g \in C[x]$.
+\begin{proof}
+	יהי $K$ ההשלמה של שדה השברים של $B$, אז בו מתקיים,
+	\[
+		f
+		= \prod_{i = 1}^n (x - \alpha_i),
+		\qquad
+		g
+		= \prod_{i = 1}^m (x - \beta_i)
+	\]
+	נסיק ש־$\alpha_i, \beta_j$ הם שורשים של $f g \in C[x]$ ולכן הם שלמים מעל $C$.
+	אז המקדמים של $f, g$ הם סכומים של כפולות של השורשים $\alpha_i, \beta_j$ בהתאמה, ולכן גם הם שלמים מעל $C$, ונמצאים ב־$B$, ולכן שייכים ל־$C$.
+\end{proof}
+
+\subquestion{}
+נראה ש־$C[x]$ הוא הסגור השלם של $A[x]$ ב־$B[x]$.
+\begin{proof}
+	יהי $f \in B[x]$ שלם מעל $A[x]$, לכן קיימים $a_i \in A[x]$ כך שמתקיים,
+	\[
+		f^n + a_{n - 1} f^{n - 1} + \cdots + a_0
+		= 0
+	\]
+	ניקח $m > \deg f^n, \deg a_{n - 1} f^{n - 1}, \ldots$ ונגדיר את $g = f + x^m$ ולכן נקבל שגם $f = g - x^m$ ותוך שימוש בשוויון שנובע משלמות $f$ ונסמן את הפולינום המתקבל,
+	\[
+		g^n + b_{n - 1} g^{n - 1} + \cdots + b_0
+		= 0
+	\]
+	ולכן,
+	\[
+		g (g^{n - 1} - b_{n - 1} g^{n - 2} + \cdots + b_1)
+		= g^n - b_{n - 1} g^{n - 1} + \cdots + b_1 g
+		= -b_0
+	\]
+	אבל נובע אם כך ש־$g$ מתוקן, הביטוי השני מתוקן אף הוא, וכן יש להם שורש (כי ל־$f$ יש שורש) ולכן מסעיף א' נסיק ש־$g \in C[x]$, וכמובן $x^m \in C[x]$ ונובע שגם $f \in C[x]$.
+\end{proof}
+
+\question[8]{}
+יהי $f : A \to B$ הומומורפיזם חוגים כך ש־$f(A) \subset B$ הרחבה שלמה. \\
+נגדיר את ההעתקה $f_* : \Spec(B) \to \Spec(A)$ על־ידי $f_*(Q) = f^{-1}(Q)$. \\
+נראה שלכל $D \subset \Spec(B)$ סגורה, גם $f_*(D) \subset \Spec(A)$ סגורה.
+\begin{proof}
+	יהי $I \triangleleft B$ אידאל, ונגדיר $D = V(I)$, אז $D \subset \Spec(B)$ היא קבוצה סגורה.
+	אנו רוצים להראות שגם,
+	\[
+		f_*(D)
+		= \{ f^{-1}(P) \mid I \subset P \triangleleft B \text{ prime} \}
+	\]
+	סגורה.
+
+	נגדיר את $J = f^{-1}(I)$ ונרצה להראות ש־$V(J) = f_*(D)$.
+	מצד אחד אם $P \in f_*(D)$ אז $P = f^{-1}(Q)$ עבור $Q \triangleleft B$ ראשוני, ולכן גם $P$ ראשוני, וכן $I \subset Q$ ולכן גם $f^{-1}(I) \subset f^{-1}(Q)$, כלומר $J \subset P$, ונובע ש־$f_*(D) \subset V(J)$.
+
+	נעבור להראות שגם $V(J) \subset f_*(D)$.
+	יהי אידאל $P \in V(J)$ ונרצה להראות שקיים $Q \triangleleft B$ ראשוני כך ש־$f(P) = Q$.
+	ממשפט האיזומורפיזם הראשון מתקיים,
+	\[
+		A / J
+		\cong f(A) / (I \cap f(A))
+		\subset B / I
+	\]
+	כלומר עד כדי איזומורפיזם $A / J \subset B / I$ הרחבה שלמה, וכן $P + J \triangleleft A / J$ ניתן להרחבה ממשפט העלייה למעלה לאידאל ראשוני $Q + I \triangleleft B / I$.
+	ממשפט ההתאמה קיים אידאל $I \subset Q \triangleleft B$ המתאים ל־$Q + I \triangleleft B / I$, ולכן לכל $x \in f^{-1}(Q)$ מתקיים,
+	\[
+		x \in f^{-1}(Q)
+		\iff f(x) \in Q
+		\iff f(x) + I \in Q / I
+		\iff x + I \in P / J
+		\iff x \in P
+	\]
+	כלומר $f(P) = Q$.
+\end{proof}
+
+\question{}
+יהי $A$ חוג ותהי $G \le \Aut(A)$ תת־חבורה סופית, נגדיר,
+\[
+	A^G
+	= \{ a \in A \mid \forall \sigma \in G,\ \sigma(a) = a \}
+\]
+ונבחין כי זהו תת־חוג של $A$.
+
+\subquestion{}
+נראה שהרחבת החוגים $A^G \subset A$ היא שלמה.
+\begin{proof}
+	נרצה להראות שכל $a \in A$ שלם מעל $A^G$.
+	נגדיר את הפולינום,
+	\[
+		f(x)
+		= \prod_{\sigma \in G} (x - \sigma(a))
+	\]
+	זהו פולינום מתוקן כמכפלת גורמים לינאריים, וכן $G$ סופית ולכן המכפלה סופית.
+	$f(a) = 0$ שכן $\id \in G$ ומתקבל $(a - \id(a)) = 0$ כאחד מגורמי המכפלה.
+
+	נרצה להראות ש־$f \in A^G[x]$ ובכך נסיים את ההוכחה.
+	יהי $\tau \in G$ ונסמן $\tilde{\tau} : A[x] \to A[x]$ את ההרחבה היחידה לאוטומורפיזם של $A[x]$ המתקבלת ממשפט ההרחבה היחידה.
+	אז,
+	\[
+		\tilde{\tau}(f(x))
+		= \prod_{\sigma \in G} \tilde{\tau}(x - \sigma(a))
+		= \prod_{\sigma \in G} (x - \tau(\sigma(a)))
+		= \prod_{\sigma \in G} (x - \sigma(a))
+		= f(x)
+	\]
+	כאשר השתמשנו בעובדה ש־$G = \tau \cdot G$ תמיד.
+	אבל אם $\tau$ משמר את $f$ לכל $\tau \in G$ אז בהכרח $f \in A^G[x]$ וקיבלנו ש־$a$ שלם.
+\end{proof}
+
+\subquestion{}
+יהי $A \triangleleft A^G$ אידאל ראשוני, ויהיו $Q_1, Q_2 \triangleleft A$ ראשוניים כך ש־$Q_1 \cap A^G = Q_2 \cap A^G = P$. \\
+נראה שקיים $\sigma \in G$ כך ש־$Q_2 = \sigma(Q_1)$.
+\begin{proof}
+	נובע מיידית ממסקנה מהכיתה ש־$Q_1 = Q_2$.
+\end{proof}
+
+\question{}
+תהי $A s B$ הרחבת חוגים שלמה.
+
+\subquestion{}
+נראה שאם $x \in A$ הפיך ב־$B$ אז הוא הפיך ב־$A$.
+\begin{proof}
+	יהי $y \in B$ האיבר ההופכי של $x$, אז מאלגבריות קיימים מקדמים כך שמתקיים,
+	\[
+		y^n + \cdots + c_0
+		= 0
+		\iff
+		y + c_{n - 1} + c_{n - 2} x + \cdots + c_0 x^{n - 1}
+		= 0
+		\iff
+		y
+		= -c_{n - 1} - c_{n - 2} x - \cdots - c_0 x^{n - 1}
+	\]
+	ולכן נסיק ש־$y \in A$.
+\end{proof}
+
+\subquestion{}
+נראה ש־$\Jj(A) = \Jj(B) \cap A$.
+\begin{proof}
+	נראה את ההגדרה השקולה של רדיקל ג'ייקובסון,
+	\[
+		\Jj(A)
+		= \{ a \in A \mid \forall x \in A,\ 1 - a x \in A^\times \}
+	\]
+	אבל ראינו ש־$1 - a x$ הפיך ב־$A$ אם ורק אם הוא הפיך ב־$B$ בסעיף הקודם, ולכן הטענה נובעת.
+\end{proof}
+
+\end{document}
