@@ -4747,6 +4747,130 @@ $O_{\overline{\QQ}} = \{ \alpha \in \CC \mid \text{שלם אלגברי} \} \subs
 	לפי הלמה, $k - 1 \le \dim F[x_1, \ldots, x_n] / (f) = \dim F[x_1, \ldots, x_{n - 1}] \le n - 1$ ולכן $k \le n$ כנדרש.
 \end{proof}
 
+\section{שיעור 19 --- 27.12.2026}
+\subsection{מימד של קבוצה אלגברית}
+יהי $K$ שדה סגור אלגברית ותהי $V \subset K^n$ אלגברית.
+\begin{definition}[מימד של קבוצה אלגברית]
+	המימד של $V$ מוגדר על־ידי,
+	\[
+		\dim V
+		= \sup_{m \ge -1} \{ W_0 \subsetneq \cdots W_m \mid W_i \subset V \text{ irreducible algebraic} \}
+	\]
+	ובפרט $\dim V = -1 \iff V = \varnothing$.
+\end{definition}
+\begin{proposition}
+	$\dim V = \dim K[V]$.
+\end{proposition}
+\begin{proof}
+	תתי־קבוצות אלגבריות אי־פריקות של $V$ מתאימות לאידאלים ראשוניים $I(V) \subset P \triangleleft K[\bar{x}]$ שמתאימים לאידאלים ראשוניים של $K[\bar{x}] / I(V) \cong K[V]$.
+	ההתאמה הופכת הכלה ושומרת על אורך של שרשרות.
+\end{proof}
+\begin{corollary}
+	$\dim K^n = \dim K[x_1, \ldots, x_n] = n$.
+\end{corollary}
+\begin{corollary}
+	$\dim V \le \dim K^n = n$ לכל $V \subset K^n$ אלגברית.
+\end{corollary}
+מבחינה גאומטרית, הסיבה שאנחנו מגדירים מימד בצורה הזו היא שכך כל קבוצה היא ממימד יותר גדול בשרשרת, היא חייבת להיות אי־פריקה כדי שלא נגיע למצב שאנחנו מוסיפים נקודות ובכך מגדילים את הקבוצה האלגברית בכל פעם.
+אם $K = \CC$ אז $\dim V$ הוא בדיוק המימד הטופולוגי חלקי $2$ (כי עובדים מעל $\CC$ ולא מעל $\RR$).
+\begin{definition}[היפר משטח]
+	תת־קבוצה אלגברית $V \subset K^n$ שכל רכיב אי־פריק שלה הוא ממימד $n - 1$ תיקרא היפר־משטח (hyperspace).
+\end{definition}
+\begin{proposition}
+	היפר־משטחים ב־$K^n$ הם בדיוק הקבוצות מהצורה $Z(f)$ כאשר $0 \ne f \in K[\bar{x}]$.
+\end{proposition}
+\begin{proof}
+	בכיוון הראשון נניח ש־$V = \bigcup_{i = 1}^m W_i$ עם $\dim W_i = n - 1$ ו־$W_i$ אי־פריקות.
+	$P_i = Z(W_i)$ ראשוני.
+	יהי $0 \ne h \in P$, נפרק אותו לראשוניים $h = h_1 \cdots h_2$. אחד מה־$h_i$ נמצא ב־$P_i$, נניח ש־$h_1 \in P_i$.
+	אז $W_i = Z(P_i) \subset Z(h_1)$ ולכן $n - 1 \le \dim K[\bar{x}] / h_1 = n - 1$ ולכן $W_i = Z(h_1)$ אחר ב־$Z(h_1)$ יש שרשרת יותר ארוכה של תת־קבוצות אי־פריקות.
+	$W_i = Z(h^{(i)})$ ולכן $V = \bigcup W_i = Z(h^{(1)} \cdots h^{(n)})$ כנדרש.
+
+	בכיוון ההפוך נניח ש־$V = Z(f)$ עבור $0 \ne f \in K[\bar{x}]$, אם $f \in K$ אז $V = \varnothing$ והטענה הטריוויאלית.
+	נניח ש־$f \notin K$ ונפרק אותו לראשוניים $f = h_1 \cdots h_m$, אז $W_i = Z(h_i)$ אי־פריקה, ו־$\dim W_i = \dim K[\bar{x}] / h_i = n - 1$, אז $V = \bigcup_1^m W_i$ היפר־משטח.
+\end{proof}
+
+\subsection{למת הנורמליזציה של נתר}
+יהי $F$ שדה, $A \ne 0$ אלגברה מעל $F$.
+$a \mapsto a \cdot 1_A$ הוא שיכון של $F$ ב־$A$, ולכן נחשוב על $A$ כהרחבה של $F$.
+\begin{definition}[אי־תלות אלגברית]
+	$t_1, \ldots, t_n \in A$ נקראים \textbf{בלתי־תלויים אלגברית} (algebraically independent) מעל $F$ אם לא קיים פולינום $0 \ne f \in F[x_1, \ldots, x_n]$ כך ש־$f(t_1, \ldots, t_n) = 0$.
+\end{definition}
+\begin{lemma}[הנורמליזציה]
+	תהי $A = F[a_1, \ldots, a_n]$ אלגברה נוצרת סופית מעל שדה $F$.
+	אז קיימים $t_1, \ldots, t_m \in A$ בלתי־תלויים אלגברית כך ש־$A$ הרחבה סופית של $F[t_1, \ldots, t_m]$ (כלומר $A$ מודול נוצר סופית מעל $F[t_1, \ldots, t_m]$).
+\end{lemma}
+\begin{remark}
+	$F[t_1, \ldots, t_m]$ איזומורפית לחוג הפולינומים ב־$m$ משתנים מעל $F$.
+\end{remark}
+\begin{remark}
+	$m$ נקבע ביחידות על־ידי $A$, למעשה $m = \dim F[t_1, \ldots, t_m] = \dim A$ שכן $A$ הרחבה שלמה של $F[t_1, \ldots, t_m]$.
+\end{remark}
+\begin{proof}
+	באינדוקציה על $n$.
+	אם $n = 0$ אז $A = F$ והטענה טריוויאלית (במקרה זה נגדיר $m = 0$).
+	נניח כי $n \ge 1$ והטענה נכונה עבור $n - 1$ יוצרים.
+
+	נפצל לשני מקרים, במקרה הראשון נניח ש־$a_1, \ldots, a_n$ בלתי־תלויים אלגברית, אז $A = F[a_1, \ldots, a_n]$, לכן ניקח $t_i = a_i$ וסיימנו.
+
+	במקרה השני נניח שקיים $0 \ne f \in F[x_1, \ldots, x_n] \setminus F$ כך ש־$f(a_1, \ldots, a_n) = 0$.
+	תחילה נניח ש־$f$ מתוקן במשתנה $x_1$,
+	\[
+		f
+		= x_1^k + f_{k - 1}(x_2, \ldots, x_n) x_1^{k - 1} + \cdots + f_0(x_2, \ldots, x_n)
+	\]
+	ניתן להניח זאת ללא הגבלת הכלליות אחרת נחליף את היוצרים $b_1 = a_1, b_2 = a_2 - a_1^N, \ldots, b_n = a_n - a_1^{N^{k - 1}}$ עבור $N > \deg f$.
+	מהיוצרים החדשים נקבל משוואה מתוקנת ב־$y_1$.
+	לפי הנחת האינדוקציה המופעלת על $F[x_2, \ldots, x_n]$ קיימים $t_1, \ldots, t_m \in F[a_2, \ldots, a_n]$ בלתי־תלויים אלגברית כך שההרחבה $F[t_1, \ldots, t_m] \subset F[a_2, \ldots, a_n]$ סופית.
+	$F[a_2, \ldots, a_n] \subset F[a_1, \ldots, a_n]$ סופית כי $a_1$ שלם מעל $F[a_2, \ldots, a_n]$ כי $f(a_1, \ldots, a_n) = 0$.
+	לכן $F[t_1, \ldots, t_m] \subset F[a_1, \ldots, a_n]$ סופית כנדרש.
+\end{proof}
+\begin{corollary}
+	נניח ש־$K$ אלגברה נוצרת סופית מעל שדה $F$ כך ש־$K$ שדה.
+	אז $F \subset K$ הרחבה סופית.
+\end{corollary}
+\begin{proof}
+	לפי למת הנורמליזציה קיימים $t_1, \ldots, t_m \in K$ בלתי־תלויים אלגברית כך ש־$K$ סופית מעל $F[t_1, \ldots, t_m]$ ובפרט שלמה.
+	$K$ שדה ולכן מלמה מהשיעור הקודם $F[t_1, \ldots, t_m]$ שדה, נובע ש־$m = 0$ ו־$K$ סופית מעל $F$.
+\end{proof}
+\begin{corollary}
+	אם $F$ שדה סגור אלגברית ו־$F \subset K$ הרחבת שדות שגם נוצרת־סופית כהרחבת שדות כהרחבת חוגים אז $K = F$.
+\end{corollary}
+\begin{proof}
+	לפי המסקנה הקודמת $K$ הרחבה סופית ובפרט שלמה של $F$.
+	יהי $a \in K$, אז קיים $0 \ne f \in F[x]$ מתוקן כך ש־$f(a) = 0$, אבל $F$ סגור אלגברית ולכן $f = \bigcap_{i = 1}^n (x - a_i)$, כלומר $K \subset F$.
+\end{proof}
+\begin{theorem}[האפסים של הילברט]
+	יהי $K$ שדה סגור אלגברית, ויהי $J \triangleleft K[x_1, \ldots, x_n]$, אז $I(Z(J)) = \sqrt{J}$.
+\end{theorem}
+\begin{proof}
+	ראינו כבר כי $\sqrt{J} \subset I(Z(J))$, נראה עתה את הכיוון ההפוך,
+	כלומר נראה שאם $f \notin \sqrt{J}$ אז נראה שקיימת נקודה $(a_1, \ldots, a_n) \in K^n$ כך ש־$g(a_1, \ldots, a_n) = 0$ לכל $g \in J$ אבל $f(a_1, \ldots, a_n) \ne 0$.
+
+	נבחן את $K{[\bar{x}]}_f = S^{-1} K[\bar{x}]$ עבור $S = \{1, f, f^2, \ldots\}$.
+	$S \cap J = \varnothing$ ולכן $S^{-1} J \ne (1)$, נובע שקיים $S^{-1} J \subset M \triangleleft K{[\bar{x}]}_f$ מקסימלי.
+	$K{[\bar{x}]}_f / M$ אלגברה מעל $K$ שנוצרת על־ידי $x_1 \mod M, \ldots, x_n \mod M, \frac{1}{f} \mod M$.
+	מהמסקנה האחרונה $K{[\bar{x}]}_f / M \cong K$ כאלגברות מעל $K$ ולכן נזהה את שדה המנה עם $K$ על־ידי האיזומורפיזם.
+	נסמן $a_1 = x_1 \mod M \in K, \ldots, a_n = x_n \mod M \in K$ וכן $b = \frac{1}{f} \mod M \in K$.
+	לכל $g \in J$ מתקיים $g \in S^{-1} J \subset M$ ומכאן,
+	\[
+		g(a_1, \ldots, a_n)
+		= g(x_1 \mod M, \ldots, x_n \mod M)
+		= g(x_1, \ldots, x_n) \mod M
+		= g \mod M
+		= 0
+	\]
+	וכן,
+	\[
+		b f(a_1, \ldots, a_n)
+		= (\frac{1}{f} \mod M) \cdot f(x_1 \mod M, \ldots, x_n \mod M)
+		= \frac{1}{f} \cdot f(x_1, \ldots, x_n) \mod M
+		= 1 \mod M
+		= 1
+	\]
+	ולכן $f(a_1, \ldots, a_n) \ne 0$.
+\end{proof}
+
 \pagebreak
 \begin{multicols}{2}
 	\listoftheorems[title=הגדרות ומשפטים,ignoreall,show={theorem,definition},swapnumber,onlynamed={proposition}]
