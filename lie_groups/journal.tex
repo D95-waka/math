@@ -9,31 +9,33 @@
 \pagestyle{fancy}
 \renewcommand{\headrulewidth}{0pt}
 
+\usepackage{quiver}
 \DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\Ad}{Ad}
 
 \begin{document}
 \maketitle
 \maketitleprint[teal]{}
+\fontsize{12pt}{14pt}\selectfont
 
-\section{Entry 1}
-We will discuss several definitions of a smooth manifold on the special case that the manifold $X$ is a euclidean manifold (embedded manifold), namely $X \subseteq \RR^n$ for some $n \in \NN$.
+\section{Entry 1 --- Equivalency of Definitions of Embedded Manifolds}
+We will discuss several definitions of a smooth manifold on the special case that the manifold $X$ is a submanifold of a Euclidean space (embedded manifold), namely $X \subseteq \RR^n$ for some $n \in \NN$.
 Note that $\RR^n$ is a T4 topological space of 2nd countability, therefore if $A$ is an atlas on $X$ then $(X, A)$, or for the sake of convenience $A$ alone, is a smooth manifold.
 When discussing embedded manifolds, there are several definitions, they are generally give substance to the concept of a manifold.
 
 The first definition is Guillemin \& Pollacks (GP) definition, as shown in their book ``Differential Topology''.
 \begin{definition}[GP smooth manifold]
-	Let $M \subseteq \RR^n$ be a set and $k \in \NN$.
-	We say that $M$ is a $k$-dimensional smooth manifold if that for any point $p \in M$ there is an open neighborhood $p \in U \subseteq \RR^n$ and an open set $W \subseteq \RR^k$ with function $F : U \to W$ diffeomorphism,
-	meaning that its smooth and invertible. We define the function $f = F|_{M \cap U}$ as a smooth function from open subset of the manifold $M$.
+	Let $M \subseteq \RR^n$ be a set and $k \in \NN$, $k \le n$.
+	We say that $M$ is a $k$-dimensional smooth manifold if for any point $p \in M$ there is an open neighborhood $p \in U \subseteq M$ and an open set $W \subseteq \RR^k$ with function $f : U \to W$ diffeomorphism.
 \end{definition}
 Another version which we consider is defined by its parameterizations,
 \begin{definition}[Locally smooth parameterization manifold]
-	a set $M \subseteq \RR^n$ together with a $k \in \NN$ is called a smooth manifold if for any $p \in M$ there is an open set $U \subseteq M$ (open in the sub-topology of $\RR^n$ induced by $M$),
+	a set $M \subseteq \RR^n$ together with a $k \in \NN$ is called a smooth manifold if for any $p \in M$ there is an open set $U \subseteq M$ (open in the topology of $M$ induced by $\RR^n$),
 	and an open set $W \subseteq \RR^k$ such that there exists a function $\varphi : W \to U$ smooth (in the standard sense), open, invertible and with $\rank D_x = k$ for any $x \in W$, namely a smooth local parameterization.
 \end{definition}
 While both definitions may seem different, it can be shown using the inverse function theorem that they are equivalent.
 
-Whitney embedding theorem states that any smooth manifold $(X, A)$ can be embedded in $\RR^{2 k}$ space where $k = \dim (A, X)$,
+Whitney embedding theorem states that any smooth manifold $(X, A)$ can be embedded in $\RR^{2 k}$ space where $k = \dim (X, A)$,
 giving us motivation to compare our definition of a manifold in euclidean space to the definitions stated above.
 \begin{proposition}
 	If $M \subseteq \RR^n$ is a GP $k$-dimensional smooth manifold and for any $p \in M$ let $f_p : U_p \to W_p$ be a diffeomorphism, where $U_p \subseteq M, W_p \subseteq \RR^k$ open.
@@ -44,7 +46,7 @@ giving us motivation to compare our definition of a manifold in euclidean space 
 \end{proof}
 This result together with Whitney embedding theorem lead us to the conclusion that a manifold is a smooth manifold iff its a GP manifold (up to embedding).
 
-\section{Entry 2}
+\section{Entry 2 --- Kernel of the Exponential Map}
 We will discuss the claim that $\exp : L(G) \to G$ is a local homeomorphism, and in particular the fact that $\ker \exp$ is a discrete set.
 In general, the following theorem is known about embedded manifolds,
 \begin{theorem}[Preimage theorem]
@@ -58,33 +60,55 @@ If a function is locally homeomorphism, then in particular it is locally surject
 While this is a very complex way to perceive this result, it binds the behavior of the exponential map to intersection-theory, and open the question about these two topics.
 Let us proceed to prove the claim in discussion directly.
 \begin{proposition}
-	If $G$ has a Lie group structure, and $\exp : L(M) \to M$ is the exponential function, then $\exp^{-1}(g)$ is discrete for any $g \in G$.
+	If $G$ has a connected Abelian Lie group structure, and $\exp : L(M) \to M$ is the exponential function, then $\exp^{-1}(g)$ is discrete for any $g \in G$.
 \end{proposition}
 \begin{proof}
 	If $g \notin G_e$ then $\exp^{-1}(g) = \emptyset$, then let us assume that $\exp^{-1}(g)$ is non-empty, in particular $g \in G_e$.
-	Assume for the sake of contradiction that a point $x \in \exp^{-1}(g)$ is non-discrete, namely there exist a sequence $\{ x_n \} \subseteq \exp^{-1}(g)$ with $x_n \to x$.
+	Assume for the sake of contradiction that a point $x \in \exp^{-1}(g)$ is non-discrete, namely there exists a sequence $\{ x_n \} \subseteq \exp^{-1}(g)$ such that $x_n \to x$.
 	$\exp$ is a diffeomorphism, then let $\varphi : \overset{\subseteq G}{U} \to \overset{\subseteq L(G)}{W}$ be a chart, then $h = \varphi^{-1} \circ \exp$ is a diffeomorphism,
 	but $\exp(x_n) = g$ therefore $h(x_n)$ is constant for any $n$, a contradiction.
 \end{proof}
 
-\section{Entry 3}
+\section{Entry 3 --- Closed Subgroup Theorem}
 We will bring a full and formal proof of the closed subgroup theorem, assuming that the three lemmas Adams formulate hold.
+Let us cite the lemmas:
+\begin{lemma}
+	Suppose $L(G) = T_e G$ has a norm $\lVert \cdot \rVert$, and suppose that ${\{ h_n \}}_{n = 1}^\infty \subseteq L(G) \setminus \{ 0 \}$ is a sequence of points such that,
+	\[
+		\forall n \in \NN,\ \exp h_n \in H,
+		\qquad
+		h_n \xrightarrow{n \to \infty} 0,
+		\qquad
+		\frac{1}{\lVert h_n \rVert} h_n \to v \in L(G)
+	\]
+	Then $\exp(t v) \in H$ for all $t \in \RR$.
+\end{lemma}
+\begin{lemma}
+	Let $W \subseteq L(G)$ be a set of all $t v$ for $t \in \RR$ and $v \in L(G)$ of the last lemma.
+	Then $\exp W \subseteq H$ and $W$ is a vector subspace of $L(G)$.
+\end{lemma}
+\begin{lemma}
+	$\exp W$ is a neighborhood of $e \in H$.
+\end{lemma}
 \begin{theorem}[Closed subgroup]
 	If $G$ is a lie group and $H \le G$ is a closed subgroup, then $H$ assumes a smooth manifold structure.
 \end{theorem}
 \begin{proof}
 	Denote $V$ the vector space for which the atlas maps $G$ locally.
-	By the third lemma there is a vector space $W \le V$ such that $\exp W \subseteq H$ is a neighborhood of $0$, in particular there is an open neighborhood of $e$ in $H$, denoted by $U$.
+	By the third lemma there is a vector space $W \le V$ such that $\exp W \subseteq H$ is a neighborhood of $0$.
+	In particular there is an open neighborhood of $e$ in $H$, denoted by $U$.
 	$\exp$ is a local diffeomorphism, by restricting $\exp$ to $W$ or a smaller set $\Omega$, we can assume that $\exp \Omega = U$ and $\exp |_{\Omega} : \Omega \to U$ is invertible.
 	Note that to achieve $\Omega \subseteq W, U \subseteq \exp W$ we can use the inverse map theorem.
+
 	Define $\varphi : U \to \Omega$ as the inverse of the restriction of $\exp$, we get a function of a neighborhood of $e$ in $H$.
-	For any $p \in H$, define $\varphi_p : U_p \to \Omega$. Recall that the group multiplication is smooth, therefore the preimage of an open neighborhood of $p$, small enough, for the map $x \mapsto x \cdot p$,
+	For any $p \in H$, define $\varphi_p : U_p \to \Omega$ as follows:
+	Recall that the group multiplication is smooth, therefore the preimage of an open neighborhood of $p$ small enough, for the map $x \mapsto x \cdot p$,
 	yields an open set such that $U_p = p U$ (where we assume that $U$ is already small enough without loss of generality).
 	Then $\varphi_p(x) = \varphi(p^{-1} x)$ is exactly composition of smooth maps therefore smooth, and is a chart around $p$.
 	Construct $A = \{ \varphi_p : U_p \to \Omega \mid p \in H \}$, a collection of smooth maps such that $\bigcup_{p \in H} \dom \varphi_p = H$, therefore $(H, A)$ is indeed a smooth map.
 \end{proof}
 
-\section{Entry 4}
+\section{Entry 4 --- Examples of Lie Groups}
 We will discuss examples of Lie groups.
 In class we saw that if $G$ is an Abelian Lie group, then it is isomorphic to $T^n \times \RR^k$ where $T^n$ is an $n$-torus.
 We also know that $\GL_n(\FF)$ is a Lie group for $\FF \in \{\RR, \CC, \HH\}$ and $n \in \NN$.
@@ -99,7 +123,7 @@ Lastly, it can be shown that $O(n), U(n)$ are Lie groups as closed subgroups of 
 	But this preimage is exactly $\SU(n)$, therefore by the closed subgroup theorem, it assumes the structure of a submanifold, hence has a Lie group structure.
 \end{proof}
 \begin{proposition}
-	As smooth manifolds, $\SU(3) \cong S^3$, namely there is a smooth bijective map between the manifolds defined for these structures.
+	As smooth manifolds, $\SU(3) \cong S^3$, namely there is a diffeomorphism between the manifolds defined for these structures.
 \end{proposition}
 \begin{proof}
 	We identify $S^3$ as,
@@ -123,46 +147,7 @@ Lastly, it can be shown that $O(n), U(n)$ are Lie groups as closed subgroups of 
 \end{proof}
 Geometrically, the result we achieved is that $S^3$ is an embedded Lie group, thus providing us with another example of a concrete, somewhat visualization-able.
 
-As a bonus we want to describe Hopf-fibration.
-Define Hopf map, $h : S^3(1) \to S^2(\frac{1}{2})$ by
-\[
-	h(z, w)
-	= (z \overline{w}, \frac{1}{2} ({|z|}^2 - {|w|}^2))
-\]
-We show that its image is subset of $S^2(\frac{1}{2})$ and that any $q \in S^2(\frac{1}{2})$ is a regular value of $h$.
-\begin{proof}
-	Notice that $\frac{1}{2} ({|z|}^2 - {|w|}^2) \in \RR$ and $z \overline{w} \in \CC$, then $h$ is embedded in $\RR^3$.
-	Also,
-	\[
-		{|h(z, w)|}^2
-		= z \overline{w} w \overline{z} + \frac{1}{4} {|z|}^4 - \frac{1}{2} {|zw|}^2 + \frac{1}{4} {|w|}^4
-		= \frac{1}{4} {|z|}^4 + \frac{1}{2} {|zw|}^2 + \frac{1}{4} {|w|}^4
-		= {\left(\frac{1}{2} ({|z|}^2 + {|w|}^2)\right)}^2
-		= {\left(\frac{1}{2} \cdot 1\right)}^2
-	\]
-	It follows that $\im h \subseteq S^2(\frac{1}{2})$.
-
-	As for regularity (By Guillemin \& Pollacks definition) notice that,
-	\[
-		D h |_{(z, w)}
-		= D h |_{(z_r, z_i, w_r, w_i)}
-		= \begin{pmatrix}
-			w_r & - w_i & z_r & -z_i \\
-			w_i & w_r & z_i & z_r \\
-			\frac{1}{2} z_r & \frac{1}{2} z_i & \frac{1}{2} w_r & \frac{1}{2} w_i
-		\end{pmatrix} 
-		= \begin{pmatrix}
-			\overline{w} & \overline{z} \\
-			i \overline{w} & i \overline{z} \\
-			\frac{1}{2} z & \frac{1}{2} w
-		\end{pmatrix} 
-	\]
-	then the point $(z, w)$ is regular if the map is onto, $\RR^2 \simeq \CC \simeq T_{h(z, w)}(S^2(\frac{1}{2}))$.
-	By linear independence of the matrix columns each $(z, w) \ne 0$ is a regular value, but $0 \notin S^3(1)$, therefore any $q \in S^2(\frac{1}{2})$ is regular value.
-\end{proof}
-By looking into intersection theory of embedded smooth manifolds we can deduce that $S^1 \to S^2 \xrightarrow{h} S^3$ is a fibration, in particular it assumes Lie group structure.
-
-\section{Entry 5}
+\section{Entry 5 --- Schur's Lemma}
 We will complete the second part of Schur's lemma,
 \begin{lemma}[Schur]
 	Let $G$ be a topological group.
@@ -173,11 +158,11 @@ We will complete the second part of Schur's lemma,
 	\end{enumerate}
 \end{lemma}
 \begin{proof}
-	The first part was proved during the lecture, and us achieved through the fact that $\ker f \subseteq V$ and $\im f \subseteq W$ are both sub-representations.
+	The first part was proved during the lecture, and was achieved through the fact that $\ker f \subseteq V$ and $\im f \subseteq W$ are both sub-representations.
 	Together with the fact that there are no proper non-trivial sub-representations to both $V$ and $W$, either $\ker f = \{ 0 \}$ or $\im f = \{ 0 \}$.
 
 	For the second part, let $T \in \End_{\CC G}(V)$ be some endomorphism.
-	As a linear operator over a finite dimensional vector space over $\CC$, there is some eigenvalue $\lambda \in \CC$, meaning that there is $v \in V^\times$ with $T v = \lambda v$,
+	As a linear operator over a finite dimensional vector space over $\CC$, there is some eigenvalue $\lambda \in \CC$, meaning that there is $v \in V \setminus \{ 0 \}$ with $T v = \lambda v$,
 	or equivalently $(T - \lambda I) v = 0$, where $I$ is identity map in $\End(V)$. Then $T - \lambda I$ has a non-trivial kernel, therefore by the first part of the lemma $T - \lambda I \equiv 0$.
 	Therefore $T \equiv \lambda I$. Define,
 	\[
@@ -189,7 +174,7 @@ We will complete the second part of Schur's lemma,
 	we get a homomorphism such that it is surjective (by the previous statement) and injective, therefore $\End_{\CC G}(V) \cong \CC$.
 \end{proof}
 
-\section{Entry 6}
+\section{Entry 6 --- Characters \& Traces}
 We will focus on the trace and character in light of the course.
 The book contains two equivalent definitions of the trace, the first one is common, the diagonal summation of a matrix corresponding to a given linear map over a finitely generated vector space.
 This definition can be shown to be invariant under the selection of a basis for the corresponding matrix.
@@ -228,7 +213,7 @@ Lastly, we will show some of the propositions of the trace that were discussed d
 \end{proof}
 This proof gives us a glimpse of the style of proofs of other propositions as well.
 
-\section{Entry 7}
+\section{Entry 7 --- Simultaneously Diagonalization Forms}
 During the lecture we used the next theorem,
 \begin{theorem}
 	Let $V$ be a finitely generated vector space ($\dim V = n$) and let,
@@ -255,7 +240,7 @@ During the lecture we used the next theorem,
 	Recall that if $A$ is Hermitian then $E A E^*$ is Hermitian as well, in particular $E I_n E^* = E E^*$, we want to retain $E E^* = I_n$ to keep $H$ diagonalized, thus we require $E$ to be unitary.
 	Therefore, we can change basis to diagonalize $B$ as long as the basis form unitary matrix, equivalently that $\langle v_i, v_j \rangle = \delta_{i, j}$ for all $i, j \le n$.
 
-	Let $A = {[B]}_{E_0}$, then $A$ is an invertible symmetric matrix, and let $E_1 = \{u_1, \ldots, u_n\} \subseteq \CC^n$ be a basis such that ${[A^* A]}_{E_1}$ is diagonal, using the spectral theorem again.
+	Let $A = {[B]}_{E_0}$, then $A$ is an invertible symmetric matrix, and let $E_1 = \{u_1, \ldots, u_n\} \subseteq \CC^n$ be a basis such that ${[A^* A]}_{E_1}$ is diagonal, using the spectral theorem again. \\
 	Denote ${[A^* A]}_{E_1} = \diag(\lambda_1^2, \ldots, \lambda_n^2)$ notice that $\lambda_i > 0$ (and in particular real) by the symmetry, the spectral theorem and the non-degeneracy.
 	$A^* = \overline{A^t} = \overline{A}$ then $\overline{A} A u_i = \lambda_i^2 u_i$, and by a Gram-Schmidt we can assume that in particular $A u_i = \lambda_i \overline{u_i}$. \\
 	Up to embedding $u_i$ in $V$ by $E_0$,
@@ -274,6 +259,107 @@ During the lecture we used the next theorem,
 		= \{\lambda_1, \ldots, \lambda_n\}
 	\]
 	Thus concluding the proof.
+\end{proof}
+
+\section{Entry 8 --- Examples of Lie Groups, Part 2}
+We want to describe Hopf-fibration, as the next step of entry 4.
+Define Hopf map, $h : S^3(1) \to S^2(\frac{1}{2})$ by
+\[
+       h(z, w)
+       = (z \overline{w}, \frac{1}{2} ({|z|}^2 - {|w|}^2))
+\]
+We show that its image is subset of $S^2(\frac{1}{2})$ and that any $q \in S^2(\frac{1}{2})$ is a regular value of $h$.
+\begin{proof}
+       Notice that $\frac{1}{2} ({|z|}^2 - {|w|}^2) \in \RR$ and $z \overline{w} \in \CC$, then the image of $h$ lies in $\CC \times \RR \cong \RR^3$.
+       Also,
+       \begin{align*}
+               {|h(z, w)|}^2
+			   & = z \overline{w} w \overline{z} + \frac{1}{4} {|z|}^4 - \frac{1}{2} {|zw|}^2 + \frac{1}{4} {|w|}^4 \\
+               & = \frac{1}{4} {|z|}^4 + \frac{1}{2} {|zw|}^2 + \frac{1}{4} {|w|}^4 \\
+               & = {\left(\frac{1}{2} ({|z|}^2 + {|w|}^2)\right)}^2 \\
+               & = {\left(\frac{1}{2} \cdot 1\right)}^2
+       \end{align*}
+       It follows that $\im h \subseteq S^2(\frac{1}{2})$.
+
+       As for regularity (By Guillemin \& Pollacks definition) notice that,
+       \[
+               D h |_{(z, w)}
+               = D h |_{(z_r, z_i, w_r, w_i)}
+               = \begin{pmatrix}
+                       w_r & w_i & z_r & z_i \\
+                       -w_i & w_r & z_i & -z_r \\
+                       z_r & z_i & -w_r & -w_i
+               \end{pmatrix} 
+       \]
+       then the point $(z, w)$ is regular if the map is onto, $\RR^2 \simeq \CC \simeq T_{h(z, w)}(S^2(\frac{1}{2}))$.
+       By linear independence of the matrix rows each $(z, w) \ne 0$ is a regular point, but $0 \notin S^3(1)$, therefore any $q \in S^2(\frac{1}{2})$ is regular value.
+\end{proof}
+Therefore $h$ is a proper submersion, therefore we get the Hopf fibration $S^1 \hookrightarrow S^3 \xrightarrow{h} S^2$, where $S^3$ and $S^1$ assume Lie group structure.
+
+\section{Entry 9 --- Part of Maximal Torus Conjugation Cover Theorem}
+We will briefly show a part of the proof of,
+\begin{theorem}
+	If $G$ is a connected \& compact Lie group, $T \subseteq G$ a maximal torus and $g \in G$ some point,
+	then there is $x \in G$ such that $x g x^{-1} \in T$.
+\end{theorem}
+While the proof is far too long, we will focus on one step:
+\begin{proposition}
+	If $g_0 \in G$ is a generator of $T$ and $f_0 : G / T \to G / T$ is defined as $f_0(x T) = g_0 x T$ then,
+	\[
+		\det(I - d f_0 |_{e T})
+		= \det(I - \overline{\Ad_{g_0}})
+	\]
+	where $\overline{g} = g |_{L{(T)}^\perp}$ for any $g : L(G) \to L(G)$.
+\end{proposition}
+\begin{proof}
+	Let $\pi : G \to G / T$ be the smooth projection of $G$ to the quotient manifold $G / T$.
+	Notice that $f_0(x T) = g_0 x g_0^{-1} T$ as $g_0^{-1} \in T$.
+	Define $\varphi_{g_0} : G \to G$ as the conjugation $x \mapsto g_0 x g_0^{-1}$ we get the commutative diagram,
+	\[
+		\begin{tikzcd}
+			G && G \\
+			\\
+			{G / T} && {G / T}
+			\arrow["{\varphi_{g_0}}"', from=1-1, to=1-3] % chktex 18
+			\arrow["\pi", from=1-1, to=3-1] % chktex 18
+			\arrow["\pi"', from=1-3, to=3-3] % chktex 18
+			\arrow["{f_0}", from=3-1, to=3-3] % chktex 18
+		\end{tikzcd}
+	\]
+	Which induces by the chain rule,
+	\[
+		\begin{tikzcd}
+			{L(G)} && {L(G)} \\
+			\\
+			{T_{e T} (G / T)} && {T_{e T} (G / T)}
+			\arrow["{d \varphi_{g_0} |_e}"', from=1-1, to=1-3] % chktex 18
+			\arrow["{d \pi |_e}", from=1-1, to=3-1] % chktex 18
+			\arrow["{d \pi |_e}"', from=1-3, to=3-3] % chktex 18
+			\arrow["{d f_0 |_{e T}}", from=3-1, to=3-3] % chktex 18
+		\end{tikzcd}
+	\]
+	$d \pi |_e$ splits to $L(G) \cong L(T) \oplus L{(T)}^\perp$, where it acts trivially on the first space and is injective on the latter, denote $P = \overline{d \pi} |_e$,
+	and recall that $T_{e T}(G / T) \cong L(G) / L(T) \cong L{(T)}^\perp$ (and we will assume equality for the sake of simplicity), as well $\Ad_g : = d \varphi_g |_e$
+	The result is,
+	\[
+		\begin{tikzcd}
+			{L(G) / L(T)} && {L(G) / L(T)} \\
+			\\
+			{L(G) / L(T)} && {L(G) / L(T)}
+			\arrow["{\overline{\Ad_{g_0}}}"', from=1-1, to=1-3] % chktex 18
+			\arrow["{P}", from=1-1, to=3-1] % chktex 18
+			\arrow["{P}"', from=1-3, to=3-3] % chktex 18
+			\arrow["{d f_0 |_{e T}}", from=3-1, to=3-3] % chktex 18
+		\end{tikzcd}
+	\]
+	So,
+	\[
+		\det(I - d f_0 |_{e T})
+		= \det(P P^{-1} - P \overline{\Ad_{g_0}} P^{-1})
+		= \det P \det(I - \overline{\Ad_{g_0}}) \det P^{-1}
+		= \det(I - \overline{\Ad_{g_0}})
+	\]
+	as wished.
 \end{proof}
 
 \end{document}
