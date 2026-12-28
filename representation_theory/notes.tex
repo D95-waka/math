@@ -3192,5 +3192,167 @@ $\CC[G]$ פשוטה למחצה לפי משקה, ונזכור כי מודולים
 \end{example}
 אנו נפתח את התורה לפי גישת ורשיק־אוקונקוב.
 
+\section{שיעור 20 --- 28.12.2026}
+\subsection{תורת ההצגות של חבורות התמורות בגישת ורשיק־אוקנקוב}
+הרעיון הבסיסי של התורה הוא התייחסות לחבורות הסימטריות כאל משפחה של חבורות $S_1 \subseteq S_2 \subseteq \cdots$, כאשר,
+\[
+	S_N 
+	\ge S_K
+	: = \{ \sigma \in S_N \mid \forall K + 1 \le i \le N,\ \sigma(i) = i \}
+\]
+\begin{definition}[הסתעפות]
+	אם $H \le G$ נאמר שיש ל־$H$ הסתעפות פשוטה ב־$G$ אם לכל הצגה אי־פריקה $V$ של $G$, הפירוק $\Res_H^G V$ להצגות אי־פריקות של $H$, לא מכיל ריבויים.
+\end{definition}
+אנו הולכים להוכיח של־$S_{N - 1}$ יש הסתעפות פשוטה ב־$S_N$.
+\begin{theorem}[קריטריון להסתעפות פשוטה]
+	תהיינה $H \le G$ חבורות סופיות.
+	תהי $Z \subseteq \CC[G]$ תת־האלגברה שהיא הרכז של $\CC[H]$ בתוך $\CC[G]$, כאשר הרכז מוגדר על־ידי,
+	\[
+		Z
+		= \{ f \in \CC[G] \mid \forall h \in H,\ f h = h f \}
+	\]
+	אז ל־$H$ יש הסתעפות פשוטה ב־$G$ אם ורק אם $Z$ קומוטטיבית.
+\end{theorem}
+ניזכר שראינו שעבור $F$־אלגברה סוף־מימדית, אם $S_1, \ldots, S_r$ הם $A$־מודולים פשוטים ולא איזומורפיים בזוגות, אז,
+\[
+	\End_A(n \cdot S_1)
+	= M_n(\End_A(S_1)),
+	\qquad
+	\End(n_1 S_1 \oplus \cdots \oplus n_r S_r)
+	= M_{n_1}(\End(S_1)) \oplus \cdots \oplus M_{n_r}(\End(S_r))
+\]
+אם $F = \CC$ אז $\End_A(S_i) \cong \CC$ ולכן $\End_A(n_1 S_1 \oplus \cdots \oplus n_r S_r)$ קומוטטיבי אם ורק אם $n_1 = n_2 = \cdots = n_r = 1$.
+נעבור להוכחה.
+\begin{proof}
+	לפי ודרבורן, אם $\rho_1, \ldots, \rho_r$ ההצגות של $G$, ממימדים $n_1, \ldots, n_r$ בהתאמה, אז,
+	\[
+		\CC[G]
+		\cong M_{n_1}(\CC) \oplus \cdots \oplus M_{n_r}(\CC),
+		\qquad
+		g \mapsto (\rho_1(g), \ldots, \rho_r(g))
+	\]
+	נסמן ב־$Z_i$ את הרכז של $\rho_i(H)$ בתוך $M_{n_i}(\CC)$, ואז $Z = Z_1 \oplus \cdots \oplus Z_r$.
+
+	$Z$ קומוטטיבי אם ורק אם $Z_i$ קומוטטיבי לכל $i$.
+	נבדוק מתי $Z_i$ קומוטטיבי.
+	נניח ש־$\Res_H^G \rho_i = n_1 \psi_1 \oplus \cdots \oplus n_k \psi_r$ כאשר $\psi_1, \ldots, \psi_r$ הן הצגות אי־פריקות של $H$.
+	$Z_i$ הוא בדיוק $\End_{\CC[H]}(n_1 \psi_1 \oplus \cdots \oplus n_r \psi_r) = \End_{\CC[H]}(\rho_i)$ וכן,
+	\[
+		\End_{\CC[H]}(\rho_i)
+		= \{ M \in M_{n_i}(\CC) \mid \forall h \in H,\ M \rho_i(h) = \rho_i(h) M \}
+	\]
+	ולפי התזכורת $Z_i$ קומוטטיבי אם ורק אם $n_1 = \cdots = n_r = 1$, כלומר אם ורק אם $\Res_H^G \rho_i$ חסר ריבוי.
+\end{proof}
+\begin{notation}
+	נסמן את $Z_N$ להיות המרכז של $\CC[S_N]$, כלומר קבוצת האיברים $\sum \alpha_g g$ כך שאם $h \sim g$ (צמודים) אז $\alpha_g = \alpha_h$.
+\end{notation}
+\begin{notation}
+	$Z(N, K)$ יהיה הרכז של $S_N$ ב־$\CC[S_{N + K}]$.
+\end{notation}
+\begin{theorem}
+	ל־$S_{N - 1}$ יש הסתעפות בתוך $S_N$.
+\end{theorem}
+\begin{proof}
+	מהקריטריון נובע שצריך להוכיח ש־$Z(N - 1, 1)$ קומוטטיבי.
+	\[
+		Z(N - 1, 1)
+		= \left\{ \sum_{\sigma \in S_N} \alpha_{\sigma} \sigma \mid \forall \pi \in S_{N - 1},\ \pi(\sum \alpha_{\sigma} \sigma) \pi^{-1} = \sum \alpha_{\sigma} \sigma \right\}
+	\]
+	יש פעולה של $S_{N - 1}$ על $S_N$ על־ידי הצמדה.
+	נסמן $O(\sigma)$ את המסלול של $\sigma$ בפעולה $\sum \alpha_{\sigma} \sigma \in Z(N - 1, 1)$ אם ורק אם $\sigma_1, \sigma_2$ באותו מסלול יש אותו מקדם.
+	לכל $\sigma \in S_N$, $\sigma^{-1} \in O(\sigma)$ יש פירוק לאותו מספר של מחזורים מאותו גודל.
+	נסמן לכל $\sigma \in S_N$ את $C_{\alpha} = \sum_{y \in O(\sigma)} y$, זהו בסיס ל־$Z(N - 1, 1)$, אז נגדיר העתקה לינארית $\tau : \CC[S_N] \to \CC[S_N]$ על־ידי,
+	\[
+		\sum \alpha_g g
+		\mapsto \sum \alpha_g g^{-1}
+	\]
+	זהו באיזשהו מובן אנטי־אוטומורפיזם, כלומר $\tau(a b) = \tau(a) \tau(b)$ אבל $\tau(C_{\sigma}) = C_{\sigma}$.
+	לכן לכל $x, y \in Z(N - 1, 1)$ מתקיים,
+	\[
+		x \cdot y
+		= \tau(x \cdot y)
+		= \tau(x) \tau(y)
+		= y \cdot x
+	\]
+	שכן $x y \in Z(N - 1, 1)$.
+\end{proof}
+
+\subsection{בסיס גלפנד־צייטלין}
+קיים לכל שרשרת חבורות,
+\[
+	\{ 1 \}
+	= G_1
+	\subseteq G_2
+	\subseteq \cdots
+\]
+עם הסתעפות פשוטה.
+נסמן $\hat{G}_N$ כקבוצת מחלקות האיזומורפיזמים של ההצגות האי־פריקות של $G_N$. \textbf{גרף ההסתעפות} של המשפחה ${\{ G_N \}}_N$ גרף שכבות.
+הקודקודים בשכבה ה־$N$ הם איברי $\hat{G}_N$, והקשתות מתאימות ל־$\Res_{G_{N - 1}}^{G_N} \rho$.
+באינדוקציה לכל הצגה אי־פריקה $(V_{\rho}, \rho) \in \hat{G}_N$ של $G_N$ יש פירוק קנוני כסכום ישר של תתי־מרחבים וקטוריים חד־מימדיים,
+\[
+	V_{\rho}
+	= \bigoplus_{T = \lambda \nearrow \lambda_2 \nearrow \ldots \nearrow \lambda_n = \rho} V_T
+\]
+כאשר $\lambda_i \nearrow \lambda_{i + 1}$ פירושו ש־$\lambda_i$ מופיע בפירוק של $\Res_{G_i}^{G_{i + 1}} \lambda_{i + 1}$ להצגות אי־פריקות של $G_i$.
+על־ידי בחירת וקטור שונה מאפס (לעתים נרצה וקטור יחידה) $v_T \in V_T$, נקבל בסיס ל־$V_{\rho}$, בסיס זה נקרא בסיס GZ (גלפנד־צייטלין).
+
+נכתוב בסיס לינארי ל־$Z(N - 1, 1)$ באופן מפורש:
+$\sigma_1, \sigma_2 \in S_N$ באותו מסלול אם ורק אם יש להם אותו מבנה מחזורים, ו־$N$ נמצא בשתיהן במחזור באותו אורך.
+לכל $\mu \vdash N$ נסמן $C_{\mu, K}$ כאשר $K \in \{1, \ldots, N\}$ כסכום התמורות ב־$S_N$ עם מבנה מעגלים $\mu$ ו־$N$ במחזור באורך $K$ (בפרט $K$ צריך להיות איבר ב־$\mu$).
+אז ${\{ C_{\mu, K} \}}_{\mu \vdash N, K \in \mu}$ בסיס ל־$Z(N - 1, 1)$.
+
+אם לדוגמה $\mu = (2, 1, \ldots, 1) = (1^{N - 2}, 2^1)$ אז $K \in \{1, 2\}$ וכן,
+\[
+	C_{\mu, 1}
+	= (1\ 2) + (1\ 3) + \cdots + (N - 2\ N - 1),
+	\qquad
+	C_{\mu, 2} = (1\ N) + (2\ N) + \cdots + (N - 1\ N)
+\]
+\begin{notation}
+	איברי YJN (Young-Jucys-Murphy) הם $x_i = (1\ i) + (2\ i) + \cdots + (i - 1\ i)$.
+\end{notation}
+\begin{notation}
+	עבור $i = 2, \ldots, N$ נסמן $Y_i = C_{(1^{N - i}, i), 1}$, כלומר סכום המעגלים באורך $i$ שלא מכילים את $N$.
+	נסמן גם $Y_i' = C_{(1^{N - i}, i), i}$, סכום המעגלים באורך $i$ שכן מכילים את $N$.
+\end{notation}
+\begin{lemma}
+	לכל $\mu, K$ עם $K \in \mu$, אם $|\supp(\mu)| = r$ אז $C_{\mu, K} \in \langle Y_2, Y_3, \ldots, Y_r, Y_2', \ldots, Y_r' \rangle$.
+\end{lemma}
+מכאן נסיק ש־$Y_i$ ו־$Y_i'$ מספיקים ליצירת $Z(N - 1, 1)$ כתת־אלגברה.
+\begin{proof}
+	באינדוקציה על $r$.
+	אם $r = 0$ אז $C_{\mu, 1} = e$ והטענה ברורה.
+	עבור $r \ge 1$ נסמן את החלקים ב־$\mu$ בגודל לפחות $2$ ב־$\mu_1, \ldots, \mu_l$ ונחלק למקרים.
+
+	במקרה הראשון נניח ש־$k = 1$ אז,
+	\[
+		\overset{\in \langle Y_2, \ldots, Y_N' \rangle}{Y_{\mu_1} \cdot Y_{\mu_2} \cdots Y_{\mu_l}}
+		= \alpha_{\mu, 1} \cdot C_{\mu, 1} + \overset{\in \langle Y_2, \ldots, Y_N' \rangle \text{ מאינדוקציה}}{\sum_{\nu \vdash N} \alpha_{\nu, 1} C_{\nu, 1}}
+	\]
+	כאשר החלק הראשון בסכום הוא אם המעגלים המוכפלים הם זרים, והחלק השני הוא אם המעגלים המוכפלים לא זרים.
+	נובע ש־$C_{\mu, 1} \in \langle Y_2, \ldots, Y_N' \rangle$.
+
+	במקרה השני נניח ש־$k \ge 2$ ונניח בלי הגבלת הכלליות $K = \mu_1$, אז,
+	\[
+		Y_{\mu_1}' Y_{\mu_2} \cdots Y_{\mu_l}
+		= \overset{\ne 0}{\alpha_{\mu, K}} C_{\mu, K} + \sum_{\nu \vdash N} \alpha_{\nu, j} C_{\nu, j}
+	\]
+	ושוב נקבל $C_{\mu, K} \in \langle Y_2, \ldots, Y_N' \rangle$.
+\end{proof}
+\begin{corollary}
+	$Z(N - 1, 1) = \langle Y_2, \ldots, Y_N, Y_2', \ldots, Y_N' \rangle$.
+\end{corollary}
+\begin{corollary}
+	$Z_{N - 1} = \langle Y_2, \ldots, Y_{N - 1} \rangle$ המרכז של $\CC[S_{N - 1}]$.
+\end{corollary}
+כאשר ההוכחה זהה אבל כאשר מופיע רק החלק הראשון של הפיצול למקרים.
+\begin{proposition}
+	$Z(N - 1, 1) = \langle Z_{N - 1}, x_N \rangle$, כלומר $Z(N - 1, 1)$ נוצר כתת־אלגברה של $\CC[S_N]$ מתוך האיברים ב־$Z_{N - 1}$ יחד עם $X_N$.
+\end{proposition}
+\begin{proof}
+	$Z(N - 1, 1) \supseteq Z_{N - 1}$ וכן $Z(N - 1, 1) \ni x_N = Y_2'$ גורר ש־$\langle Z_{N - 1}, x_N \rangle \subseteq Z(N - 1, 1)$.
+	לפי המסקנה הראשונה מספיק להראות ש־$Y_2, \ldots, Y_N' \in \langle Z_{N - 1}, x_N \rangle$ ו־$Y_2, \ldots, Y_N \in Z_{N - 1}$.
+\end{proof}
+
 \listoftheorems[title=הגדרות ומשפטים,ignoreall,show={theorem,definition},swapnumber,onlynamed={proposition}]
 \end{document}
