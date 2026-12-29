@@ -3309,7 +3309,7 @@ $\sigma_1, \sigma_2 \in S_N$ באותו מסלול אם ורק אם יש להם 
 	C_{\mu, 2} = (1\ N) + (2\ N) + \cdots + (N - 1\ N)
 \]
 \begin{notation}
-	איברי YJN (Young-Jucys-Murphy) הם $x_i = (1\ i) + (2\ i) + \cdots + (i - 1\ i)$.
+	איברי YJN (כקיצור של Young-Jucys-Murphy) הם $x_i = (1\ i) + (2\ i) + \cdots + (i - 1\ i)$.
 \end{notation}
 \begin{notation}
 	עבור $i = 2, \ldots, N$ נסמן $Y_i = C_{(1^{N - i}, i), 1}$, כלומר סכום המעגלים באורך $i$ שלא מכילים את $N$.
@@ -3346,12 +3346,66 @@ $\sigma_1, \sigma_2 \in S_N$ באותו מסלול אם ורק אם יש להם 
 	$Z_{N - 1} = \langle Y_2, \ldots, Y_{N - 1} \rangle$ המרכז של $\CC[S_{N - 1}]$.
 \end{corollary}
 כאשר ההוכחה זהה אבל כאשר מופיע רק החלק הראשון של הפיצול למקרים.
+
+\section{שיעור 21 --- 29.12.2026}
+\subsection{בסיס GZ --- המשך}
+המטרה שלנו היא להשתמש בבסיס GZ כדי לתאר את $\CC[S_N] \cong M_{n_1}(\CC) \oplus \cdots \oplus M_{n_r}(\CC)$.
+וקטורי הבסיס הם וקטורים עצמיים של כל המטריצות האלכסוניות המתקבלות בתצוגה זו.
+$GZ_N \le \CC[S_N]$ היא תת־אלגברה, ''אלגברת גלפנד־צייטלין'', והיא האלגברה של המטריצות האלכסוניות הללו.
+נראה כי $x_1, \ldots, x_N \in GZ_N$ ואף ש־$GZ_N = \langle x_1, \ldots, x_N \rangle$.
+לכל וקטור בבסיס $GZ$, $v$, נתאים $N$ מספרים שהם הערכים העצמיים שלו המתאימים ל־$x_1, \ldots, x_N$.
+
 \begin{proposition}
 	$Z(N - 1, 1) = \langle Z_{N - 1}, x_N \rangle$, כלומר $Z(N - 1, 1)$ נוצר כתת־אלגברה של $\CC[S_N]$ מתוך האיברים ב־$Z_{N - 1}$ יחד עם $X_N$.
 \end{proposition}
 \begin{proof}
 	$Z(N - 1, 1) \supseteq Z_{N - 1}$ וכן $Z(N - 1, 1) \ni x_N = Y_2'$ גורר ש־$\langle Z_{N - 1}, x_N \rangle \subseteq Z(N - 1, 1)$.
-	לפי המסקנה הראשונה מספיק להראות ש־$Y_2, \ldots, Y_N' \in \langle Z_{N - 1}, x_N \rangle$ ו־$Y_2, \ldots, Y_N \in Z_{N - 1}$.
+	לפי המסקנה הראשונה מספיק להראות ש־$Y_i Y_i' \in \langle Z_{N - 1}, x_N \rangle$.
+	$Y_2, \ldots, Y_{N - 1} \in Z_{N - 1}$ שכן $Y_i$ הוא סכום של מחלקות צמידות ב־$S_{N - 1}$.
+	נוכיח באינדוקציה עבור $Y_2', \ldots, Y_N'$.
+
+	בסיס:
+	$X_N = T_2' \in \langle Z_{N - 1}, X_N \rangle$.
+	
+	צעד:
+	נניח כי $Y_2', \ldots, T_k' \in \langle Z_{N - 1}, X_N \rangle$ ונוכיח עבור $Y_{K + 1}'$.
+	מתקיים,
+	\begin{align*}
+		\langle Z_{N - 1}, Y_N \rangle
+		\ni Y_K' \cdot X_N
+		& = \left(\sum_{\substack{1 \le i_1, \ldots, i_{K - 1} \le N - 1 \\ \text{שונים}}} (i_1\ i_2\ \ldots\ i_{K - 1}\ N)\right) \cdot \left(\sum_{j = 1}^{N - 1} (j\ N)\right) \\
+		& = \sum_{\substack{1 \le j, i_1, \ldots, i_{K - 1} \le N - 1 \\ j \notin \{ i_1, \ldots, i_{K - 1} \}, \text{שונים}}} (j\ i_1\ i_2\ \ldots\ i_{K - 1}\ N)
+		+ \sum_{\substack{1 \le i_1, \ldots, i_{K - 1} \le N - 1 \\ j \in \{i_1, \ldots, i_{K - 1}\}, j = i_t}} (i_1\ \cdots\ i_t) (i_{t + 1}\ \cdots\ i_{K - 1}\ N)
+	\end{align*}
+	ואלו איברים עם תומך בגודל עד $K$, ולפי הלמה שייכים ל־$\langle Y_2, \ldots, Y_K' \rangle$ ומאינדוקציה $\le \langle Z_{N + 1}, X_N \rangle$.
+\end{proof}
+\begin{theorem}
+	$GZ_N = \langle Z_1, \ldots, Z_N \rangle$.
+\end{theorem}
+\begin{remark}
+	המשפט הזה תקף לכל משפחת חבורות עם הסתעפות פשוטה.
+\end{remark}
+\begin{proof}
+	$GZ_N$ היא תת־אלגברה קומוטטיבית של $\CC[S_N]$, בנוסף זו תת־אלגברה קומוטטיבית מקסימלי (תרגיל).
+	לכל הצגה אי־פריקה $\lambda_i \in \hat{S}_i$ נסמן ב־$P_{\lambda_i} \in \CC[S_i] \le \CC[S_N]$ את ההטלה על ההצגה האי־פריקה $\lambda_i$.
+	נקבל ש־$\lambda_1 \nearrow \lambda_2 \nearrow \ldots \nearrow \lambda_N$.
+	בנוסף,
+	\[
+		P_{\lambda_i}
+		= (0, \ldots, 0, I, 0, \ldots, 0)
+	\]
+	כאשר $I$ מופיע בדיוק במקום המתאים להצגה $\lambda_i$. \\
+	נחזור ל־$\CC[S_N]$ בבסיס GZ, אז,
+	\[
+		P_{\lambda_i}
+		\leftrightarrow (\diag(1, 0, \ldots, 0), \diag(0, 1, 0, \ldots, 0), \ldots, \diag(0, \ldots, 0, 1))
+	\]
+	בבסיס זה $P_{\lambda_i}$ היא חיבור מטריצות אלכסוניות עם $0$ ו־$1$.
+	יש $1$ בדיוק עבור וקטורי בסיס GZ שבהן $\lambda_i$ מופיע במסלול.
+	לכל $\lambda_i \in \hat{S}_i$ מתקיים $P_{\lambda_i} \in Z_i$ ולכן $P_{\lambda_i} \in \langle Z_1, \ldots, Z_N \rangle$.
+	לכל איבר בסיס GZ $V_T$ עבור $T = \lambda_1 \nearrow \ldots \nearrow \lambda_N$ המכפלה $P_{\lambda_1} \cdots P_{\lambda_N} = (\diag(0), \ldots, \diag(0), \delta_{j, j}, \diag(0), \ldots)$
+	כאשר $j$ מתאים ל־$V_T$.
+	לכן $\langle Z_1, \ldots, Z_N \rangle$ מכיל את איברי הבסיס הסטנדרטי של $GZ_N$.
 \end{proof}
 
 \listoftheorems[title=הגדרות ומשפטים,ignoreall,show={theorem,definition},swapnumber,onlynamed={proposition}]
