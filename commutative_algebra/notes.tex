@@ -19,6 +19,7 @@
 \DeclareMathOperator\cont{cont}
 \DeclareMathOperator\Spec{Spec}
 \DeclareMathOperator\adj{adj}
+\DeclareMathOperator\val{val}
 
 \begin{document}
 \maketitle
@@ -4869,6 +4870,355 @@ $a \mapsto a \cdot 1_A$ הוא שיכון של $F$ ב־$A$, ולכן נחשוב 
 		= 1
 	\]
 	ולכן $f(a_1, \ldots, a_n) \ne 0$.
+\end{proof}
+
+\section{שיעור 20 --- 29.12.2026}
+\subsection{חוגי הערכה}
+באנגלית valuation rings.
+\begin{definition}[חבורה אבלית סדורה]
+	קבוצה סדורה $(G, \le)$ כך ש־$G$ חבורה אבלית ו־$\le$ יחס סדר מלא תיקרא \textbf{חבורה אבלית סדורה} (ordered Abelian group) אם מתקיים,
+	\[
+		a \le b
+		\implies
+		a + c \le b + c
+	\]
+	לכל $a, b, c \in G$.
+\end{definition}
+\begin{example}
+	הבאות הן חבורות אבליות סדורות:
+	\begin{enumerate}
+		\item $(\RR, +, \le)$
+		\item $(\ZZ, +, \le)$
+		\item אם $(G, \le)$ חבורה אבלית סדורה ו־$H < G$ תת־חבורה, אז גם $(H, \le |_{H \times H})$
+		\item אם $G = \ZZ \times \ZZ$ והסדר מוגדר על־ידי,
+			\[
+				(a, b) \le (c, d)
+				\iff a < c \lor (a = c \land b \le d)
+			\]
+			כלומר הסדר הלקסיקוגרפי
+	\end{enumerate}
+\end{example}
+באופן כללי אם $(G, \le)$ חבורה אבלית סדורה, אז נוכל להמשיך את $\le, +$ ל־$G \cup \{ \infty \}$ על־ידי $\infty + a = \infty$ לכל $a \le \infty$.
+\begin{definition}[הערכה]
+	יהי $K$ שדה ותהי $(G, \le)$ חבורה אבלית סדורה.
+	\textbf{הערכה} על $K$ עם ערכים ב־$G$ היא פונקציה,
+	\[
+		v : K \to G \cup \{ \infty \}
+	\]
+	המקיימת:
+	\begin{enumerate}
+		\item $v(a) = \infty \iff a = 0$
+		\item $v(a b) = v(a) + v(b)$
+		\item $v(a + b) \ge \min\{ v(a), v(b) \}$
+	\end{enumerate}
+\end{definition}
+\begin{remark}
+	משתי התכונות האחרונות נובע ש־$V : K^\times \to G$ הומומורפיזם.
+\end{remark}
+\begin{example}
+	הבאות הן הערכות:
+	\begin{enumerate}
+		\item הערכה טריוויאלית:
+			\[
+				v(a)
+				= \begin{cases}
+					\infty & a = 0 \\
+					0 & a \ne 0
+				\end{cases}
+			\]
+		\item אם $K = \QQ$ אז לכל $r \in \QQ^\times$ נפרק,
+			\[
+				r
+				= \prod_{p \text{ prime}} p^{v_p(r)}
+			\]
+			ואז $v_p : \QQ \to \ZZ \cup \{ \infty \}$ היא הערכה (וכן $v_p(0) = \infty$).
+			נבדוק את התכונה השלישית, יהיו $a, b \ne 0$ ונכתוב $a = \frac{m}{n}, b = \frac{k}{n}$ כאשר $m, n, k, n$ אז,
+			\begin{multline*}
+				v_p(a + b)
+				= v_p(\frac{m + k}{n})
+				= v_p(m + k) - v_p(n) \ge \min\{ v_p(m), v_p(k) \} - v_p(n) \\
+				= \min\{ v_p(m) - v_p(n), v_p(k) - v_p(n) \}
+				= \min\{ v_p(\frac{m}{n}), v_p(\frac{k}{n}) \}
+			\end{multline*}
+		\item אם $A$ תחום פריקות יחידה ו־$K = \Frac(A)$, $p$ ראשוני ב־$A$, אז $v_p : K \to \ZZ \cup \{ \infty \}$
+		\item יהי $F$ שדה, $K = F(x)$. עבור $f, g \in F[x] \setminus \{ 0 \}$ אז הפונקציה,
+			\[
+				v_{\infty}(\frac{f}{g})
+				= \deg g - \deg f
+			\]
+			ו־$v_\infty(0) = \infty$.
+			זהו למעשה מקרה פרטי של הדוגמה הקודמת כאשר $A = F[\frac{1}{x}]$ ו־$v_\infty = v_{\frac{1}{x}}$
+	\end{enumerate}
+\end{example}
+\begin{proposition}
+	יהי $K$ שדה ותהי $v : K \to G \cup \{ \infty \}$ הערכה.
+	אז,
+	\[
+		A = \{ a \in K \mid v(a) \ge 0 \} \subset K,
+		\qquad
+		A^\times = \{ a \in K \mid v(a) = 0 \} \subset K
+	\]
+	תת־חוגים, וכן,
+	\[
+		m
+		= A \setminus A^\times
+		= \{ a \in K \mid v(a) > 0 \}
+		\triangleleft A
+	\]
+	אידאל, כלומר $(A, m)$ מקומי. \\
+	כמו־כן $\Frac(A) = K$
+\end{proposition}
+\begin{proof}
+	$v(1) = 0$ וכן אם $a, b \ge 0$ אז,
+	\[
+		v(a b)
+		= v(a) v(b)
+		\ge 0
+	\]
+	וכן,
+	\[
+		v(a + b)
+		\ge \min\{ v(a), v(b) \}
+		\ge 0
+	\]
+	ולכן $A$ תת־חוג.
+	$a \in A^\times$ אם ורק אם $a, a^{-1} \in A$ אם ורק אם $v(a) \ge 0$ ובמקרה זה $v(a) = v(a^{-1}) \ge 0$, אם ורק אם $v(a) = 0$.
+	$m$ אידאל כי אם $v(a), v(b) > 0$ אז $v(a + b) \ge \min\{ v(a), v(b) \} > 0$ ואם $v(c) \ge 0$ אז גם $v(a c) = v(a) + v(c) > 0$, ו־$a c \in m$, לכן $m \triangleleft A$.
+
+	לבסוף עבור $\Frac(A) = K$, נבחין שאם $a \in K \setminus A$ אז $v(a) < 0$ ולכן $v(a^{-1}) > 0$ ונובע ש־$a^{-1} \in A$, כלומר $a = \frac{1}{a^{-1}} \in \Frac(A)$.
+\end{proof}
+\begin{remark}
+	$0 = v(1) = 2 v(-1)$ ומכאן ש־$G$ סדורה. מתקיים $v(-1) = 0$ ולכן,
+	\[
+		v(a)
+		= v(-a),
+		\qquad
+		v(a - b) \ge \min\{ v(a), v(b) \}
+	\]
+\end{remark}
+\begin{definition}[חוג הערכה]
+	יהי $K$ שדה, תת־חוג $A \subset K$ נקרא \textbf{חוג הערכה} (valuation ring) אם קיימת חבורה אבלית סדורה $G$ והערכה $v : K \to G \cup \{ \infty \}$ כך שמתקיים,
+	\[
+		A
+		= O_v
+		= \{ a \in K \mid v(a) \ge 0 \}
+	\]
+	חוג $A$ נקרא \textbf{חוג הערכה} אם הוא חוג הערכה של $\Frac(A)$.
+\end{definition}
+\begin{example}
+	אם $K = \QQ$ ו־$p$ ראשוני אז,
+	\[
+		\ZZ_{(p)}
+		= \left\{ \frac{m}{n} \mid m \in \ZZ, n \in \NN, p \nmid n \right\}
+	\]
+	הוא חוג הערכה.
+	באופן דומה לכל $A$ תחום פריקות יחידה ו־$p \in A$ ראשוני החוג $A_{(p)}$ הוא חוג הערכה.
+\end{example}
+\begin{example}
+	אם $F$ שדה ו־$K = F(x, y) = \Frac(F[x, y])$ אז כל $f \in K^\times$ ניתן להציג ביחידות עם $g, h \in F[x, y]$ ו־$y \nmid g, h$ כך שמתקיים,
+	\[
+		f
+		= y^{v_y(f)} \frac{g(x, y)}{h(x, y)}
+	\]
+	נכתוב,
+	\[
+		\frac{g(x, 0)}{h(x, 0)}
+		= x^{v_x(\frac{g(x, 0)}{h(x, 0)})} \frac{u(x)}{v(x)}
+	\]
+	עבור $u, v \in F[x]$ ו־$x \nmid u, v$.
+	נגדיר,
+	\[
+		v(f)
+		: = (v_y(f), v_x(\frac{g(x, 0)}{h(x, 0)}))
+		\in \ZZ \times \ZZ
+	\]
+	ו־$v(0) = \infty$.
+\end{example}
+\begin{exercise}
+	הראו כי $v : K \to \ZZ \times \ZZ \cup \{ \infty \}$ היא הערכה כאשר על $\ZZ \times \ZZ$ לוקחים את הסדר הלקסיקוגרפי.
+	במקרה זה,
+	\[
+		O_v
+		= \{ f \in F(x, y) \mid v_y(f) \ge 0 \lor v_x(f(x, 0)) \ge 0, v_y(f) \ge 0 \}
+	\]
+\end{exercise}
+באופן גאומטרי $v_y(f)$ היא מידת ההתאפסות לאורך ציר ה־$x$, ו־$v_x(f(x, 0))$ היא מידת ההתאפסות מעבר לכך בנקודה $(0, 0)$. \\
+בהגדרה הנוכחית שלנו לחוג הערכה אין דרך פשוטה למצוא הערכה, נרצה למצוא אפיון יותר נוח במקום.
+\begin{proposition}
+	תחום $A$ הוא חוג הערכה אם ורק אם לכל $a, b \in A \setminus \{ 0 \}$ מתקיים $a \mid b$ או $b \mid a$.
+	תנאי שקול הוא שלכל $0 \ne x \in K = \Frac(A)$ מקיים $x \in A$ או $x^{-1} \in A$.
+\end{proposition}
+\begin{proof}
+	נסמן $K = \Frac(A)$.
+	אם $A = \{ x \in K \mid v(x) \ge 0 \}$ חוג הערכה, אז לכל $x \in K$ מתקיים או $v(a) \ge 0$ ואז $x \in A$ או ש־$v(x) < 0$ ואז $v(x^{-1}) > 0$ ו־$x^{-1} \in A$.
+
+	נניח בכיוון ההפוך שלכל $x \in K^\times$ מתקיים $x \in A$ או $x^{-1} \in A$, ונראה שקיימת הערכה $v$ כך ש־$A = O_v$.
+	נגדיר $G = K^\times / A^\times$, ונגדיר סדר על $G$ על־ידי,
+	\[
+		x A^\times \le y A^\times
+		\iff \frac{y}{x} \in A
+	\]
+	ויש לבדוק שסדר זה מוגדר היטב ומתואם עם הכפל ב־$G$ (תרגיל).
+	מתקיים $\frac{x}{y} \in A$ או $\frac{y}{x} \in A$ ולכן הסדר הוא מלא.
+	נגדיר $v : K^\times \to K^\times / A^\times$ העתקת המנה עם $v(0) = \infty$, ונראה שהיא הערכה.
+	$v$ הומומורפיזם ולכן הוא מקיים את שתי התכונות הראשונות, ונותר לבדוק את התכונה השלישית.
+	יהיו $x, y \in K^\times$, אם אחד מהם מתאפס אז הטענה טריוויאלית ולכן נניח ששניהם שונים מאפס.
+	נניח בלי הגבלת הכלליות ש־$v(y) \ge v(x)$ ולכן $\frac{y}{x} \in A$ ונובע,
+	\[
+		v(x + y)
+		= v(x) + v(1 + \frac{y}{x})
+		\ge v(x)
+		= \min\{ v(x), v(y) \}
+	\]
+	שכן $1 + \frac{y}{x} \in A$ ולכן אי־שלילי.
+	נובע $O_v = \{ x \in K \mid v(x) \ge 0 \} = A$ כנדרש.
+\end{proof}
+\begin{definition}[קרן חיובית]
+	ב־$G$ אבלית סדורה היא קבוצה $\varnothing \ne U \subset G \cup \{ \infty \}$ כך שאם $a \in U$ ו־$b \ge a$ אז גם $b \in U$.
+\end{definition}
+\begin{exercise}
+	האידאלים ב־$O_v$ הם בדיוק קבוצות מהצורה,
+	\[
+		I_U
+		= \{ x \in K \mid v(x) \in U \}
+	\]
+	כאשר $U \subset [0, \infty]$ קרן חיובית.
+\end{exercise}
+\begin{corollary}
+	אם $U \subset V$ אז $I_U \subset I_V$ ולכן יחס ההכלה על האידאלים של $O_v$ הוא יחס מלא, כלומר אם $I, J \triangleleft A$ אז $I \subset J$ או $J \subset I$.
+\end{corollary}
+להיפך, אם $A$ תחום שבו יחס ההכלה על אידאלים מלא, אז בפרט לכל $a, b \in A$ מתקיים $(a) \subset (b)$ או $(b) \subset (a)$, כלומר $a \mid b$ או $b \mid a$, ולכן $A$ חוג הערכה.
+\begin{corollary}
+	חוג הוא חוג הערכה אם ורק אם יחס ההכלה הוא מלא.
+\end{corollary}
+\begin{proposition}
+	יהי $K$ שדה, $A \subset K$ תת־חוג, $v : K \to G \cup \{ \infty \}$ הערכה.
+	נניח ש־$A \subset O_v$, אז כל $x \in K$ שלם מעל $A$ מקיים $v(x) \ge 0$. \\
+	במילים אחרות, $O_v$ סגור בשלמות ב־$K$ ובפרט סגור בשלמות.
+\end{proposition}
+\begin{proof}
+	תהי משוואה $x^n + a_{n - 1} x^{n - 1} + \cdots + a_0 = 0$ עבור $a_i \in A$ ו־$x \in K$.
+	נניח ש־$v(a_0) \ge 0$ לכל $i$ ולכן,
+	\begin{align*}
+		n v(x)
+		& = v(x^n) \\
+		& = v(a_{n - 1} x^{n - 1} + \cdots + a_0) \\
+		& \ge \min\{ a_{n - 1} x^{n - 1}, \ldots, v(a_0) \} \\
+		& = \min\{ v(a_{n - 1}) + (n - 1) v(x), \ldots, v(a_0) \} \\
+		& \ge \min\{ (n - 1) v(x), (n - 2) v(x), \ldots, 0 \}
+	\end{align*}
+	אם $v(x) \ge 0$ אז סיימנו, אחרת $n v(x) \ge (n - 1) v(x)$ וזו סתירה.
+\end{proof}
+\begin{notation}
+	נאמר ששתי הערכות $v, v'$ על $K$ \textbf{שקולות} אם $O_v = O_{v'}$.
+\end{notation}
+\begin{example}
+	אם $K = \QQ$ אז $v_p$ שקולה ל־$2 v_p$.
+\end{example}
+\begin{notation}
+	יהי $K$ שדה ויהי $A \subset K$ תת־חוג.
+	נסמן,
+	\[
+		\val(K, A)
+		= \{ \text{הערכות על $A$ כך ש־$A \subset O_v$} \} / \sim
+	\]
+\end{notation}
+\begin{theorem}[אפיון סגור שלם לפי הערכות]
+	יהי $K$ שדה ויהי $A \subset K$ תת־חוג, אז הסגור השלם של $A$ ב־$K$ הוא,
+	\[
+		O
+		= \bigcap_{v \in \val(K, A)} O_v
+	\]
+\end{theorem}
+\begin{corollary}
+	אם $K$ שדה ממציין $0$ אז חיתוך כל חוגי ההערכה שלו שווה לסגור השלם של $\ZZ$ ב־$K$.
+\end{corollary}
+הרעיון הוא שאם $x \in K$ כך ש־$v(x) < 0$ אז נאמר של־$x$ יש קוטב ב־$v$.
+המשפט אומר ש־$x$ שלם מעל $A$ אם ורק אם ל־$x$ אין קטבים בהערכות ב־$\val(K, A)$.
+\begin{example}
+	אם $K = \CC(x)$ אז,
+	\[
+		\val(K, \CC)
+		= \{ v_{x - z} \mid z \in \CC \} \cup \{ v_\infty \}
+	\]
+	ל־$f \in \CC(x)$ אין קטבים אם ורק אם $f \in \CC$.
+\end{example}
+המטרה שלנו כעת היא הוכחת משפט זה.
+\begin{notation}
+	אם $A \subset K$ תת־חוג ו־$S \subset A$ כפלית, אז נזהה את $S^{-1} A$ כתת־חוג של $K$.
+\end{notation}
+\begin{lemma}
+	מתקיים,
+	\[
+		A
+		= \bigcap_{\substack{m \triangleleft A \\ \text{maximal} }} A_m
+	\]
+\end{lemma}
+\begin{proof}
+	יהי $x \in \bigcap A_m$, ונסמן $I = \{ b \in A \mid b x \in A \}$, אז $I \triangleleft A$ (ונקרא לו מעתה אידאל המכנים של $x$).
+	אם $1 \in I$ אז $x \in A$ וסיימנו, אחרת ניקח $I \subset m$ מקסימלי, ואז $x = \frac{a}{b} \in A_m$, אבל $I \ni b \notin m$ בסתירה.
+\end{proof}
+\begin{remark}
+	מספיק להוכיח את המשפט עבור $A$ סגור בשלמות ב־$K$, אם $\overline{A}$ הסגור השלם שלו ב־$K$ אז $\val(K, A) = \val(K, \overline{A})$.
+	אם $A$ סגור בשלמות אז כל $A_m$ סגור אף הוא בשלמות ב־$K$ (תרגיל: מיקום שומר על סגירות בשלמות). \\
+	$A = \bigcap A_m$ ולכן מספיק להוכיח את המשפט עבור $A$ מקומי וסגור בשלמות ב־$K$.
+\end{remark}
+\begin{definition}[הרחבה מקומית]
+	יהיו $A \subset B \subset K$ תת־חוגים מקומיים.
+	נאמר כי $B$ \textbf{הרחבה מקומית} של $A$ אם $m_B \cap A = m_A$, כאשר $m_A$ האידאל המקסימלי של חוג מקומי $A$.
+\end{definition}
+\begin{lemma}
+	אם $K$ שדה ו־$A \subset K$ תת־חוג מקומי, אז $A$ חוג הערכה של $K$ אם ורק אם הוא מקסימלי ביחס להרחבה מקומית.
+\end{lemma}
+\begin{proof}
+	בכיוון הראשון נניח ש־$A$ הוא חוג הערכה של $K$, ו־$A \subset B \subset K$ הרחבה מקומית.
+	נניח בשלילה ש־$x \in B \setminus A$, אז $x^{-1} \in A \subset B$ ולכן $x \in B^{-1}$ ונסיק ש־$x, x^{-1} \notin m_B$.
+	אבל $m_B \cap A = m_A$, כלומר $x^{-1} \notin m_A$ ולכן $x^{-1} \in A^\times$ ו־$x \in A$ בסתירה.
+
+	בכיוון השני, נניח ש־$A \subset K$ חוג מקומי מקסימלי ביחס להרחבה מקומית.
+	נראה ש־$A$ חוג הערכה של $K$.
+	יהי $x \in K$, צריך להוכיח ש־$x \in A$ או $x^{-1} \in A$. \\
+	נניח בשלילה ש־$x, x^{-1} \notin A$, ונסמן $B = A[x], C = A[x^{-1}]$.
+	תחילה נראה ש־$(1) \ne m_A B \triangleleft B$ ו־$(1) \ne m_A C \triangleleft C$.
+	אחרת נכתוב,
+	\[
+		a_0 + a_1 x + \cdots + a_k x^k = 1,
+		\qquad
+		b_0 + \cdots + b_l x^{-l} = 1
+	\]
+	עבור $a_i \in m_A, b_j \in m_A$.
+	נניח ש־$k \ge l$ ו־$k + l$ מינימלי כך שקיימים שוויונות כאלה.
+	$1 - b_0 \in A^\times$ שכן $b_0 \in m_A$, ולכן,
+	\[
+		x^l
+		= \frac{1}{1 - b_0} (b_1 x^{l - 1} + \cdots + b_l),
+		\implies
+		x^k
+		= \frac{1}{1 - b_0} (b_1 x^{k - 1} + \cdots + b_l x^{k - l})
+	\]
+	נציב במשוואה הראשונה ונקבל משוואה מאותה הצורה אבל ממעלה $k - 1$, בסתירה למינימליות.
+	לכן קיבלנו ש־$m_A B \ne (1)$ או $m_A C \ne (1)$, ונניח בלי הגבלת הכלליות ש־$m_A B \ne (1)$.
+	יהי $m_A B \subset m \subset B$ מקסימלי.
+	$B \cap m B_m = m$ ולכן $m B_m \cap A = m_A$ ולכן קיבלנו ש־$(A, m_A) \subset (B_m, m B_m)$ הרחבה מקומי, $A \ne B_m$ כי $x \in B_m \setminus A$, בסתירה למקסימליות $A$.
+\end{proof}
+\begin{lemma}
+	יהי $K$ שדה, $A \subset K$ תת־חוג מקומי, ויהי $x \in K$.
+	נסמן $B = A[x^{-1}]$ ונניח ש־${(m_A, x^{-1})}_B = (1)$, אז $x$ שלם מעל $A$.
+\end{lemma}
+\begin{proof}
+	לפי ההנחה נכתוב $1 = a_0 + a_1 x^{-1} + \cdots + a_n x^{-n}$ עבור $a_i \in m_A$.
+	$1 - a_0 \in A^\times$ ולכן נכפול ב־$x^n$, נעביר אגף את $a_0 x^n$ ונחלק ב־$1 - a_0$ ונקבל, $x^n - \frac{a_1}{1 - a_0} x^{n - 1} - \cdots - \frac{a_n}{1 - a_0} = 0$ ונובע ש־$x$ שלם מעל $A$.
+\end{proof}
+נעבור להוכחת המשפט.
+\begin{proof}
+	מספיק להוכיח $\bigcap_{v \in \val(K, A)} O_v \subset A$ כאשר $A \subset K$ מקומי וסגור בשלמות ב־$K$. \\
+	יש להראות שלכל $x \in K$ שאינו שלם מעל $A$ יש $v \in \val(K, A)$ כך ש־$v(x) < 0$. \\
+	יהי $x \in K$ שאינו שלם מעל $A$, אז $x \notin A[x^{-1}]$, אחרת נוכל להשתמש באותו טריק על משוואה $x = a_0 + \cdots + a_n x^{-n}$ כמו בהוכחות הקודמות.
+	נסמן $B = A[x^{-1}]$, לפי הלמה האחרונה $(m_A, x^{-1}) \ne (1)$ ב־$B$ ולכן קיים $(m_A, x^{-1}) \subset m \subset B$ מקסימלי.
+	כמו בהוכחת הלמה השנייה $A \subset B_m$ הרחבה מקומית.
+	$x^{-1} \in m \subset m B_m$ ולכן $x \notin B_m$ ולכן $A \subsetneq B_m$. \\
+	בעזרת הלמה של צורן נבנה הרחבה מקומית מקסימלית של $B_m$ מקסימלית ביחס להרחבה מקומית, ונסמן הרחבה זו כ־$O_v$ (מהלמה השנייה).
+	$x^{-1} \in m_{O_v}$ ולכן $v(x^{-1}) > 0$ ו־$x(x) < 0$ כנדרש.
 \end{proof}
 
 \pagebreak
